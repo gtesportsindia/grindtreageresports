@@ -617,7 +617,20 @@ async function checkGTProfile(user){
    17. FIREBASE AUTH STATE
 ============================================================ */
 
+
+const ADMIN_EMAILS = [
+    "kazigaminghelpline@gmail.com",
+    "gtdev.apps.india@gmail.com"
+];
+
+const adminBtn = document.getElementById("adminBtn");
+
 onAuthStateChanged(auth, async (user)=>{
+
+    if(adminBtn){
+        const email = (user?.email || "").trim().toLowerCase();
+        adminBtn.hidden = !ADMIN_EMAILS.includes(email);
+    }
 
     if(user){
 
