@@ -629,7 +629,13 @@ onAuthStateChanged(auth, async (user)=>{
 
     if(adminBtn){
         const email = (user?.email || "").trim().toLowerCase();
-        adminBtn.hidden = !ADMIN_EMAILS.includes(email);
+if(ADMIN_EMAILS.includes(email)){
+    adminBtn.hidden = false;
+    adminBtn.style.removeProperty("display");
+}else{
+    adminBtn.hidden = true;
+    adminBtn.style.setProperty("display","none","important");
+}
     }
 
     if(user){
