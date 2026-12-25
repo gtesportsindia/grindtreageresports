@@ -1,0 +1,1843 @@
+
+.logo{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.logo img{
+height:22px;
+width:auto;
+}
+
+.logo h2{
+font-size:9px;
+font-family:'Orbitron',sans-serif;
+font-weight:700;
+color:#fff;
+white-space:nowrap;
+letter-spacing:0.5px;
+margin:0;
+}
+
+nav{
+display:flex;
+align-items:center;
+padding:15px 18px;
+gap:12px;
+}
+
+.logo{
+margin-right:auto;
+}
+
+.nav-actions{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.nav-btn{
+height:52px;
+padding:0 24px;
+border-radius:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+font-size:13px;
+font-weight:700;
+letter-spacing:2px;
+transition:.3s;
+}
+
+.primary-btn{
+background:linear-gradient(135deg,#c084fc,#a855f7);
+color:#fff;
+box-shadow:0 0 25px rgba(168,85,247,.5);
+}
+
+.primary-btn:hover{
+transform:translateY(-2px);
+}
+
+.secondary-btn{
+background:#0b0b0b;
+border:1px solid #222;
+color:#fff;
+}
+
+.secondary-btn:hover{
+border-color:#a855f7;
+}
+
+.icon-btn{
+width:52px;
+height:52px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#0b0b0b;
+border:1px solid #222;
+text-decoration:none;
+color:#fff;
+font-size:20px;
+}
+
+.icon-btn:hover{
+border-color:#a855f7;
+box-shadow:0 0 15px rgba(168,85,247,.35);
+}
+
+.logo img{
+height:50px;
+width:auto;
+display:block;
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:70px;
+background:rgba(5,10,20,.95);
+backdrop-filter:blur(15px);
+border-top:1px solid rgba(255,255,255,.08);
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:9999;
+}
+
+.bottom-nav a{
+display:flex;
+flex-direction:row;
+align-items:center;
+gap:4px;
+text-decoration:none;
+color:#b8c2d1;
+font-size:11px;
+transition:.3s;
+}
+
+.bottom-nav a i{
+font-size:18px;
+}
+
+.bottom-nav a.active{
+color:#00bfff;
+}
+
+.bottom-nav a.active i{
+width:42px;
+height:42px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:linear-gradient(135deg,#00bfff,#2563eb);
+color:#fff;
+box-shadow:0 0 20px rgba(0,191,255,.5);
+}
+
+.bottom-nav a:hover{
+color:#00bfff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#050505;color:#fff}
+.container{max-width:1400px;margin:auto;padding:20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px;border:1px solid #222;border-radius:20px;background:#0b0b0b;position:sticky;top:10px}
+.logo{font-family:Orbitron,sans-serif;font-size:28px;font-weight:900;color:#a855f7}
+.btn{padding:14px 24px;border-radius:30px;border:none;background:linear-gradient(90deg,#a855f7,#7c3aed);color:#fff}
+.hero{text-align:center;padding:80px 20px}
+.tag{display:inline-block;padding:10px 18px;border:1px solid #222;border-radius:30px;color:#c084fc}
+.hero h1{font-family:Orbitron,sans-serif;font-size:72px;margin-top:20px}
+.hero span{color:#a855f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:40px}
+.card{background:#0b0b0b;border:1px solid #1f1f1f;border-radius:18px;padding:30px;text-align:center}
+.card h2{color:#fff}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:30px}
+.partner{height:100px;background:#0b0b0b;border:1px solid #1f1f1f;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.section-title{text-align:center;margin:60px 0 20px;font-family:Orbitron,sans-serif}
+.bottom{position:fixed;bottom:0;left:0;width:100%;background:#090909;border-top:1px solid #222;display:flex;justify-content:space-around;padding:15px}
+
+/* PARTNERS SECTION */
+
+.partners-wrap{
+width:100%;
+overflow:hidden;
+margin-top:40px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:20px;
+}
+
+.partner-row{
+display:flex;
+flex-direction:row !important;
+flex-wrap:nowrap;
+align-items:center;
+gap:20px;
+width:max-content;
+}
+
+.partner-row img{
+width:180px;
+height:90px;
+object-fit:contain;
+background:#0b0b0b;
+border:1px solid #222;
+border-radius:20px;
+padding:15px;
+display:block;
+flex-shrink:0;
+}
+
+.partner-row img:hover{
+transform:scale(1.08);
+border-color:#00bfff;
+box-shadow:0 0 20px rgba(0,191,255,.3);
+}
+
+.row1{
+animation:scrollRight 25s linear infinite;
+}
+
+.row2{
+animation:scrollLeft 25s linear infinite;
+}
+
+@keyframes scrollRight{
+0%{transform:translateX(-50%);}
+100%{transform:translateX(0%);}
+}
+
+@keyframes scrollLeft{
+0%{transform:translateX(0%);}
+100%{transform:translateX(-50%);}
+}
+
+@media(max-width:768px){
+.partner-row img{
+height:60px;
+padding:10px;
+}
+}
+
+.bottom-nav i{
+font-size:22px;
+margin-bottom:4px;
+}
+
+.bottom-nav .active i{
+width:52px;
+height:52px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:linear-gradient(135deg,#7c3aed,#a855f7);
+box-shadow:0 0 25px rgba(168,85,247,.5);
+}
+
+.stat-icon{
+font-size:22px;
+width:42px;
+height:42px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 12px;
+border-radius:50%;
+background:#111;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.gold{color:#facc15;}
+.purple{color:#a855f7;}
+.blue{color:#3b82f6;}
+.green{color:#22c55e;}
+.pink{color:#ec4899;}
+.indigo{color:#6366f1;}
+.orange{color:#f97316;}
+.cyan{color:#06b6d4;}
+.red{color:#ef4444;}
+
+.tournament-icon{color:#facc15;text-shadow:0 0 10px #facc15;}
+.result-icon{color:#06b6d4;text-shadow:0 0 10px #06b6d4;}
+.profile-icon{color:#a855f7;text-shadow:0 0 10px #a855f7;}
+.trophy-icon{color:#f97316;text-shadow:0 0 10px #f97316;}
+.more-icon{color:#94a3b8;text-shadow:0 0 10px #94a3b8;}
+
+/* MORE MENU BASE - VISIBILITY CONTROL IN PART 2 */
+
+.more-menu{
+position:fixed;
+left:50%;
+bottom:90px;
+transform:translateX(-50%);
+width:300px;
+max-height:65vh;
+overflow-y:auto;
+background:#0b0b0b;
+border:1px solid rgba(168,85,247,.2);
+border-radius:25px;
+padding:20px;
+display:block;
+z-index:999999;
+box-shadow:0 0 40px rgba(168,85,247,.2);
+}
+
+.more-menu a{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px;
+margin-bottom:8px;
+color:#fff;
+text-decoration:none;
+border-radius:12px;
+}
+
+.more-menu a:hover{
+background:#171717;
+}
+
+.profile-card{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-top:15px;
+padding-top:15px;
+border-top:1px solid #222;
+}
+
+.profile-card img{
+width:55px;
+height:55px;
+border-radius:50%;
+border:2px solid #a855f7;
+object-fit:cover;
+}
+
+.profile-info{
+flex:1;
+}
+
+.profile-info h4{
+font-size:16px;
+color:#fff;
+margin-bottom:3px;
+}
+
+.profile-info p{
+font-size:12px;
+color:#888;
+}
+
+.logout-btn{
+background:#7f1d1d;
+color:#ff4d4d;
+border:none;
+padding:10px 15px;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+}
+
+.logout-btn:hover{
+background:#991b1b;
+}
+
+.footer-social{
+padding:40px 20px 100px;
+text-align:center;
+}
+
+.social-icons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-bottom:25px;
+flex-wrap:wrap;
+}
+
+.social-icons a{
+width:52px;
+height:52px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:14px;
+background:#0f1117;
+border:1px solid #222;
+text-decoration:none;
+transition:.3s;
+}
+
+.social-icons i{
+font-size:24px;
+color:#fff;
+}
+
+.social-icons a:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px rgba(168,85,247,.35);
+border-color:#a855f7;
+}
+
+.est{
+font-size:12px;
+letter-spacing:4px;
+color:#888;
+margin-bottom:12px;
+}
+
+.copyright{
+font-size:14px;
+font-weight:600;
+color:#ddd;
+margin-bottom:10px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:12px;
+}
+
+.footer-links a{
+color:#888;
+text-decoration:none;
+font-size:13px;
+}
+
+.footer-links a:hover{
+color:#a855f7;
+}
+
+.crafted{
+font-size:13px;
+color:#999;
+}
+
+.crafted span{
+color:#a855f7;
+}
+
+.social-icons a:nth-child(1) i{color:#5865F2;}
+.social-icons a:nth-child(2) i{color:#25D366;}
+.social-icons a:nth-child(3) i{color:#E4405F;}
+.social-icons a:nth-child(4) i{color:#FF0000;}
+.social-icons a:nth-child(5) i{color:#ffffff;}
+.social-icons a:nth-child(6) i{color:#0A66C2;}
+
+.contact-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.92);
+backdrop-filter:blur(12px);
+z-index:999999;
+overflow:auto;
+padding:20px;
+}
+
+.contact-popup.show{
+display:block;
+}
+
+.contact-box{
+max-width:900px;
+margin:auto;
+background:#0b0b0b;
+border:1px solid #222;
+border-radius:25px;
+padding:20px;
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin:20px 0;
+}
+
+.contact-card{
+background:#0b0b0b;
+border:1px solid #222;
+border-radius:25px;
+padding:40px 20px;
+text-align:center;
+color:#fff;
+cursor:pointer;
+}
+
+.contact-card.active{
+background:linear-gradient(135deg,#c084fc,#a855f7);
+}
+
+.contact-card i{
+font-size:34px;
+margin-bottom:15px;
+color:#a855f7;
+display:block;
+}
+
+.contact-card h3{
+color:#fff;
+font-size:15px;
+}
+
+.contact-card.active i,
+.contact-card.active h3{
+color:#fff;
+}
+
+.faq-title{
+margin:20px 0;
+font-family:Orbitron;
+}
+
+.contact-box details{
+background:#111;
+border-radius:12px;
+padding:15px;
+margin-bottom:10px;
+}
+
+.contact-box summary{
+cursor:pointer;
+font-weight:600;
+}
+
+.direct-contact,
+.office-box{
+margin-top:20px;
+background:#111;
+padding:20px;
+border-radius:18px;
+}
+
+.close-btn{
+width:100%;
+margin-top:20px;
+padding:14px;
+border:none;
+border-radius:14px;
+background:#a855f7;
+color:#fff;
+font-weight:bold;
+}
+
+.support-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(8px);
+z-index:999999;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.support-box{
+width:100%;
+max-width:500px;
+background:#0b0b0b;
+border:1px solid #222;
+border-radius:25px;
+padding:25px;
+}
+
+.support-box h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.support-box input,
+.support-box textarea{
+width:100%;
+background:#111;
+border:1px solid #222;
+color:#fff;
+padding:14px;
+margin-bottom:12px;
+border-radius:12px;
+}
+
+.support-box textarea{
+height:120px;
+resize:none;
+}
+
+.send-btn,
+.close-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin-top:10px;
+cursor:pointer;
+}
+
+.send-btn{
+background:linear-gradient(135deg,#a855f7,#7c3aed);
+color:#fff;
+}
+
+.close-btn{
+background:#222;
+color:#fff;
+}
+
+.notification-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(10px);
+z-index:999999;
+justify-content:center;
+align-items:center;
+}
+
+.notification-box{
+width:90%;
+max-width:500px;
+background:#0b0b0b;
+border:1px solid #222;
+border-radius:25px;
+padding:25px;
+}
+
+.notification-item{
+background:#111;
+border:1px solid #222;
+padding:15px;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.notification-item h4{
+color:#a855f7;
+margin-bottom:5px;
+}
+
+.login-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.92);
+backdrop-filter:blur(12px);
+justify-content:center;
+align-items:center;
+z-index:999999;
+}
+
+.login-card{
+width:90%;
+max-width:430px;
+background:#070707;
+border:1px solid rgba(168,85,247,.2);
+border-radius:30px;
+padding:30px;
+position:relative;
+}
+
+.close-login{
+position:absolute;
+right:20px;
+top:15px;
+font-size:24px;
+cursor:pointer;
+}
+
+.login-icon{
+width:80px;
+height:80px;
+margin:auto;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#111;
+}
+
+.login-icon i{
+font-size:40px;
+color:#a855f7;
+}
+
+.login-card h1{
+text-align:center;
+margin-top:20px;
+font-family:Orbitron;
+}
+
+.login-card p{
+text-align:center;
+margin:15px 0 25px;
+color:#888;
+}
+
+.google-btn,
+.discord-btn{
+width:100%;
+height:60px;
+border:none;
+border-radius:15px;
+margin-bottom:15px;
+font-weight:700;
+cursor:pointer;
+}
+
+.google-btn{
+background:#fff;
+color:#000;
+}
+
+.discord-btn{
+background:#5865F2;
+color:#fff;
+}
+
+.dark-btn{
+width:100%;
+height:62px;
+border:none;
+border-radius:18px;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+margin-bottom:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+background:#111;
+border:1px solid #222;
+color:#fff;
+}
+
+.divider{
+display:flex;
+align-items:center;
+gap:15px;
+margin:20px 0;
+}
+
+.divider::before,
+.divider::after{
+content:"";
+flex:1;
+height:1px;
+background:#222;
+}
+
+.divider span{
+font-size:11px;
+color:#666;
+}
+
+.recover{
+text-align:center;
+margin-top:20px;
+font-size:12px;
+color:#666;
+}
+
+.recover span{
+color:#a855f7;
+font-weight:bold;
+}
+
+.auth-input{
+width:100%;
+height:55px;
+background:#111;
+border:1px solid #222;
+color:#fff;
+padding:15px;
+border-radius:15px;
+margin-bottom:12px;
+outline:none;
+}
+
+/* APP DOWNLOAD POPUP */
+
+.app-download-popup{
+position:absolute;
+top:85px;
+left:18px;
+width:250px;
+background:#0b0b0b;
+border:1px solid rgba(168,85,247,.4);
+border-radius:16px;
+padding:16px;
+z-index:999998;
+box-shadow:
+0 15px 40px rgba(0,0,0,.6),
+0 0 25px rgba(168,85,247,.15);
+opacity:0;
+visibility:hidden;
+transform:translateY(-100%);
+transition:
+transform .6s cubic-bezier(.22,1,.36,1),
+opacity .4s ease,
+visibility .6s;
+}
+
+.app-download-popup.show{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+.app-download-popup h3{
+font-family:'Orbitron',sans-serif;
+font-size:12px;
+color:#fff;
+margin-bottom:7px;
+}
+
+.app-download-popup p{
+font-size:10px;
+color:#888;
+margin-bottom:13px;
+}
+
+.app-download-popup button{
+width:100%;
+height:40px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#c084fc,#7c3aed);
+color:#fff;
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+cursor:pointer;
+}
+
+/* ==========================================
+   GT ESPORTS INDIA - FINAL MORE MENU FIX
+   JS animation.js USES .is-open
+========================================== */
+
+#moreMenu.more-menu{
+position:fixed !important;
+left:auto !important;
+right:10px !important;
+top:auto !important;
+bottom:82px !important;
+
+width:265px !important;
+max-width:calc(100vw - 20px) !important;
+height:auto !important;
+max-height:42vh !important;
+
+overflow-y:auto !important;
+overflow-x:hidden !important;
+
+padding:14px !important;
+border-radius:20px !important;
+
+background:#090909 !important;
+border:1px solid rgba(168,85,247,.25) !important;
+
+z-index:1000000 !important;
+
+display:block !important;
+
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+
+transform:translateY(15px) scale(.96) !important;
+transform-origin:bottom right;
+
+transition:
+opacity .28s ease,
+transform .28s ease,
+visibility .28s ease;
+
+overscroll-behavior:contain;
+-webkit-overflow-scrolling:touch;
+
+scrollbar-width:thin;
+scrollbar-color:#a855f7 transparent;
+}
+
+#moreMenu.more-menu.is-open{
+display:block !important;
+opacity:1 !important;
+visibility:visible !important;
+pointer-events:auto !important;
+transform:translateY(0) scale(1) !important;
+}
+
+#moreMenu.more-menu.active{
+display:block !important;
+}
+
+/* MORE MENU SCROLLBAR */
+
+#moreMenu.more-menu::-webkit-scrollbar{
+width:4px;
+}
+
+#moreMenu.more-menu::-webkit-scrollbar-thumb{
+background:#a855f7;
+border-radius:10px;
+}
+
+#moreMenu.more-menu::-webkit-scrollbar-track{
+background:transparent;
+}
+
+/* MORE MENU ITEMS */
+
+#moreMenu.more-menu a{
+min-height:42px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+#moreMenu.more-menu{
+right:10px !important;
+bottom:78px !important;
+width:265px !important;
+max-width:calc(100vw - 20px) !important;
+max-height:42vh !important;
+padding:12px !important;
+border-radius:18px !important;
+}
+
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+/* SMALL HEIGHT SCREENS */
+
+@media(max-height:650px){
+
+#moreMenu.more-menu{
+max-height:38vh !important;
+}
+
+}
+
+/* GENERAL MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.container{
+padding:12px;
+}
+
+}
+
+/* ==========================================
+   GT ESPORTS - USER PROFILE POPUP
+   FINAL RESPONSIVE CSS
+========================================== */
+
+#userProfilePopup.user-profile-popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    min-height:100dvh;
+
+    background:rgba(0,0,0,.88);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    z-index:1000005;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+    overflow-y:auto;
+}
+
+#userProfilePopup.user-profile-popup.show{
+    display:flex;
+}
+
+.user-profile-card{
+    position:relative;
+
+    width:100%;
+    max-width:380px;
+
+    margin:auto;
+    padding:35px 25px 28px;
+
+    background:linear-gradient(145deg,#101010,#080808);
+    border:1px solid rgba(168,85,247,.3);
+    border-radius:24px;
+
+    text-align:center;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.7),
+        0 0 25px rgba(168,85,247,.12);
+
+    animation:profilePopupOpen .3s ease;
+}
+
+@keyframes profilePopupOpen{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.94);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* CLOSE BUTTON */
+
+.profile-close{
+    position:absolute;
+    top:15px;
+    right:15px;
+
+    width:35px;
+    height:35px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#171717;
+    border:1px solid #333;
+    border-radius:50%;
+
+    color:#fff;
+    font-size:18px;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.profile-close:hover{
+    background:#a855f7;
+    border-color:#a855f7;
+    transform:rotate(90deg);
+}
+
+/* PROFILE PHOTO */
+
+.user-profile-avatar{
+    width:100px;
+    height:100px;
+
+    margin:5px auto 18px;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    border:3px solid #a855f7;
+
+    background:#151515;
+
+    box-shadow:0 0 25px rgba(168,85,247,.3);
+}
+
+.user-profile-avatar img{
+    width:100%;
+    height:100%;
+
+    display:block;
+    object-fit:cover;
+}
+
+/* PLAYER NAME */
+
+.user-profile-card h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:19px;
+    font-weight:700;
+
+    color:#fff;
+
+    margin:0 0 9px;
+    overflow-wrap:anywhere;
+}
+
+/* EMAIL */
+
+.user-profile-card > p{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+
+    color:#999;
+
+    margin:0 0 25px;
+    overflow-wrap:anywhere;
+}
+
+/* PLAYER DETAILS */
+
+.profile-details{
+    width:100%;
+
+    background:#111;
+    border:1px solid #262626;
+    border-radius:15px;
+
+    padding:17px;
+
+    text-align:left;
+}
+
+.profile-details span{
+    display:block;
+
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:2px;
+
+    color:#999;
+    margin-bottom:8px;
+}
+
+.profile-details strong{
+    display:block;
+
+    font-size:14px;
+    font-weight:700;
+
+    color:#c084fc;
+
+    overflow-wrap:anywhere;
+}
+
+/* LOGOUT BUTTON */
+
+.profile-logout-btn{
+    width:100%;
+    height:50px;
+
+    margin-top:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+
+    background:#241010;
+    border:1px solid #7f1d1d;
+    border-radius:13px;
+
+    color:#ff5c5c;
+
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.profile-logout-btn:hover{
+    background:#7f1d1d;
+    color:#fff;
+    box-shadow:0 0 18px rgba(239,68,68,.2);
+}
+
+.profile-logout-btn i{
+    font-size:17px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:480px){
+
+    #userProfilePopup.user-profile-popup{
+        padding:16px;
+    }
+
+    .user-profile-card{
+        max-width:350px;
+        padding:32px 20px 24px;
+        border-radius:21px;
+    }
+
+    .user-profile-avatar{
+        width:88px;
+        height:88px;
+    }
+
+    .user-profile-card h2{
+        font-size:17px;
+    }
+
+    .user-profile-card > p{
+        font-size:11px;
+    }
+
+}
+
+/* SMALL HEIGHT SCREEN */
+
+@media(max-height:600px){
+
+    #userProfilePopup.user-profile-popup{
+        align-items:flex-start;
+    }
+
+    .user-profile-card{
+        margin:15px auto;
+    }
+
+}
+#userProfilePopup {
+    display: none;
+}
+
+#userProfilePopup.show {
+    display: flex !important;
+}
+#userProfilePopup.user-profile-popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000005;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.88);
+    padding:20px;
+}
+
+#userProfilePopup.user-profile-popup.show{
+    display:flex !important;
+}
+
+/* =====================================================
+   GT ESPORTS INDIA
+   PROFILE SETUP - COMPLETE CSS
+   BLACK + PURPLE PREMIUM THEME
+===================================================== */
+
+/* OVERLAY */
+
+#profileSetupPopup.gt-setup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+#profileSetupPopup.active {
+    display: flex;
+    animation: gtPopupFade .3s ease;
+}
+
+/* MAIN CARD */
+
+#profileSetupPopup .gt-setup-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 25px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    box-shadow: 0 20px 65px rgba(0,0,0,.7);
+}
+
+#profileSetupPopup .gt-setup-card::-webkit-scrollbar {
+    width: 4px;
+}
+
+#profileSetupPopup .gt-setup-card::-webkit-scrollbar-thumb {
+    background: #6655D8;
+    border-radius: 20px;
+}
+
+/* STEPS */
+
+#profileSetupPopup .gt-setup-step {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#profileSetupPopup #profileStep2[style*="display:none"] {
+    display: none !important;
+}
+
+/* LOGO */
+
+#profileSetupPopup .gt-setup-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 0 15px;
+}
+
+#profileSetupPopup .gt-setup-brand img {
+    display: block;
+    width: 100px;
+    height: 78px;
+    object-fit: contain;
+}
+
+/* HEADINGS */
+
+#profileSetupPopup .gt-setup-card h2 {
+    color: #FFFFFF;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+#profileSetupPopup .gt-setup-subtitle {
+    color: #929292;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 0 0 22px;
+}
+
+#profileSetupPopup .gt-setup-card h3 {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 22px 0 13px;
+}
+
+/* LABELS */
+
+#profileSetupPopup .gt-setup-card > .gt-setup-step label {
+    display: block;
+    color: #C5C5C5;
+    font-size: 13px;
+    margin: 0 0 7px;
+}
+
+/* INPUTS */
+
+#profileSetupPopup .gt-setup-card input[type="text"],
+#profileSetupPopup .gt-setup-card input[type="email"],
+#profileSetupPopup .gt-setup-card input[type="number"],
+#profileSetupPopup .gt-setup-card input[type="date"] {
+    display: block;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    margin: 0 0 14px;
+    box-sizing: border-box;
+    background: #191919;
+    border: 1.5px solid #505050;
+    border-radius: 16px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .25s;
+}
+
+#profileSetupPopup .gt-setup-card input::placeholder {
+    color: #858585;
+}
+
+#profileSetupPopup .gt-setup-card input:focus {
+    border-color: #7965E8;
+    box-shadow: 0 0 0 3px rgba(112,91,220,.12);
+}
+
+#profileSetupPopup .gt-setup-card input[type="date"] {
+    color-scheme: dark;
+}
+
+/* CONTINUE BUTTON */
+
+#profileSetupPopup .gt-continue-btn {
+    display: flex !important;
+    width: 100% !important;
+    height: 53px !important;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0 0 !important;
+    padding: 0 15px !important;
+    background: #5849C8 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 14px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    box-sizing: border-box !important;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: .25s;
+}
+
+#profileSetupPopup .gt-continue-btn:hover {
+    background: #6B5BE0 !important;
+}
+
+/* AVATAR GRID */
+
+#profileSetupPopup .gt-avatar-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+#profileSetupPopup .gt-avatar-grid button {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    padding: 5px;
+    overflow: hidden;
+    background: #111111;
+    border: 2px solid #333333;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#profileSetupPopup .gt-avatar-grid button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#profileSetupPopup .gt-avatar-grid button.selected,
+#profileSetupPopup .gt-avatar-grid button.active {
+    border-color: #8067F0;
+    box-shadow: 0 0 0 3px rgba(128,103,240,.15);
+}
+
+#profileSetupPopup .gt-avatar-grid button.selected::after,
+#profileSetupPopup .gt-avatar-grid button.active::after {
+    content: "✓";
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #8067F0;
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* GAME GRID */
+
+#profileSetupPopup .gt-game-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+#profileSetupPopup .gt-game-grid button {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 7px;
+    background: #202020;
+    color: #CCCCCC;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#profileSetupPopup .gt-game-grid button:hover {
+    border-color: #8067F0;
+    color: #C0A9FF;
+}
+
+#profileSetupPopup .gt-game-grid button.selected,
+#profileSetupPopup .gt-game-grid button.active {
+    background: rgba(128,103,240,.15);
+    border-color: #8067F0;
+    color: #C0A9FF;
+}
+
+/* STEP 2 */
+
+#profileSetupPopup #profileStep2 {
+    width: 100%;
+    box-sizing: border-box;
+    color: #F5F5F5;
+    padding: 5px 0;
+}
+
+#profileSetupPopup #profileStep2 h2 {
+    color: #FFFFFF;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+#profileSetupPopup #profileStep2 .gt-setup-subtitle {
+    color: #929292;
+    font-size: 13px;
+    margin-bottom: 27px;
+    line-height: 1.5;
+}
+
+#profileSetupPopup #profileStep2 h3 {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 25px 0 13px;
+}
+
+/* CAROUSEL */
+
+#profileSetupPopup #profileStep2 .gt-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#profileSetupPopup #profileStep2 .gt-arrow {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #292929;
+    color: #FFFFFF;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#profileSetupPopup #profileStep2 .gt-arrow:hover {
+    background: #6849DB;
+}
+
+/* GAME OPTIONS */
+/* CAROUSEL TRACK */
+
+#profileSetupPopup .gt-carousel-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+#profileSetupPopup .gt-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+#profileSetupPopup .gt-avatar-option,
+#profileSetupPopup .gt-game-option {
+    flex-shrink: 0;
+}
+#profileSetupPopup #profileStep2 .gt-game-option {
+    flex: 0 0 105px;
+    width: 105px;
+    height: 125px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid #353535;
+    border-radius: 13px;
+    background: #171717;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#profileSetupPopup #profileStep2 .gt-game-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#profileSetupPopup #profileStep2 .gt-game-option > i {
+    font-size: 34px;
+    line-height: 1;
+    color: #A875FF;
+    transition: .25s ease;
+}
+
+#profileSetupPopup #profileStep2 .gt-game-option.selected {
+    border: 2px solid #7955FF;
+    background: #211936;
+    box-shadow: 0 0 15px rgba(121,85,255,.2);
+}
+
+#profileSetupPopup #profileStep2 .gt-game-option.selected > i {
+    color: #FFFFFF;
+    transform: scale(1.12);
+}
+
+#profileSetupPopup #profileStep2 .gt-game-option:hover > i {
+    transform: translateY(-3px);
+}
+
+/* AVATAR OPTIONS */
+
+#profileSetupPopup #profileStep2 .gt-avatar-option {
+    flex: 0 0 75px;
+    width: 75px;
+    height: 75px;
+    overflow: hidden;
+    border: 2px solid #353535;
+    border-radius: 12px;
+    background: #171717;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#profileSetupPopup #profileStep2 .gt-avatar-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#profileSetupPopup #profileStep2 .gt-avatar-option.selected {
+    border-color: #7955FF;
+    box-shadow: 0 0 12px rgba(121,85,255,.3);
+}
+
+/* STEP 2 ACTIONS */
+
+#profileSetupPopup .gt-setup-actions {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+#profileSetupPopup .gt-setup-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 50px;
+    padding: 10px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#profileSetupPopup .gt-setup-actions button:first-child {
+    background: #222222;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+}
+
+#profileSetupPopup .gt-setup-actions button:last-child {
+    background: #5849C8;
+    color: #FFFFFF;
+    border: 1px solid #5849C8;
+}
+
+#profileSetupPopup .gt-setup-actions button:hover {
+    filter: brightness(1.15);
+}
+
+/* ANIMATIONS */
+
+@keyframes gtPopupFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gtPopupSlide {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    #profileSetupPopup {
+        padding: 15px;
+    }
+
+    #profileSetupPopup .gt-setup-card {
+        width: 100%;
+        max-width: 430px;
+        max-height: 88vh;
+        padding: 22px 20px;
+    }
+
+    #profileSetupPopup .gt-setup-brand img {
+        width: 90px;
+        height: 70px;
+    }
+
+    #profileSetupPopup .gt-setup-card h2 {
+        font-size: 22px;
+    }
+
+    #profileSetupPopup .gt-setup-subtitle {
+        font-size: 12px;
+    }
+
+    #profileSetupPopup .gt-setup-card input[type="text"],
+    #profileSetupPopup .gt-setup-card input[type="email"],
+    #profileSetupPopup .gt-setup-card input[type="number"],
+    #profileSetupPopup .gt-setup-card input[type="date"] {
+        height: 50px;
+        font-size: 14px;
+    }
+
+    #profileSetupPopup .gt-avatar-grid {
+        gap: 9px;
+    }
+
+    #profileSetupPopup .gt-game-grid {
+        gap: 8px;
+    }
+
+    #profileSetupPopup .gt-game-grid button {
+        font-size: 11px;
+    }
+
+    #profileSetupPopup #profileStep2 h2 {
+        font-size: 20px;
+    }
+
+    #profileSetupPopup #profileStep2 h3 {
+        font-size: 13px;
+    }
+
+    #profileSetupPopup #profileStep2 .gt-arrow {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    #profileSetupPopup #profileStep2 .gt-avatar-option {
+        flex-basis: 68px;
+        width: 68px;
+        height: 68px;
+    }
+
+    #profileSetupPopup #profileStep2 .gt-game-option {
+        flex-basis: 94px;
+        width: 94px;
+        height: 112px;
+    }
+
+    #profileSetupPopup .gt-setup-actions {
+        gap: 9px;
+        margin-top: 23px;
+    }
+
+    #profileSetupPopup .gt-setup-actions button {
+        min-height: 45px;
+        font-size: 11px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:360px) {
+
+    #profileSetupPopup .gt-setup-card {
+        padding: 20px 16px;
+    }
+
+    #profileSetupPopup .gt-setup-card h2 {
+        font-size: 20px;
+    }
+
+    #profileSetupPopup .gt-avatar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* END PROFILE SETUP CSS */

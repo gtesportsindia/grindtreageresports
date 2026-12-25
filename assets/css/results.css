@@ -1,0 +1,1453 @@
+
+/* ==========================================
+   GT ESPORTS INDIA - OFFICIAL RESULTS
+   Premium Black / Purple Standings
+========================================== */
+
+:root {
+    --bg: #050505;
+    --surface: #0b0b0b;
+    --surface-2: #111111;
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+    --purple-dark: #7e22ce;
+    --white: #f7f4fa;
+    --muted: #85808c;
+    --border: rgba(255,255,255,0.075);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 25%,
+            rgba(126,34,206,0.055),
+            transparent 42%
+        ),
+        #050505;
+}
+
+.glow {
+    display: none;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.main-header {
+    width: calc(100% - 48px);
+    max-width: 1250px;
+    min-height: 68px;
+    margin: 16px auto 0;
+    padding: 10px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(10,10,10,0.94);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.brand-text h2 {
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.brand-text span {
+    display: block;
+    margin-top: 3px;
+    color: #a78bfa;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.home-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 8px;
+    background: rgba(168,85,247,0.07);
+    color: #d8b4fe;
+
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: 0.25s ease;
+}
+
+.home-btn:hover {
+    background: var(--purple);
+    color: white;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.results-container {
+    width: calc(100% - 48px);
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 0 90px;
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading-tag {
+    display: inline-block;
+    padding: 7px 13px;
+
+    border: 1px solid rgba(168,85,247,0.23);
+    border-radius: 30px;
+    background: rgba(168,85,247,0.07);
+    color: #bd8af2;
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.page-heading h1 {
+    margin-top: 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(29px, 5vw, 49px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #fff;
+}
+
+.page-heading h1 span {
+    color: var(--purple);
+}
+
+.page-heading p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.heading-line {
+    width: 55px;
+    height: 3px;
+    margin: 20px auto 0;
+    background: var(--purple);
+    border-radius: 5px;
+}
+
+/* ==========================================
+   TABS
+========================================== */
+
+.result-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.result-tab {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #090909;
+    color: #77717d;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.result-tab i {
+    font-size: 13px;
+}
+
+.result-tab:hover {
+    color: #fff;
+    border-color: rgba(168,85,247,0.4);
+}
+
+.result-tab.active {
+    background: linear-gradient(110deg, #8134bd, #542078);
+    border-color: var(--purple);
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(168,85,247,0.13);
+}
+
+/* ==========================================
+   PANELS
+========================================== */
+
+.result-panel {
+    display: none;
+    padding: 25px;
+
+    background: #090909;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    animation: panelShow 0.3s ease;
+}
+
+.result-panel.active {
+    display: block;
+}
+
+@keyframes panelShow {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   PANEL TITLE
+========================================== */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.panel-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(168,85,247,0.22);
+    border-radius: 11px;
+    background: rgba(168,85,247,0.1);
+    color: var(--purple-light);
+    font-size: 16px;
+}
+
+.panel-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.panel-heading p {
+    margin-top: 5px;
+    color: #77717d;
+    font-size: 9px;
+}
+
+/* ==========================================
+   FILTER CARD
+========================================== */
+
+.filter-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 17px;
+    padding: 19px;
+
+    background: #0d0d0d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.filter-group {
+    min-width: 0;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #aaa2b0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.filter-group label i {
+    margin-right: 6px;
+    color: #b77af0;
+}
+
+.filter-input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+
+    outline: none;
+    border: 1px solid #25212a;
+    border-radius: 7px;
+    background: #080808;
+    color: #eee;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    transition: 0.2s ease;
+}
+
+.filter-input:focus {
+    border-color: #8844bd;
+    background: #0d0a10;
+}
+
+.filter-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.filter-input option {
+    background: #101010;
+    color: white;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.8);
+}
+
+/* ==========================================
+   VIEW RESULT BUTTON
+========================================== */
+
+.view-result-btn {
+    grid-column: 1 / -1;
+    min-height: 45px;
+    margin-top: 3px;
+
+    border: 1px solid rgba(168,85,247,0.5);
+    border-radius: 7px;
+    background: linear-gradient(100deg, #873dc0, #62238e);
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.view-result-btn i {
+    margin-right: 7px;
+}
+
+.view-result-btn:hover:not(:disabled) {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+.view-result-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   RESULT INFO
+========================================== */
+
+.result-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0d0d0d;
+}
+
+.result-info[hidden] {
+    display: none !important;
+}
+
+.result-info > div {
+    flex: 1;
+    min-width: 110px;
+}
+
+.result-info span {
+    display: block;
+    margin-bottom: 5px;
+    color: #77717d;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.result-info strong {
+    color: var(--purple-light);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   POINT TABLE CARD
+========================================== */
+
+.point-table-card {
+    margin-top: 19px;
+    padding: 16px;
+
+    background: #090909;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.point-table-card[hidden] {
+    display: none !important;
+}
+
+.table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.table-heading h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.table-heading p {
+    margin-top: 5px;
+    color: #77717d;
+    font-size: 9px;
+}
+
+.table-status {
+    padding: 6px 9px;
+    background: rgba(168,85,247,0.08);
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 20px;
+    color: var(--purple-light);
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+}
+
+.table-status i {
+    margin-right: 4px;
+    font-size: 6px;
+}
+
+/* ==========================================
+   TOP 3 - REFERENCE IMAGE DESIGN
+========================================== */
+
+.podium-section {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-areas:
+        "first first"
+        "second third" !important;
+
+    gap: 12px !important;
+    align-items: stretch !important;
+    margin: 20px 0 22px !important;
+}
+
+.podium-card {
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+
+    padding: 19px 16px;
+    background: #101010;
+    border: 1px solid rgba(255,255,255,0.055);
+    border-left: 4px solid var(--purple);
+    border-radius: 13px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.podium-card.first {
+    grid-area: first !important;
+    min-height: 190px;
+    padding: 23px 22px;
+
+    background: #101010;
+    border-left: 5px solid var(--purple);
+    border-top: 1px solid rgba(168,85,247,0.12);
+    border-right: 1px solid rgba(168,85,247,0.08);
+    border-bottom: 1px solid rgba(168,85,247,0.08);
+    box-shadow: none;
+}
+
+.podium-card.second {
+    grid-area: second !important;
+    min-height: 135px;
+}
+
+.podium-card.third {
+    grid-area: third !important;
+    min-height: 135px;
+}
+
+/* Rank */
+.podium-rank {
+    color: var(--purple-light);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.podium-card.first .podium-rank {
+    position: absolute;
+    top: 35px;
+    right: 22px;
+    font-size: 54px;
+    color: var(--purple);
+    line-height: 1;
+}
+
+.podium-card.second .podium-rank,
+.podium-card.third .podium-rank {
+    font-size: 24px;
+}
+
+/* Labels */
+.podium-label {
+    margin: 6px 0 12px;
+    color: #b77af0;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.podium-card.first .podium-label {
+    margin-bottom: 25px;
+}
+
+/* Team name */
+.podium-team {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.podium-card.first .podium-team {
+    font-size: clamp(17px, 3vw, 25px);
+    max-width: 75%;
+}
+
+/* Points */
+.podium-points {
+    display: block;
+    margin-top: 13px;
+    color: var(--purple);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.podium-card.first .podium-points {
+    margin-top: 24px;
+    font-size: 23px;
+}
+
+/* Stats */
+.podium-stats {
+    margin-top: 7px;
+    color: #77717d;
+    font-size: 8px;
+}
+
+.podium-card.first .podium-stats {
+    margin-top: 10px;
+}
+
+/* ==========================================
+   FULL POINT TABLE
+========================================== */
+
+.result-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding: 2px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #7135a0 #111;
+}
+
+.result-point-table {
+    width: 100%;
+    min-width: 540px;
+
+    border-collapse: separate;
+    border-spacing: 0 7px;
+    text-align: center;
+}
+
+/* Bright purple header */
+.result-point-table thead th {
+    padding: 13px 8px;
+
+    background: #b64cf0;
+    color: #160c20;
+    border: none;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.result-point-table thead th:first-child {
+    border-radius: 9px 0 0 9px;
+}
+
+.result-point-table thead th:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+/* Dark rows */
+.result-point-table tbody tr {
+    transition: transform 0.2s ease;
+}
+
+.result-point-table tbody tr:hover {
+    transform: translateY(-1px);
+}
+
+.result-point-table tbody tr td {
+    height: 48px;
+    padding: 10px 8px;
+
+    background: #121212;
+    color: #e5e0e9;
+    border: none;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.result-point-table tbody tr td:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.result-point-table tbody tr td:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+/* Rank */
+.result-point-table tbody td.result-rank {
+    color: var(--purple-light);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+}
+
+/* Team name */
+.result-point-table tbody td:nth-child(2) {
+    text-align: left;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Total points */
+.result-point-table tbody td.result-total {
+    color: var(--purple-light);
+    font-weight: 900;
+}
+
+/* ==========================================
+   RESULT MESSAGE
+========================================== */
+
+.result-message {
+    min-height: 90px;
+    margin-top: 18px;
+    padding: 17px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: #0d0a10;
+    border: 1px solid rgba(168,85,247,0.13);
+    border-radius: 10px;
+
+    color: #827989;
+    text-align: center;
+}
+
+.result-message[hidden] {
+    display: none !important;
+}
+
+.result-message i {
+    color: #b77af0;
+    font-size: 17px;
+}
+
+.result-message p {
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.main-footer {
+    padding: 24px 15px 28px;
+    text-align: center;
+    background: #050505;
+    border-top: 1px solid var(--border);
+}
+
+.footer-line {
+    width: 42px;
+    height: 2px;
+    margin: 0 auto 14px;
+    background: #9945d7;
+    border-radius: 5px;
+}
+
+.main-footer p {
+    color: #88818e;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.main-footer span {
+    display: block;
+    margin-top: 8px;
+    color: #a77bc9;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 768px) {
+
+    .main-header {
+        width: calc(100% - 32px);
+    }
+
+    .results-container {
+        width: calc(100% - 32px);
+        padding-top: 60px;
+    }
+
+    .result-panel {
+        padding: 20px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 550px) {
+
+    .main-header {
+        width: calc(100% - 34px);
+        min-height: 57px;
+        margin-top: 12px;
+        padding: 8px 13px;
+        border-radius: 12px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 33px;
+        height: 33px;
+    }
+
+    .brand-text h2 {
+        font-size: 10px;
+    }
+
+    .brand-text span {
+        font-size: 7px;
+        letter-spacing: 2.5px;
+    }
+
+    .home-btn {
+        padding: 8px 11px;
+        font-size: 8px;
+    }
+
+    .results-container {
+        width: calc(100% - 34px);
+        padding: 48px 0 65px;
+    }
+
+    .page-heading {
+        margin-bottom: 32px;
+    }
+
+    .heading-tag {
+        font-size: 7px;
+        padding: 6px 11px;
+    }
+
+    .page-heading h1 {
+        margin-top: 15px;
+        font-size: 29px;
+    }
+
+    .page-heading p {
+        max-width: 260px;
+        margin: 10px auto 0;
+        font-size: 9px;
+        line-height: 1.7;
+    }
+
+    .heading-line {
+        width: 45px;
+        margin-top: 16px;
+    }
+
+    .result-tabs {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .result-tab {
+        min-height: 48px;
+        gap: 6px;
+        font-size: 8px;
+        letter-spacing: 0;
+        border-radius: 8px;
+    }
+
+    .result-tab i {
+        font-size: 12px;
+    }
+
+    .result-panel {
+        padding: 17px 12px;
+        border-radius: 12px;
+    }
+
+    .panel-heading {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .panel-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 13px;
+        border-radius: 9px;
+    }
+
+    .panel-heading h2 {
+        font-size: 10px;
+    }
+
+    .panel-heading p {
+        font-size: 8px;
+    }
+
+    .filter-card {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 13px;
+        border-radius: 9px;
+    }
+
+    .filter-group label {
+        margin-bottom: 7px;
+        font-size: 7px;
+        letter-spacing: 0.6px;
+    }
+
+    .filter-group label i {
+        margin-right: 3px;
+    }
+
+    .filter-input {
+        height: 39px;
+        padding: 0 7px;
+        font-size: 9px;
+        border-radius: 6px;
+    }
+
+    .view-result-btn {
+        min-height: 40px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .result-info {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .result-info > div {
+        min-width: 90px;
+    }
+
+    .result-info span {
+        font-size: 7px;
+    }
+
+    .result-info strong {
+        font-size: 9px;
+    }
+
+    .point-table-card {
+        padding: 12px 8px;
+    }
+
+    .table-heading h3 {
+        font-size: 9px;
+    }
+
+    .table-heading p {
+        font-size: 8px;
+    }
+
+    .table-status {
+        font-size: 7px;
+        padding: 5px 7px;
+    }
+
+    /* TOP 3 MOBILE */
+
+    .podium-section {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-areas:
+            "first first"
+            "second third" !important;
+        gap: 9px !important;
+        margin: 16px 0 19px !important;
+    }
+
+    .podium-card {
+        padding: 15px 12px;
+        border-radius: 10px;
+    }
+
+    .podium-card.first {
+        min-height: 155px;
+        padding: 19px 15px;
+    }
+
+    .podium-card.second,
+    .podium-card.third {
+        min-height: 120px;
+    }
+
+    .podium-card.first .podium-rank {
+        top: 26px;
+        right: 15px;
+        font-size: 39px;
+    }
+
+    .podium-card.first .podium-team {
+        font-size: 16px;
+        max-width: 70%;
+    }
+
+    .podium-card.first .podium-points {
+        margin-top: 19px;
+        font-size: 20px;
+    }
+
+    .podium-rank {
+        font-size: 23px;
+    }
+
+    .podium-card.second .podium-rank,
+    .podium-card.third .podium-rank {
+        font-size: 23px;
+    }
+
+    .podium-label {
+        font-size: 7px;
+        margin: 5px 0 9px;
+    }
+
+    .podium-team {
+        font-size: 9px;
+    }
+
+    .podium-points {
+        margin-top: 10px;
+        font-size: 15px;
+    }
+
+    .podium-stats {
+        font-size: 7px;
+    }
+
+    /* TABLE MOBILE */
+
+    .result-point-table {
+        min-width: 510px;
+    }
+
+    .result-point-table thead th {
+        padding: 10px 5px;
+        font-size: 7px;
+    }
+
+    .result-point-table tbody tr td {
+        height: 41px;
+        padding: 7px 5px;
+        font-size: 9px;
+    }
+
+    .result-message {
+        min-height: 78px;
+        padding: 12px;
+    }
+
+    .result-message i {
+        font-size: 14px;
+    }
+
+    .result-message p {
+        font-size: 8px;
+    }
+
+    .main-footer {
+        padding: 20px 10px 24px;
+    }
+
+    .main-footer p,
+    .main-footer span {
+        font-size: 7px;
+    }
+
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .results-container {
+        width: calc(100% - 24px);
+    }
+
+    .result-panel {
+        padding: 13px 9px;
+    }
+
+    .filter-card {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .filter-input {
+        font-size: 8px;
+    }
+
+    .result-tab {
+        font-size: 7px;
+    }
+
+    .podium-section {
+        gap: 7px !important;
+    }
+
+    .podium-card.first {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .podium-card.first .podium-team {
+        font-size: 13px;
+    }
+
+    .podium-card.first .podium-rank {
+        font-size: 34px;
+    }
+
+    .podium-team {
+        font-size: 8px;
+    }
+
+    .podium-stats {
+        font-size: 6px;
+    }
+
+}
+
+/* ==========================================
+   GT ESPORTS - PREMIUM RESULTS ANIMATIONS
+========================================== */
+
+/* Smooth card entrance */
+@keyframes gtFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Purple glow breathing */
+@keyframes gtPurpleGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 0 rgba(168,85,247,0),
+            inset 0 0 0 rgba(168,85,247,0);
+    }
+    50% {
+        box-shadow:
+            0 0 22px rgba(168,85,247,0.10),
+            inset 0 0 18px rgba(168,85,247,0.035);
+    }
+}
+
+/* Purple accent light */
+@keyframes gtBorderGlow {
+    0%, 100% {
+        border-left-color: #873dc0;
+    }
+    50% {
+        border-left-color: #c084fc;
+    }
+}
+
+/* Rank number entrance */
+@keyframes gtRankPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+    70% {
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Table row entrance */
+@keyframes gtRowReveal {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading entrance */
+.table-heading {
+    animation: gtFadeUp 0.55s ease both;
+}
+
+/* Top 1 champion card */
+.podium-card.first {
+    animation:
+        gtFadeUp 0.7s ease both,
+        gtPurpleGlow 3.5s ease-in-out 0.8s infinite;
+}
+
+/* Runner up */
+.podium-card.second {
+    animation: gtFadeUp 0.65s ease 0.15s both;
+}
+
+/* Third place */
+.podium-card.third {
+    animation: gtFadeUp 0.65s ease 0.3s both;
+}
+
+/* Rank animation */
+.podium-rank {
+    animation: gtRankPop 0.7s ease 0.35s both;
+}
+
+/* Purple accent movement */
+.podium-card {
+    animation-name: gtFadeUp, gtBorderGlow;
+    animation-duration: 0.65s, 3s;
+    animation-timing-function: ease, ease-in-out;
+    animation-fill-mode: both, both;
+    animation-iteration-count: 1, infinite;
+}
+
+/* Keep first card's own glow animation */
+.podium-card.first {
+    animation:
+        gtFadeUp 0.7s ease both,
+        gtPurpleGlow 3.5s ease-in-out 0.8s infinite;
+}
+
+/* Table rows */
+.result-point-table tbody tr {
+    animation: gtRowReveal 0.45s ease both;
+}
+
+/* Stagger table rows */
+.result-point-table tbody tr:nth-child(1) {
+    animation-delay: 0.10s;
+}
+.result-point-table tbody tr:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.result-point-table tbody tr:nth-child(3) {
+    animation-delay: 0.20s;
+}
+.result-point-table tbody tr:nth-child(4) {
+    animation-delay: 0.25s;
+}
+.result-point-table tbody tr:nth-child(5) {
+    animation-delay: 0.30s;
+}
+.result-point-table tbody tr:nth-child(6) {
+    animation-delay: 0.35s;
+}
+.result-point-table tbody tr:nth-child(7) {
+    animation-delay: 0.40s;
+}
+.result-point-table tbody tr:nth-child(8) {
+    animation-delay: 0.45s;
+}
+.result-point-table tbody tr:nth-child(9) {
+    animation-delay: 0.50s;
+}
+.result-point-table tbody tr:nth-child(10) {
+    animation-delay: 0.55s;
+}
+.result-point-table tbody tr:nth-child(11) {
+    animation-delay: 0.60s;
+}
+.result-point-table tbody tr:nth-child(12) {
+    animation-delay: 0.65s;
+}
+
+/* Total points soft glow */
+.result-point-table tbody td.result-total {
+    text-shadow: 0 0 9px rgba(168,85,247,0.22);
+}
+
+/* Smooth hover on podium cards */
+.podium-card {
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.podium-card:hover {
+    transform: translateY(-4px);
+    border-left-color: #c084fc;
+}
+
+/* Smooth button */
+.view-result-btn {
+    transition:
+        transform 0.25s ease,
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.view-result-btn:hover:not(:disabled) {
+    box-shadow: 0 5px 20px rgba(168,85,247,0.22);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .podium-card,
+    .podium-rank,
+    .result-point-table tbody tr,
+    .table-heading {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* SOCIAL LINKS INSIDE POINT TABLE */
+
+.point-table-socials {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(168,85,247,0.18);
+}
+
+.social-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    font-size: 10px;
+}
+
+.social-date span {
+    color: #b77af0;
+    font-weight: 700;
+}
+
+.social-date strong {
+    color: #eee;
+    font-size: 9px;
+}
+
+.social-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.social-box {
+    min-width: 0;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 11px;
+
+    color: #eee;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: .25s ease;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg,#b94df5,#8129c6);
+    border-radius: 10px;
+    color: white;
+    font-size: 17px;
+}
+
+.social-box:hover {
+    background: #1b1023;
+    border-color: rgba(168,85,247,.4);
+    transform: translateY(-2px);
+}
+
+@media(max-width:550px) {
+    .social-links {
+        gap: 7px;
+    }
+
+    .social-box {
+        min-height: 46px;
+        gap: 6px;
+        padding: 6px;
+        font-size: 7px;
+    }
+
+    .social-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+}

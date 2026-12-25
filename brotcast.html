@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08070e">
+
+  <title>GT ESPORTS INDIA | Broadcast</title>
+
+  <meta name="description" content="Watch GT ESPORTS INDIA live broadcasts, tournament standings and upcoming esports events.">
+
+  <link rel="stylesheet" href="assets/css/broadcast.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="main-header">
+  <div class="container header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="assets/image/logo.png" alt="GT ESPORTS">
+      <span>GT ESPORTS <b>INDIA</b></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="partners.html">PARTNERS</a>
+      <a href="broadcast.html" class="active">BROADCAST</a>
+    </nav>
+
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+
+  </div>
+</header>
+
+
+<main class="container">
+
+  <!-- PAGE TITLE -->
+
+  <section class="page-heading">
+    <span class="eyebrow">GT ESPORTS INDIA OFFICIAL</span>
+    <h1>LIVE BROADCAST</h1>
+    <p>Watch the action. Follow the standings. Experience the battle.</p>
+  </section>
+
+
+  <!-- LIVE BROADCAST CARD -->
+
+  <section class="broadcast-card">
+
+    <div class="broadcast-header">
+      <div>
+        <span class="section-tag">LIVE MATCH CENTER</span>
+        <h2>TOURNAMENT BROADCAST</h2>
+      </div>
+
+      <div class="live-indicator" id="liveIndicator">
+        <span class="live-dot"></span>
+        <span id="liveStatus">LIVE</span>
+      </div>
+    </div>
+
+
+
+
+<div id="persistentYoutubeAudio"
+     style="position:fixed;left:-1000px;top:0;width:200px;height:200px;opacity:0.01;pointer-events:none;">
+</div>
+
+    <!-- YOUTUBE SCREEN + ANNOUNCEMENT -->
+
+    <div class="video-wrapper">
+
+      <div class="video-container">
+        <iframe
+          id="youtubePlayer"
+          src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID"
+          title="GT ESPORTS INDIA Live Broadcast"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- ANNOUNCEMENT ANIMATION -->
+
+      <div class="announcement-overlay" id="announcementOverlay">
+
+        <div class="announcement-content" id="announcementContent">
+
+          <span class="announcement-label" id="announcementLabel">
+            GT ESPORTS INDIA
+          </span>
+
+          <h2 id="announcementTitle">GT DRAYX 4V1</h2>
+
+          <p id="announcementSubtitle">
+            UNBELIEVABLE CLUTCH
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- STREAM INFORMATION -->
+
+    <div class="stream-information">
+
+      <div>
+        <h3 id="streamTitle">GT ESPORTS INDIA LIVE SHOWDOWN</h3>
+        <p>Official Tournament Broadcast</p>
+      </div>
+
+      <span class="on-air-badge">ON AIR</span>
+
+    </div>
+
+<!-- MATCH MOMENTS ANIMATION ZONE -->
+
+<div class="announcement-stage">
+
+  <div class="announcement" id="announcementOverlay">
+
+    <div class="announcement-content" id="announcementContent">
+
+      <span class="announcement-label" id="announcementLabel">
+        GT ESPORTS INDIA
+      </span>
+
+      <h2 id="announcementTitle">GT DRAYX 4V1</h2>
+
+      <p id="announcementSubtitle">
+        UNBELIEVABLE CLUTCH
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="announcement-idle">
+    <span class="moment-dot"></span>
+    MATCH MOMENTS
+    <span class="moment-line"></span>
+    LIVE ACTION
+  </div>
+
+</div>
+
+
+    <!-- COMMENTS + POINT TABLE -->
+
+    <div class="live-dashboard">
+
+      <!-- LIVE COMMENTS -->
+
+      <div class="dashboard-panel">
+
+        <div class="panel-heading">
+          <h3>LIVE COMMENTS</h3>
+          <span>YOUTUBE LIVE CHAT</span>
+        </div>
+
+        <div class="comments-container" id="commentsContainer">
+
+          <div class="comments-placeholder">
+            <span class="placeholder-icon">◉</span>
+            <p>Live chat will appear here.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- LIVE POINT TABLE -->
+
+      <div class="dashboard-panel">
+
+        <div class="panel-heading">
+          <h3>LIVE POINT TABLE</h3>
+          <span id="pointTableStatus">LIVE UPDATE</span>
+        </div>
+
+        <div class="point-table-wrapper" id="pointTableWrapper">
+
+          <table class="point-table">
+
+            <thead>
+              <tr>
+                <th>PL.</th>
+                <th>NAME</th>
+                <th>KILLS</th>
+                <th>TOTAL</th>
+              </tr>
+            </thead>
+
+            <tbody id="pointTableBody">
+              <!-- Firebase teams -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- UPCOMING EVENTS -->
+
+  <section class="events-section">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="eyebrow">DON'T MISS OUT</span>
+        <h2>UPCOMING EVENTS</h2>
+      </div>
+
+      <a href="events.html" class="view-all">
+        VIEW ALL →
+      </a>
+
+    </div>
+
+
+    <div class="events-grid" id="eventsGrid">
+
+      <!-- Events dynamically loaded from Firebase -->
+
+      <div class="events-loading">
+        Loading upcoming events...
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- EVENT BOOKING POPUP -->
+
+<div class="booking-modal" id="bookingModal">
+
+  <div class="booking-box">
+
+    <div class="booking-header">
+
+      <div>
+        <span class="eyebrow">EVENT REGISTRATION</span>
+        <h2>SELECT YOUR SLOTS</h2>
+      </div>
+
+      <button class="close-modal" id="closeBooking">×</button>
+
+    </div>
+
+
+    <div class="booking-event-information">
+      <h3 id="bookingEventName">EVENT NAME</h3>
+      <p id="bookingEventDate">EVENT DATE</p>
+    </div>
+
+
+    <!-- SLOT LEGEND -->
+
+    <div class="slot-legend">
+
+      <span>
+        <i class="legend-golden"></i>
+        Golden Slots
+      </span>
+
+      <span>
+        <i class="legend-silver"></i>
+        Silver Slots
+      </span>
+
+      <span>
+        <i class="legend-booked"></i>
+        Booked
+      </span>
+
+    </div>
+
+
+    <!-- GOLDEN SLOTS -->
+
+    <div class="slot-section">
+
+      <div class="slot-section-heading">
+        <h3>GOLDEN SLOTS</h3>
+        <span id="goldenSlotCount">0 SLOTS</span>
+      </div>
+
+      <div class="slots-grid" id="goldenSlots">
+        <!-- Dynamic golden slots -->
+      </div>
+
+    </div>
+
+
+    <!-- SILVER SLOTS -->
+
+    <div class="slot-section">
+
+      <div class="slot-section-heading">
+        <h3>SILVER SLOTS</h3>
+        <span id="silverSlotCount">0 SLOTS</span>
+      </div>
+
+      <div class="slots-grid" id="silverSlots">
+        <!-- Dynamic silver slots -->
+      </div>
+
+    </div>
+
+
+    <!-- BOOKING TOTAL -->
+
+    <div class="booking-summary">
+
+      <span>SELECTED SLOT</span>
+      <strong id="selectedSlotName">NONE</strong>
+
+      <span>TOTAL PRICE</span>
+      <strong id="selectedSlotPrice">₹0</strong>
+
+    </div>
+
+
+    <button class="booking-confirm-button" id="confirmBooking">
+      CONTINUE TO BOOKING
+    </button>
+
+    <p class="booking-note">
+      Slot availability is subject to confirmation.
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+
+  <div class="container">
+
+    <div class="footer-brand">
+      GT ESPORTS <span>INDIA</span>
+    </div>
+
+    <p>
+      Official Esports Organization
+    </p>
+
+    <p class="copyright">
+      © 2026 GT ESPORTS INDIA. All Rights Reserved.
+    </p>
+
+  </div>
+
+</footer>
+
+<!-- FIREBASE SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
+<!-- BROADCAST JAVASCRIPT -->
+
+<script src="assets/js/broadcast.js"></script>
+
+</body>
+</html>

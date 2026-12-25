@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+
+<title>GT ESPORTS INDIA | Player Profile</title>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/profile.css">
+
+</head>
+
+<body>
+
+<header>
+    <div class="wrap">
+
+      
+<div class="brand">
+    <a href="index.html" class="profile-brand">
+
+        <img
+            src="assets/image/logo.png"
+            alt="GT ESPORTS INDIA Logo"
+        >
+
+        <span>GT ESPORTS INDIA</span>
+
+    </a>
+</div>
+
+
+       
+<button type="button" class="icon-btn"
+        id="profileMenuBtn"
+        aria-label="Menu"
+        aria-expanded="false">
+    ⋮
+</button>
+
+
+    </div>
+</header>
+
+
+<nav class="drawer" id="profileDrawer" hidden>
+  <div class="wrap">
+
+    <a href="index.html">Home</a>
+    <a href="tournaments.html">Tournament</a>
+    <a href="brotcast.html">Brotcast</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About</a>
+    <a href="rulebook.html">Rules</a>
+
+    <div class="menu-divider"></div>
+
+    <button type="button" id="gtLogoutBtn" class="drawer-logout">
+      Logout
+    </button>
+
+  </div>
+</nav>
+
+
+<main class="wrap profile-page">
+
+    <!-- COMMON BANNER -->
+
+    <div class="profile-banner">
+        <img
+            src="assets/image/profile-banner.png"
+            alt="GT ESPORTS INDIA Banner"
+        >
+    </div>
+
+
+<!-- PROFILE INFO -->
+
+<section class="profile-info">
+
+    <!-- AVATAR -->
+    <img
+        class="profile-avatar"
+        id="profileAvatar"
+        alt="Player Avatar"
+    >
+
+    <!-- NAME + HANDLE + BIO -->
+    <div class="profile-details">
+
+        <h1 id="profileName">Loading Profile...</h1>
+
+        <p class="profile-handle" id="profileHandle">
+            @loading
+        </p>
+
+        <p class="profile-bio" id="profileBio">
+            No bio yet.
+        </p>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="profile-actions">
+
+        <button class="btn primary" id="shareProfile">
+            Share Profile
+        </button>
+
+        <button class="btn sec" id="editProfile">
+            Edit Profile
+        </button>
+
+    </div>
+
+</section>
+
+
+    <!-- TABS -->
+
+    <div class="profile-tabs" id="profileTabs" role="tablist">
+
+        <button class="profile-tab active"
+            role="tab"
+            aria-selected="true"
+            data-tab="Home">
+            Home
+        </button>
+
+        <button class="profile-tab"
+            role="tab"
+            aria-selected="false"
+            data-tab="Tickets">
+            Tickets
+        </button>
+
+        <button class="profile-tab"
+            role="tab"
+            aria-selected="false"
+            data-tab="Orders">
+            Orders
+        </button>
+
+        <button class="profile-tab"
+            role="tab"
+            aria-selected="false"
+            data-tab="Team">
+            Team
+        </button>
+
+        <button class="profile-tab"
+            role="tab"
+            aria-selected="false"
+            data-tab="Games">
+            Games
+        </button>
+
+    </div>
+
+    <!-- HOME -->
+
+    <section class="profile-panel" data-panel="Home">
+
+        <div class="profile-box">
+
+            <div class="profile-box-header">
+
+                <h2>Game Profiles</h2>
+
+                <button
+                    class="profile-add-btn"
+                    id="addGameProfile"
+                    aria-label="Add game profile">
+                    +
+                </button>
+
+            </div>
+
+            <div id="gameProfilesList">
+                <div class="profile-empty">
+                    Loading game profiles...
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TICKETS -->
+
+    <section class="profile-panel" data-panel="Tickets" hidden>
+
+        <div class="profile-box">
+
+            <div class="profile-box-header">
+                <h2>Tickets</h2>
+            </div>
+
+            <div id="profileTickets">
+                <div class="profile-empty">
+                    Your tournament tickets will appear here.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ORDERS -->
+
+    <section class="profile-panel" data-panel="Orders" hidden>
+
+        <div class="profile-box">
+
+            <div class="profile-box-header">
+                <h2>Orders</h2>
+            </div>
+
+            <div id="profileOrders">
+                <div class="profile-empty">
+                    You haven't placed any orders yet.
+                    Merch and tournament passes will show up here.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TEAM -->
+
+    <section class="profile-panel" data-panel="Team" hidden>
+
+        <div class="profile-box">
+
+            <div class="profile-box-header">
+
+                <h2>Team</h2>
+
+                <button
+                    class="profile-add-btn"
+                    id="addTeamMember"
+                    aria-label="Add member">
+                    +
+                </button>
+
+            </div>
+
+            <div id="profileMembers">
+                <div class="profile-empty">
+                    No team members added yet.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GAMES -->
+
+    <section class="profile-panel" data-panel="Games" hidden>
+
+        <div class="profile-box">
+
+            <div class="profile-box-header">
+                <h2>Games</h2>
+            </div>
+
+            <div id="profileGamesList">
+                <div class="profile-empty">
+                    Loading selected games...
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- EDIT PROFILE DIALOG -->
+
+<dialog id="editProfileDialog" class="profile-dialog edit-profile-dialog">
+
+    <form method="dialog" id="editProfileForm">
+
+        <h3>Edit Profile</h3>
+
+        <!-- AVATAR SELECTION -->
+
+        <label>Select Avatar</label>
+
+        <div class="edit-avatar-grid" id="editAvatarGrid">
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar1.png">
+                <img src="assets/image/avatars/avatar1.png" alt="Avatar 1">
+            </button>
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar2.png">
+                <img src="assets/image/avatars/avatar2.png" alt="Avatar 2">
+            </button>
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar3.png">
+                <img src="assets/image/avatars/avatar3.png" alt="Avatar 3">
+            </button>
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar4.png">
+                <img src="assets/image/avatars/avatar4.png" alt="Avatar 4">
+            </button>
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar5.png">
+                <img src="assets/image/avatars/avatar5.png" alt="Avatar 5">
+            </button>
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar6.png">
+                <img src="assets/image/avatars/avatar6.png" alt="Avatar 6">
+            </button>
+
+            <button type="button" class="edit-avatar-option" data-avatar="assets/image/avatars/avatar7.png">
+                <img src="assets/image/avatars/avatar7.png" alt="Avatar 7">
+            </button>
+
+        </div>
+
+        <!-- EDIT NAME -->
+
+        <label for="editTeamName">Edit Name</label>
+        <input
+            type="text"
+            id="editTeamName"
+            maxlength="40"
+            placeholder="Enter your name"
+            required
+        >
+
+        <!-- EDIT HANDLE -->
+
+        <label for="editHandle">Edit Handle</label>
+        <input
+            type="text"
+            id="editHandle"
+            maxlength="30"
+            placeholder="Enter your game handle"
+            required
+        >
+
+        <!-- EDIT BIO -->
+
+        <label for="editBio">Edit Bio</label>
+        <textarea
+            id="editBio"
+            maxlength="240"
+            placeholder="Write something about yourself..."
+        ></textarea>
+
+        <!-- ACTIONS -->
+
+        <div class="profile-dialog-actions">
+
+            <button type="button" class="btn sec" data-profile-close>
+                Cancel
+            </button>
+
+            <button type="submit" class="btn primary" value="save">
+                Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- GAME PROFILE DIALOG -->
+
+<dialog id="addGameDialog" class="profile-dialog">
+
+    <form method="dialog" id="addGameForm">
+
+        <h3 id="gameDialogTitle">Add Game Profile</h3>
+
+        <label for="gameName">Game</label>
+
+        <select id="gameName">
+            <option>Free Fire</option>
+            <option>BGMI</option>
+            <option>PUBG</option>
+            <option>Valorant</option>
+            <option>COD Mobile</option>
+        </select>
+
+        <label for="gameIGN">In-Game Name</label>
+
+        <input id="gameIGN" maxlength="30" required>
+
+        <div class="profile-dialog-actions">
+
+            <button type="button" class="btn sec" data-profile-close>
+                Cancel
+            </button>
+
+            <button class="btn primary" value="save">
+                Save
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- CREATE TEAM DIALOG -->
+
+<dialog id="addMemberDialog" class="profile-dialog gt-create-team-dialog">
+
+    <form id="addMemberForm">
+
+        <h3>Create Your Team</h3>
+
+        <label for="teamGame">Select Game</label>
+        <select id="teamGame" required>
+            <option value="">Choose Game</option>
+            <option>Free Fire</option>
+            <option>BGMI</option>
+            <option>Valorant</option>
+            <option>Counter Strike</option>
+            <option>MOBA Legend 5v5</option>
+            <option>E-Football</option>
+        </select>
+
+        <label for="teamName">Team Name</label>
+        <input
+            id="teamName"
+            type="text"
+            maxlength="40"
+            placeholder="Enter Team Name"
+            required
+        >
+
+        <div class="gt-team-player-heading">
+            <h4>Team Players</h4>
+            <span>4 Required + 1 Optional</span>
+        </div>
+
+        <div id="teamPlayerFields"></div>
+
+        <div class="profile-dialog-actions">
+
+            <button type="button" class="btn sec" data-profile-close>
+                Cancel
+            </button>
+
+            <button type="submit" class="btn primary" id="createTeamBtn">
+                Create Team
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<div class="toast" id="profileToast" role="status"></div>
+
+<script type="module" src="assets/js/script.js"></script>
+<script type="module" src="assets/js/profile.js"></script>
+
+
+
+</body>
+</html>

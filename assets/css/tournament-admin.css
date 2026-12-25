@@ -1,0 +1,686 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #08070e;
+  --panel: #100d19;
+  --panel2: #171225;
+  --purple: #a855f7;
+  --purple-light: #c084fc;
+  --border: rgba(168,85,247,.22);
+  --text: #f5f0ff;
+  --muted: #92899f;
+  --danger: #ff647c;
+  --success: #8ee0a7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(126,34,206,.18), transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =====================================
+   TOPBAR
+===================================== */
+
+.topbar {
+  min-height: 76px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 5%;
+  background: rgba(10,8,17,.94);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  text-decoration: none;
+  background: #1a1327;
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.back-btn:hover {
+  background: var(--purple);
+  transform: translateX(-3px);
+}
+
+.topbar > div:nth-child(2) {
+  flex: 1;
+}
+
+.topbar span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--purple-light);
+  font-weight: 600;
+}
+
+.topbar h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  margin-top: 3px;
+}
+
+.connection {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--success);
+}
+
+/* =====================================
+   PAGE
+===================================== */
+
+.page {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  padding: 42px 0 80px;
+}
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+.page-heading > span {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--purple-light);
+  font-weight: 600;
+}
+
+.page-heading h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(27px, 5vw, 43px);
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.page-heading h1 b {
+  color: var(--purple-light);
+}
+
+.page-heading p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =====================================
+   EDITOR
+===================================== */
+
+.editor {
+  background: linear-gradient(145deg, #120e1d, #0e0b16);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.28);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-title h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.section-title > span {
+  color: var(--purple-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =====================================
+   FORM GRID
+===================================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: #d5c9e5;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  background: #090711;
+  border: 1px solid rgba(168,85,247,.2);
+  border-radius: 10px;
+  outline: none;
+  color: white;
+  padding: 13px 14px;
+  font-size: 12px;
+  transition: border .25s, box-shadow .25s;
+}
+
+.field input,
+.field select {
+  min-height: 45px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #625a70;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(168,85,247,.1);
+}
+
+.field select {
+  color-scheme: dark;
+}
+
+.field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* =====================================
+   BANNER PREVIEW
+===================================== */
+
+.preview-wrap {
+  width: 100%;
+  margin-top: 5px;
+}
+
+#bannerPreview {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+#bannerPreview[hidden] {
+  display: none;
+}
+
+/* =====================================
+   EXTRA ADMIN SECTIONS
+===================================== */
+
+.admin-extra-section {
+  margin-top: 32px;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(168,85,247,.035);
+}
+
+.admin-extra-section .section-title {
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(168,85,247,.13);
+  margin-bottom: 18px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: -5px 0 18px;
+}
+
+/* =====================================
+   DYNAMIC ITEMS
+===================================== */
+
+.admin-dynamic-item {
+  position: relative;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  background: #0b0912;
+  border: 1px solid rgba(168,85,247,.2);
+  animation: itemEnter .3s ease;
+}
+
+@keyframes itemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-dynamic-item .section-title {
+  margin-bottom: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(168,85,247,.12);
+}
+
+.admin-dynamic-item .section-title h2 {
+  color: var(--purple-light);
+  font-size: 11px;
+}
+
+.admin-dynamic-item .form-grid {
+  gap: 15px;
+}
+
+.remove-dynamic-btn {
+  background: rgba(255,100,124,.08);
+  border: 1px solid rgba(255,100,124,.25);
+  color: #ff8497;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.remove-dynamic-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* =====================================
+   CHECKBOX
+===================================== */
+
+.checkbox-field {
+  margin-top: 25px;
+}
+
+.checkbox-field label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #d9d1e5;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--purple);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  transition: .25s;
+}
+
+.primary-btn {
+  color: white;
+  border: 1px solid var(--purple);
+  background: linear-gradient(120deg, #7e22ce, #a855f7);
+  box-shadow: 0 7px 22px rgba(168,85,247,.16);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(168,85,247,.3);
+}
+
+.primary-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-btn {
+  color: #d8b8ff;
+  border: 1px solid rgba(168,85,247,.35);
+  background: rgba(168,85,247,.09);
+}
+
+.secondary-btn:hover {
+  background: rgba(168,85,247,.2);
+  border-color: var(--purple);
+}
+
+.form-message {
+  min-height: 20px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* =====================================
+   TOURNAMENT LIST
+===================================== */
+
+.list-section {
+  margin-top: 48px;
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.list-heading span {
+  color: var(--purple-light);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.list-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  margin-top: 7px;
+}
+
+.list-heading strong {
+  color: var(--purple-light);
+  font-size: 11px;
+}
+
+.tournament-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.admin-tournament {
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #151020, #0e0b16);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.admin-tournament > img,
+.admin-tournament > div:first-child {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  background: #1a1228;
+}
+
+.t-info {
+  padding: 17px;
+}
+
+.t-info h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+
+.t-info p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.t-status {
+  display: inline-block;
+  margin-top: 13px;
+  color: var(--purple-light);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.t-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 17px 17px;
+}
+
+.t-actions button {
+  flex: 1;
+  min-height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: #e6d9f5;
+  background: #1b1428;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 7px;
+  transition: .2s;
+}
+
+.t-actions button:hover {
+  background: var(--purple);
+  color: white;
+}
+
+.t-actions .delete-btn {
+  color: #ff8295;
+  border-color: rgba(255,100,124,.2);
+  background: rgba(255,100,124,.06);
+}
+
+.t-actions .delete-btn:hover {
+  background: #d93655;
+  color: white;
+}
+
+/* =====================================
+   LOADING / EMPTY
+===================================== */
+
+.loading-state,
+.empty-state {
+  padding: 35px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.loading-state i {
+  color: var(--purple-light);
+  margin-right: 8px;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+
+  .topbar {
+    min-height: 65px;
+    padding: 10px 4%;
+    gap: 11px;
+  }
+
+  .topbar h2 {
+    font-size: 12px;
+  }
+
+  .topbar span {
+    font-size: 8px;
+  }
+
+  .connection {
+    font-size: 8px;
+  }
+
+  .page {
+    width: 92%;
+    padding-top: 28px;
+  }
+
+  .editor {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .admin-extra-section {
+    padding: 15px;
+    margin-top: 24px;
+  }
+
+  .admin-dynamic-item {
+    padding: 13px;
+  }
+
+  .tournament-list {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .list-heading h2 {
+    font-size: 15px;
+  }
+
+  .section-title h2 {
+    font-size: 11px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .connection {
+    font-size: 7px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .admin-extra-section .section-title {
+    align-items: flex-start;
+  }
+
+  .section-title > span {
+    font-size: 8px;
+  }
+
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

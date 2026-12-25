@@ -1,0 +1,1059 @@
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--purple:#a855f7;
+--light:#c084fc;
+--dark:#7e22ce;
+--bg:#050505;
+--card:#0d0b10;
+--border:#251c2e;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:#fff;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+.container{
+max-width:1450px;
+margin:auto;
+padding:22px;
+position:relative;
+z-index:1;
+}
+
+.glow{
+position:fixed;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(140px);
+opacity:.13;
+pointer-events:none;
+z-index:-1;
+}
+
+.glow-one{
+background:#9333ea;
+top:100px;
+left:-200px;
+}
+
+.glow-two{
+background:#6b21a8;
+bottom:100px;
+right:-200px;
+}
+
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 22px;
+background:#0b0b0be8;
+border:1px solid var(--border);
+border-radius:15px;
+backdrop-filter:blur(15px);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+text-decoration:none;
+color:white;
+}
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+}
+
+.brand h2{
+font-family:Orbitron;
+font-size:14px;
+}
+
+.brand span{
+font-size:10px;
+letter-spacing:3px;
+color:var(--purple);
+}
+
+.home-btn{
+display:flex;
+align-items:center;
+gap:8px;
+padding:11px 20px;
+background:linear-gradient(135deg,var(--light),var(--dark));
+color:white;
+border-radius:8px;
+text-decoration:none;
+font-size:11px;
+font-weight:700;
+transition:.3s;
+}
+
+.home-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 20px #a855f755;
+}
+
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:95px 15px 75px;
+background:radial-gradient(ellipse at center,#1b1028,transparent 65%);
+}
+
+.hero-tag{
+display:inline-flex;
+align-items:center;
+gap:9px;
+padding:10px 18px;
+background:#160d20;
+border:1px solid #48265f;
+border-radius:50px;
+color:var(--light);
+font-size:9px;
+letter-spacing:2px;
+}
+
+.live-dot{
+width:7px;
+height:7px;
+background:var(--purple);
+border-radius:50%;
+box-shadow:0 0 12px var(--purple);
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{
+opacity:.3;
+transform:scale(.7);
+}
+}
+
+.hero h1{
+font-family:Orbitron;
+font-size:clamp(35px,6vw,70px);
+font-weight:900;
+margin:27px 0 15px;
+animation:reveal 1s ease;
+}
+
+.hero h1 span{
+color:var(--purple);
+text-shadow:0 0 30px #a855f755;
+}
+
+.hero-subtitle{
+font-size:11px;
+letter-spacing:4px;
+color:#ddd;
+}
+
+.hero-description{
+max-width:650px;
+margin:20px auto;
+font-size:12px;
+line-height:2;
+color:#999;
+}
+
+.hero-stats{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:35px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.hero-stats div:not(.stat-divider){
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+
+.hero-stats strong{
+font-family:Orbitron;
+font-size:25px;
+color:var(--light);
+}
+
+.hero-stats span{
+font-size:8px;
+letter-spacing:2px;
+color:#888;
+}
+
+.stat-divider{
+width:1px;
+height:35px;
+background:#382344;
+}
+
+
+/* SECTION */
+
+.partner-section{
+padding:65px 0 20px;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:35px;
+}
+
+.section-heading>span{
+font-size:10px;
+letter-spacing:3px;
+color:var(--purple);
+}
+
+.section-heading h2{
+font-family:Orbitron;
+font-size:clamp(22px,4vw,32px);
+margin:12px 0;
+}
+
+.section-heading h2 b{
+color:var(--purple);
+}
+
+.section-heading p{
+font-size:10px;
+letter-spacing:2px;
+color:#888;
+}
+
+
+/* FEATURED PARTNER */
+
+.featured-grid{
+display:flex;
+justify-content:center;
+}
+
+.featured-card{
+width:100%;
+max-width:850px;
+padding:30px;
+border:1px solid #49305a;
+border-radius:18px;
+background:linear-gradient(145deg,#180f22,#0a090c);
+position:relative;
+overflow:hidden;
+transition:.4s;
+}
+
+.featured-card:hover{
+border-color:var(--purple);
+transform:translateY(-5px);
+box-shadow:0 15px 50px #a855f722;
+}
+
+.card-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.category-label{
+font-size:9px;
+letter-spacing:2px;
+color:var(--light);
+padding:8px 13px;
+border:1px solid #65417e;
+border-radius:5px;
+background:#20132b;
+}
+
+.card-number{
+font-family:Orbitron;
+font-size:25px;
+color:#ffffff35;
+}
+
+.brand-visual{
+height:190px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+margin:15px 0;
+}
+
+.brand-symbol{
+font-family:Orbitron;
+font-size:75px;
+font-weight:900;
+letter-spacing:-5px;
+color:#fff;
+}
+
+.brand-name{
+font-family:Orbitron;
+font-size:25px;
+font-weight:800;
+color:#ff4545;
+letter-spacing:4px;
+}
+
+.partner-details{
+border-top:1px solid var(--border);
+padding-top:20px;
+}
+
+.partner-details h3{
+font-family:Orbitron;
+font-size:16px;
+}
+
+.partner-details p{
+font-size:11px;
+line-height:2;
+color:#999;
+margin:12px 0;
+}
+
+.partner-category{
+font-size:9px;
+letter-spacing:2px;
+color:var(--purple);
+}
+
+
+/* OFFICIAL PARTNER */
+
+.official-grid{
+display:flex;
+justify-content:center;
+}
+
+.partner-card{
+width:100%;
+max-width:600px;
+padding:25px;
+background:#0d0b10;
+border:1px solid var(--border);
+border-radius:16px;
+transition:.4s;
+}
+
+.partner-card:hover{
+border-color:var(--purple);
+transform:translateY(-5px);
+}
+
+.verified-icon{
+font-size:23px;
+color:var(--purple);
+}
+
+.community-visual{
+height:180px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:radial-gradient(ellipse,#251332,transparent 75%);
+margin:15px 0;
+}
+
+.community-icon{
+font-size:48px;
+color:var(--light);
+margin-bottom:10px;
+}
+
+.community-visual h2{
+font-family:Orbitron;
+font-size:30px;
+}
+
+.community-visual span{
+font-family:Orbitron;
+font-size:14px;
+letter-spacing:4px;
+color:var(--purple);
+}
+
+
+/* SPONSORS */
+
+.sponsor-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.sponsor-card{
+padding:22px;
+border:1px solid var(--border);
+background:linear-gradient(145deg,#100d14,#090909);
+border-radius:15px;
+transition:.4s;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.sponsor-card:hover{
+transform:translateY(-7px);
+border-color:var(--purple);
+box-shadow:0 10px 35px #a855f722;
+}
+
+.sponsor-top{
+display:flex;
+justify-content:space-between;
+font-size:8px;
+letter-spacing:2px;
+color:#888;
+}
+
+.sponsor-logo{
+height:150px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+}
+
+.infinix-logo i{
+font-size:45px;
+color:var(--purple);
+}
+
+.infinix-logo h2{
+font-family:Orbitron;
+font-size:30px;
+font-weight:900;
+}
+
+.iqoo-logo h2{
+font-family:Orbitron;
+font-size:52px;
+font-weight:900;
+font-style:italic;
+letter-spacing:-4px;
+}
+
+.amd-small{
+flex-direction:column;
+}
+
+.amd-small h2{
+font-family:Orbitron;
+font-size:48px;
+}
+
+.amd-small span{
+font-family:Orbitron;
+font-size:16px;
+letter-spacing:3px;
+color:#ff4545;
+}
+
+.sponsor-card h3{
+font-family:Orbitron;
+font-size:14px;
+}
+
+.sponsor-card>p{
+font-size:9px;
+letter-spacing:1px;
+color:#888;
+margin-top:10px;
+}
+
+
+/* GLOBAL ESPORTS */
+
+.global-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.global-card{
+display:flex;
+align-items:center;
+gap:25px;
+padding:30px;
+border:1px solid var(--border);
+border-radius:16px;
+background:#0c0a10;
+transition:.4s;
+}
+
+.global-card:hover{
+transform:translateY(-5px);
+border-color:var(--purple);
+}
+
+.global-icon{
+width:90px;
+height:90px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+font-size:42px;
+color:var(--light);
+background:#1b1025;
+border:1px solid #51356a;
+border-radius:18px;
+}
+
+.global-label{
+font-size:9px;
+color:var(--purple);
+letter-spacing:2px;
+}
+
+.global-content h2{
+font-family:Orbitron;
+font-size:34px;
+margin:7px 0;
+}
+
+.global-content h3{
+font-size:10px;
+letter-spacing:2px;
+}
+
+.global-content p{
+font-size:10px;
+color:#999;
+line-height:1.8;
+margin:10px 0;
+}
+
+.global-status{
+display:inline-block;
+font-size:8px;
+letter-spacing:1px;
+color:var(--light);
+padding:7px 10px;
+background:#20132b;
+border-radius:5px;
+}
+
+
+/* BENEFITS */
+
+.benefits-section{
+padding:75px 0;
+}
+
+.benefits-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.benefit-card{
+padding:25px 18px;
+background:#0d0b10;
+border:1px solid var(--border);
+border-radius:13px;
+transition:.3s;
+}
+
+.benefit-card:hover{
+border-color:var(--purple);
+background:#160e20;
+transform:translateY(-5px);
+}
+
+.benefit-card i{
+font-size:30px;
+color:var(--purple);
+}
+
+.benefit-card h3{
+font-family:Orbitron;
+font-size:12px;
+margin:18px 0 10px;
+}
+
+.benefit-card p{
+font-size:10px;
+color:#999;
+line-height:2;
+}
+
+
+/* COLLABORATION */
+
+.collaboration{
+position:relative;
+overflow:hidden;
+padding:65px 40px;
+background:linear-gradient(110deg,#1a0d26,#09080c);
+border:1px solid #49305a;
+border-radius:18px;
+margin:20px 0 60px;
+}
+
+.collab-content{
+position:relative;
+z-index:2;
+max-width:750px;
+}
+
+.collab-content>span{
+font-size:10px;
+letter-spacing:3px;
+color:var(--purple);
+}
+
+.collab-content h2{
+font-family:Orbitron;
+font-size:clamp(24px,4vw,40px);
+margin:15px 0;
+}
+
+.collab-content h2 b{
+color:var(--purple);
+}
+
+.collab-content p{
+font-size:12px;
+line-height:2;
+color:#999;
+max-width:600px;
+margin-bottom:25px;
+}
+
+.collab-btn{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:14px 23px;
+background:linear-gradient(135deg,var(--light),var(--dark));
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-size:11px;
+font-weight:700;
+transition:.3s;
+}
+
+.collab-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 25px #a855f755;
+}
+
+.collab-watermark{
+position:absolute;
+right:35px;
+top:50%;
+transform:translateY(-50%) rotate(-12deg);
+font-family:Orbitron;
+font-size:200px;
+font-weight:900;
+color:#ffffff08;
+}
+
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+padding:35px 10px 25px;
+border-top:1px solid var(--border);
+}
+
+.footer-brand{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+}
+
+.footer-brand img{
+width:42px;
+height:42px;
+object-fit:contain;
+}
+
+.footer-brand h2{
+font-family:Orbitron;
+font-size:14px;
+}
+
+.footer>p{
+font-size:9px;
+letter-spacing:3px;
+color:var(--purple);
+margin-top:15px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:25px;
+}
+
+.footer-links a{
+text-decoration:none;
+font-size:10px;
+color:#888;
+transition:.3s;
+}
+
+.footer-links a:hover{
+color:var(--purple);
+}
+
+.footer-line{
+max-width:600px;
+height:1px;
+background:#28202e;
+margin:25px auto;
+}
+
+.footer>span{
+font-size:9px;
+color:#666;
+}
+
+
+/* ANIMATION */
+
+@keyframes reveal{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+.sponsor-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.benefits-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.global-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.container{
+padding:12px;
+}
+
+.header{
+padding:12px;
+}
+
+.brand img{
+width:40px;
+height:40px;
+}
+
+.brand h2{
+font-size:11px;
+}
+
+.home-btn{
+padding:10px 13px;
+font-size:9px;
+}
+
+.hero{
+padding:70px 5px 55px;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+.hero-subtitle{
+font-size:9px;
+letter-spacing:2px;
+}
+
+.hero-description{
+font-size:10px;
+}
+
+.hero-stats{
+gap:20px;
+}
+
+.hero-stats strong{
+font-size:20px;
+}
+
+.hero-stats span{
+font-size:7px;
+}
+
+.stat-divider{
+height:25px;
+}
+
+.partner-section{
+padding-top:45px;
+}
+
+.section-heading h2{
+font-size:22px;
+}
+
+.featured-card{
+padding:20px;
+}
+
+.brand-visual{
+height:150px;
+}
+
+.brand-symbol{
+font-size:55px;
+}
+
+.brand-name{
+font-size:20px;
+}
+
+.sponsor-grid{
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.sponsor-card{
+padding:14px 9px;
+}
+
+.sponsor-logo{
+height:110px;
+}
+
+.infinix-logo h2{
+font-size:18px;
+}
+
+.infinix-logo i{
+font-size:25px;
+}
+
+.iqoo-logo h2{
+font-size:35px;
+}
+
+.amd-small h2{
+font-size:34px;
+}
+
+.amd-small span{
+font-size:11px;
+}
+
+.sponsor-card h3{
+font-size:10px;
+}
+
+.sponsor-card>p{
+font-size:7px;
+}
+
+.global-card{
+padding:18px 13px;
+gap:13px;
+}
+
+.global-icon{
+width:60px;
+height:60px;
+font-size:28px;
+border-radius:12px;
+}
+
+.global-content h2{
+font-size:26px;
+}
+
+.global-content h3{
+font-size:8px;
+}
+
+.global-content p{
+font-size:9px;
+}
+
+.global-status{
+font-size:7px;
+}
+
+.benefits-grid{
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.benefit-card{
+padding:17px 12px;
+}
+
+.benefit-card h3{
+font-size:10px;
+}
+
+.benefit-card p{
+font-size:9px;
+}
+
+.collaboration{
+padding:40px 20px;
+}
+
+.collab-content h2{
+font-size:25px;
+}
+
+.collab-content p{
+font-size:10px;
+}
+
+.collab-watermark{
+font-size:100px;
+right:5px;
+}
+
+.footer-brand h2{
+font-size:11px;
+}
+
+.footer-links{
+gap:15px;
+}
+
+}
+
+@media(max-width:350px){
+
+.sponsor-grid{
+grid-template-columns:1fr;
+}
+
+.benefits-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+/* OFFICIAL BRAND LOGO IMAGES */
+
+.brand-visual,
+.community-visual,
+.sponsor-logo,
+.global-icon{
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.brand-visual img{
+width:75%;
+height:150px;
+object-fit:contain;
+}
+
+.community-visual img{
+width:80%;
+height:140px;
+object-fit:contain;
+}
+
+.sponsor-logo img{
+width:85%;
+height:100px;
+object-fit:contain;
+transition:.4s;
+}
+
+.sponsor-card:hover .sponsor-logo img{
+transform:scale(1.08);
+}
+
+.global-icon{
+width:110px;
+height:110px;
+flex-shrink:0;
+padding:12px;
+}
+
+.global-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.featured-card img,
+.partner-card img,
+.sponsor-card img,
+.global-card img{
+display:block;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.brand-visual img{
+height:120px;
+}
+
+.community-visual img{
+height:115px;
+}
+
+.sponsor-logo img{
+height:80px;
+}
+
+.global-icon{
+width:65px;
+height:65px;
+padding:7px;
+}
+
+}

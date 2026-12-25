@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08050d">
+
+    <title>GT ESPORTS INDIA | Results</title>
+
+    <link rel="stylesheet" href="assets/css/results.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- PAGE BACKGROUND -->
+    <div class="page-background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+            <img src="assets/image/logo.png" alt="GT ESPORTS Logo">
+            <div class="brand-text">
+                <h2>GT ESPORTS</h2>
+                <span>INDIA</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="home-btn">
+            <i class="fa-solid fa-house"></i>
+            <span>HOME</span>
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="results-container">
+
+        <!-- PAGE TITLE -->
+        <section class="page-heading">
+
+            <span class="heading-tag">
+                OFFICIAL MATCH RECORDS
+            </span>
+
+            <h1>
+                MATCH <span>RESULTS</span>
+            </h1>
+
+            <p>
+                Check official scrims and tournament point tables.
+            </p>
+
+            <div class="heading-line"></div>
+
+        </section>
+
+
+        <!-- RESULT TYPE SELECTOR -->
+        <section class="result-section">
+
+            <div class="result-tabs">
+
+                <button
+                    type="button"
+                    class="result-tab active"
+                    id="scrimsTab"
+                    data-tab="scrims">
+
+                    <i class="fa-solid fa-crosshairs"></i>
+
+                    <span>SCRIMS RESULTS</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="result-tab"
+                    id="tournamentsTab"
+                    data-tab="tournaments">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    <span>TOURNAMENT RESULTS</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- SCRIMS RESULTS PANEL -->
+            <div class="result-panel active" id="scrimsPanel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-icon">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+
+                    <div>
+                        <h2>SCRIMS RESULTS</h2>
+                        <p>Select scrim date and time to view results.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="filter-card">
+
+                    <div class="filter-group">
+
+                        <label for="scrimDate">
+                            <i class="fa-regular fa-calendar"></i>
+                            SELECT DATE
+                        </label>
+
+                        <input
+                            type="date"
+                            id="scrimDate"
+                            class="filter-input">
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <label for="scrimTime">
+                            <i class="fa-regular fa-clock"></i>
+                            SELECT TIME
+                        </label>
+
+                        <select
+                            id="scrimTime"
+                            class="filter-input"
+                            disabled>
+
+                            <option value="">
+                                Select date first
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="view-result-btn"
+                        id="viewScrimResultBtn"
+                        disabled>
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        VIEW SCRIM RESULT
+
+                    </button>
+
+                </div>
+
+
+                <!-- SCRIM RESULT INFORMATION -->
+                <div class="result-info" id="scrimResultInfo" hidden>
+
+                    <div>
+                        <span>SCRIM DATE</span>
+                        <strong id="scrimResultDate">--</strong>
+                    </div>
+
+                    <div>
+                        <span>SCRIM TIME</span>
+                        <strong id="scrimResultTime">--</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- SCRIM TABLE -->
+                <div class="point-table-card" id="scrimTableCard" hidden>
+
+                    <div class="table-heading">
+                        <div>
+                            <h3>SCRIM POINT TABLE</h3>
+                            <p>Official match standings</p>
+                        </div>
+
+                        <span class="table-status">
+                            <i class="fa-solid fa-circle"></i>
+                            RESULT
+                        </span>
+                    </div>
+
+
+                    <div class="result-table-scroll">
+
+                        <table class="result-point-table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>TEAM</th>
+                                    <th>BOOYAH</th>
+                                    <th>KILLS</th>
+                                    <th>PLACE</th>
+                                    <th>TOTAL</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="scrimPointTableBody">
+                                <!-- Firebase result rows -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-message" id="scrimMessage">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>Select a date and time to view scrim results.</p>
+                </div>
+
+            </div>
+
+
+
+            <!-- TOURNAMENT RESULTS PANEL -->
+            <div class="result-panel" id="tournamentsPanel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <div>
+                        <h2>TOURNAMENT RESULTS</h2>
+                        <p>Select tournament, round and group to view results.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="filter-card">
+
+                    <div class="filter-group">
+
+                        <label for="resultTournamentSelect">
+                            <i class="fa-solid fa-trophy"></i>
+                            SELECT TOURNAMENT
+                        </label>
+
+                        <select
+                            id="resultTournamentSelect"
+                            class="filter-input">
+
+                            <option value="">
+                                Loading tournaments...
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <label for="resultRoundSelect">
+                            <i class="fa-solid fa-layer-group"></i>
+                            SELECT ROUND
+                        </label>
+
+                        <select
+                            id="resultRoundSelect"
+                            class="filter-input"
+                            disabled>
+
+                            <option value="">
+                                Select tournament first
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <label for="resultGroupSelect">
+                            <i class="fa-solid fa-users"></i>
+                            SELECT GROUP
+                        </label>
+
+                        <select
+                            id="resultGroupSelect"
+                            class="filter-input"
+                            disabled>
+
+                            <option value="">
+                                Select round first
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="view-result-btn"
+                        id="viewTournamentResultBtn"
+                        disabled>
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        VIEW TOURNAMENT RESULT
+
+                    </button>
+
+                </div>
+
+
+                <!-- TOURNAMENT RESULT INFORMATION -->
+                <div class="result-info" id="tournamentResultInfo" hidden>
+
+                    <div>
+                        <span>TOURNAMENT</span>
+                        <strong id="tournamentResultName">--</strong>
+                    </div>
+
+                    <div>
+                        <span>ROUND</span>
+                        <strong id="tournamentResultRound">--</strong>
+                    </div>
+
+                    <div>
+                        <span>GROUP</span>
+                        <strong id="tournamentResultGroup">--</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- TOURNAMENT TABLE -->
+                <div class="point-table-card" id="tournamentTableCard" hidden>
+
+                    <div class="table-heading">
+
+                        <div>
+                            <h3>TOURNAMENT POINT TABLE</h3>
+                            <p>Official tournament standings</p>
+                        </div>
+
+                        <span class="table-status">
+                            <i class="fa-solid fa-circle"></i>
+                            RESULT
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-table-scroll">
+
+                        <table class="result-point-table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>TEAM</th>
+                                    <th>BOOYAH</th>
+                                    <th>KILLS</th>
+                                    <th>PLACE</th>
+                                    <th>TOTAL</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tournamentPointTableBody">
+                                <!-- Firebase result rows -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+<div class="point-table-socials">
+
+    <div class="social-date">
+        <span><i class="fa-regular fa-calendar"></i> GT ESPORTS INDIA OFFICIAL</span>
+        <strong>https//gtesportsindia.com</strong>
+    </div>
+
+    <div class="social-links">
+
+        <a href="https://www.instagram.com/gt_esports_india/"
+           target="_blank" class="social-box">
+
+            <span class="social-icon">
+                <i class="fa-brands fa-instagram"></i>
+            </span>
+
+            <span>@gt_esports_india</span>
+        </a>
+
+        <a href="https://www.youtube.com/@GT_ESPORTS_INDIA_OFFICIAL"
+           target="_blank" class="social-box">
+
+            <span class="social-icon">
+                <i class="fa-brands fa-youtube"></i>
+            </span>
+
+            <span>@gt_esports_india_official</span>
+        </a>
+
+    </div>
+</div>
+
+                </div>
+
+
+                <div class="result-message" id="tournamentMessage">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        Select tournament, round and group to view results.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-line"></div>
+
+        <p>
+            © 2026 GT ESPORTS INDIA.
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <span>COMPETE • DOMINATE • CONQUER</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="assets/js/results.js"></script>
+
+</body>
+</html>

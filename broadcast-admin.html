@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080610">
+
+<title>Broadcast Control | GT ESPORTS INDIA</title>
+
+<link rel="stylesheet" href="assets/css/broadcast-admin.css">
+</head>
+
+<body>
+
+<div class="broadcast-admin">
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-brand">
+      <img src="assets/image/logo.png" alt="GT ESPORTS">
+      <div>
+        <h1>GT ESPORTS INDIA</h1>
+        <p>BROADCAST CONTROL CENTER</p>
+      </div>
+    </div>
+
+    <div class="header-status">
+      <span class="status-light"></span>
+      ADMIN CONTROL
+    </div>
+  </header>
+
+  <!-- MAIN SCREEN -->
+  <section class="main-section">
+
+    <div class="section-title">
+      <div>
+        <h2>Main Broadcast Screen</h2>
+        <p>This is the screen currently selected for your public broadcast.</p>
+      </div>
+
+      <span class="selected-label" id="selectedScreenLabel">
+        YOUTUBE LIVE
+      </span>
+    </div>
+
+    <div class="main-preview">
+
+      <!-- YOUTUBE -->
+      <div class="screen-view active" id="mainYoutube">
+        <iframe
+          id="mainYoutubeFrame"
+          src=""
+          title="YouTube Live"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+
+        <div class="empty-preview" id="youtubeEmpty">
+          <div class="big-icon">▶</div>
+          <h2>YOUTUBE LIVE</h2>
+          <p>Connect your YouTube live stream to preview it here.</p>
+        </div>
+      </div>
+
+      <!-- POINT TABLE -->
+      <div class="screen-view" id="mainPointTable">
+        <div class="point-preview-content">
+          <div class="point-heading">
+            <span>GT ESPORTS INDIA</span>
+            <h2>LIVE POINT TABLE</h2>
+            <p>TOURNAMENT STANDINGS</p>
+          </div>
+
+          <div class="point-table-scroll">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>POS</th>
+                  <th>TEAM NAME</th>
+                  <th>KILLS</th>
+                  <th>POINTS</th>
+                  <th>TOTAL</th>
+                </tr>
+              </thead>
+              <tbody id="mainPointTableBody">
+                <tr><td>01</td><td>GT TEAM</td><td>12</td><td>15</td><td>27</td></tr>
+                <tr><td>02</td><td>TEAM ALPHA</td><td>10</td><td>12</td><td>22</td></tr>
+                <tr><td>03</td><td>TEAM BETA</td><td>08</td><td>10</td><td>18</td></tr>
+                <tr><td>04</td><td>TEAM GAMMA</td><td>07</td><td>09</td><td>16</td></tr>
+                <tr><td>05</td><td>TEAM DELTA</td><td>06</td><td>08</td><td>14</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STARTING -->
+      <div class="screen-view" id="mainStarting">
+        <video id="mainStartingVideo" controls playsinline></video>
+
+        <div class="media-placeholder" id="startingPlaceholder">
+          <div class="big-icon">◉</div>
+          <h2>STREAM STARTING</h2>
+          <p>Starting banner or intro video</p>
+        </div>
+      </div>
+
+      <!-- ENDING -->
+      <div class="screen-view" id="mainEnding">
+        <video id="mainEndingVideo" controls playsinline></video>
+
+        <div class="media-placeholder" id="endingPlaceholder">
+          <div class="big-icon">◈</div>
+          <h2>STREAM ENDING</h2>
+          <p>Ending banner or outro video</p>
+        </div>
+      </div>
+
+      <!-- TOURNAMENT HIGHLIGHTS -->
+      <div class="screen-view" id="mainHighlights">
+        <video id="mainHighlightsVideo" controls playsinline></video>
+        <img id="mainHighlightsImage" alt="Tournament Highlights">
+        <div class="media-placeholder" id="highlightsPlaceholder">
+          <div class="big-icon">▶</div>
+          <h2>BOOYAH SCREEN</h2>
+          <p>GT ESPORTS BOOYAH SCREEN</p>
+        </div>
+      </div>
+
+      <!-- TEAM SHOWCASE -->
+      <div class="screen-view" id="mainTeamShowcase">
+        <video id="mainTeamVideo" controls playsinline></video>
+        <img id="mainTeamImage" alt="GT Team Showcase">
+        <div class="media-placeholder" id="teamPlaceholder">
+          <div class="big-icon">★</div>
+          <h2>TEAM SHOWCASE</h2>
+          <p>Meet the GT ESPORTS team</p>
+        </div>
+      </div>
+
+      <!-- SPONSOR SHOWCASE -->
+      <div class="screen-view" id="mainSponsorShowcase">
+        <video id="mainSponsorVideo" controls playsinline></video>
+        <img id="mainSponsorImage" alt="GT Sponsors">
+        <div class="media-placeholder" id="sponsorPlaceholder">
+          <div class="big-icon">◆</div>
+          <h2>SPONSOR SHOWCASE</h2>
+          <p>Our official partners and sponsors</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="main-preview-footer">
+      <div>
+        <span>ACTIVE SCREEN</span>
+        <strong id="activeScreenName">YouTube Live</strong>
+      </div>
+
+      <div>
+        <span>STATUS</span>
+        <strong id="activeScreenStatus">NOT PUBLISHED</strong>
+      </div>
+    </div>
+
+    <div class="publish-actions">
+      <button type="button" class="publish-btn" id="publishScreenBtn">
+        PUBLISH TO BROADCAST
+      </button>
+
+      <button type="button" class="reset-btn" id="resetScreenBtn">
+        RESET
+      </button>
+    </div>
+
+  </section>
+
+  <!-- SCREEN SELECTION -->
+  <section class="screens-section">
+
+    <div class="section-title">
+      <div>
+        <h2>Select Broadcast Screen</h2>
+        <p>Tap any screen to load its preview in the main screen.</p>
+      </div>
+    </div>
+
+    <div class="screen-grid">
+
+      <!-- YOUTUBE CARD -->
+      <button type="button" class="screen-card active" data-screen="youtube">
+        <div class="thumbnail youtube-thumbnail">
+          <div class="thumbnail-center">
+            <span class="play-icon">▶</span>
+            <strong>YOUTUBE LIVE</strong>
+            <small>LIVE STREAM PREVIEW</small>
+          </div>
+          <span class="thumbnail-tag">LIVE</span>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>YouTube Embedded Live</h3>
+            <p>Embedded YouTube stream</p>
+          </div>
+          <span class="card-check">SELECTED</span>
+        </div>
+      </button>
+
+      <!-- POINT TABLE CARD -->
+      <button type="button" class="screen-card" data-screen="point-table">
+        <div class="thumbnail point-thumbnail">
+          <div class="thumbnail-heading">
+            GT ESPORTS
+            <strong>POINT TABLE</strong>
+          </div>
+
+          <div class="mini-table">
+            <div><b>01</b><span>GT TEAM</span><b>27</b></div>
+            <div><b>02</b><span>TEAM ALPHA</span><b>22</b></div>
+            <div><b>03</b><span>TEAM BETA</span><b>18</b></div>
+            <div><b>04</b><span>TEAM GAMMA</span><b>16</b></div>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>Live Point Table</h3>
+            <p>Tournament standings</p>
+          </div>
+          <span class="card-check">SELECT</span>
+        </div>
+      </button>
+
+      <!-- STARTING CARD -->
+      <button type="button" class="screen-card" data-screen="starting">
+        <div class="thumbnail starting-thumbnail">
+          <div class="thumbnail-center">
+            <small>GT ESPORTS INDIA</small>
+            <strong>STREAM STARTING</strong>
+            <span>GET READY</span>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>Stream Starting</h3>
+            <p>Intro banner / video</p>
+          </div>
+          <span class="card-check">SELECT</span>
+        </div>
+      </button>
+
+      <!-- ENDING CARD -->
+      <button type="button" class="screen-card" data-screen="ending">
+        <div class="thumbnail ending-thumbnail">
+          <div class="thumbnail-center">
+            <small>GT ESPORTS INDIA</small>
+            <strong>STREAM ENDED</strong>
+            <span>THANK YOU FOR WATCHING</span>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>Stream Ending</h3>
+            <p>Outro banner / video</p>
+          </div>
+          <span class="card-check">SELECT</span>
+        </div>
+      </button>
+
+      <!-- HIGHLIGHTS CARD -->
+      <button type="button" class="screen-card" data-screen="highlights">
+        <div class="thumbnail custom-thumbnail">
+          <div class="thumbnail-center">
+            <span class="custom-icon">▶</span>
+            <strong>BOOYAH SCREEN</strong>
+            <small>PRELOADED MEDIA</small>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>Tournament Highlights</h3>
+            <p>Website folder media</p>
+          </div>
+          <span class="card-check">SELECT</span>
+        </div>
+      </button>
+
+      <!-- TEAM SHOWCASE CARD -->
+      <button type="button" class="screen-card" data-screen="team-showcase">
+        <div class="thumbnail custom-thumbnail">
+          <div class="thumbnail-center">
+            <span class="custom-icon">★</span>
+            <strong>TEAM SHOWCASE</strong>
+            <small>GT ESPORTS ROSTER</small>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>Team Showcase</h3>
+            <p>Website folder media</p>
+          </div>
+          <span class="card-check">SELECT</span>
+        </div>
+      </button>
+
+      <!-- SPONSOR SHOWCASE CARD -->
+      <button type="button" class="screen-card" data-screen="sponsor-showcase">
+        <div class="thumbnail custom-thumbnail">
+          <div class="thumbnail-center">
+            <span class="custom-icon">◆</span>
+            <strong>SPONSOR SHOWCASE</strong>
+            <small>OFFICIAL PARTNERS</small>
+          </div>
+        </div>
+
+        <div class="card-info">
+          <div>
+            <h3>Sponsor Showcase</h3>
+            <p>Website folder media</p>
+          </div>
+          <span class="card-check">SELECT</span>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- YOUTUBE SETTINGS -->
+  <section class="settings-section" id="youtubeSettings">
+    <div class="section-title">
+      <div>
+        <h2>YouTube Live Settings</h2>
+        <p>Connect your live stream.</p>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <label for="youtubeLiveUrl">YouTube Live URL</label>
+      <input type="url" id="youtubeLiveUrl" placeholder="Paste YouTube live link">
+
+      <button type="button" id="loadYoutubeBtn">
+        LOAD LIVE PREVIEW
+      </button>
+    </div>
+  </section>
+
+  <!-- POINT TABLE SETTINGS -->
+  <section class="settings-section" id="pointTableSettings">
+    <div class="section-title">
+      <div>
+        <h2>Point Table Settings</h2>
+        <p>Choose tournament and group.</p>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <label for="tournamentSelect">Tournament</label>
+      <select id="tournamentSelect">
+        <option value="">Select Tournament</option>
+      </select>
+
+      <label for="roundSelect">Round</label>
+      <select id="roundSelect">
+        <option value="">Select Round</option>
+      </select>
+
+      <label for="groupSelect">Group</label>
+      <select id="groupSelect">
+        <option value="">Select Group</option>
+      </select>
+
+      <button type="button" id="loadPointTableBtn">
+        LOAD POINT TABLE
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ENDING MEDIA SETTINGS -->
+  <section class="settings-section" id="endingSettings">
+    <div class="section-title">
+      <div>
+        <h2>Ending Screen Media</h2>
+        <p>Upload your stream outro banner or video.</p>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <label for="endingMedia">Select Media</label>
+      <input type="file" id="endingMedia"
+        accept="image/png,image/jpeg,image/webp,video/mp4,video/webm">
+
+      <label for="endingMediaName">Media Name</label>
+      <input type="text" id="endingMediaName" placeholder="Stream Ending">
+
+      <button type="button" id="saveEndingMedia">
+        SAVE ENDING MEDIA
+      </button>
+    </div>
+  </section>
+
+ 
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    GT ESPORTS INDIA | OFFICIAL BROADCAST CONTROL
+  </footer>
+
+</div>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+
+<!-- ADMIN JAVASCRIPT -->
+<script src="assets/js/broadcast-admin.js"></script>
+
+</body>
+</html>

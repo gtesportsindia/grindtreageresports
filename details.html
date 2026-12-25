@@ -1,1348 +1,459 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070e">
 
-<title>Tournament Details</title>
+<title>Tournament Details | GT ESPORTS INDIA</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="assets/css/details.css">
+<link rel="stylesheet" href="assets/css/registration-popup.css">
 
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Inter,Arial,sans-serif;
-}
-
-:root{
---bg:#050505;
---card:#101010;
---card2:#171717;
---border:rgba(177,77,255,.18);
---purple:#b14dff;
---purple2:#8d2cff;
---text:#fff;
---sub:#cbd5e1;
-}
-
-body{
-background:#050505;
-background-image:radial-gradient(circle at top,#3d0d63 0%,#050505 45%);
-color:#fff;
-padding-bottom:100px;
-}
-
-.header{
-height:72px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 18px;
-background:#0c0c0c;
-border-bottom:1px solid rgba(255,255,255,.06);
-position:sticky;
-top:0;
-z-index:999;
-}
-
-.back{
-width:46px;
-height:46px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#181818;
-border-radius:14px;
-cursor:pointer;
-font-size:18px;
-}
-
-.logo{
-font-size:22px;
-font-weight:900;
-color:var(--purple);
-}
-
-.wallet{
-padding:10px 16px;
-background:#181818;
-border-radius:14px;
-border:1px solid var(--border);
-font-weight:700;
-}
-
-.container{
-padding:18px;
-}
-
-.hero{
-background:linear-gradient(135deg,#32104d,#121212);
-padding:24px;
-border-radius:22px;
-border:1px solid var(--border);
-position:relative;
-overflow:hidden;
-margin-bottom:20px;
-box-shadow:0 15px 40px rgba(177,77,255,.18);
-}
-
-.hero::before{
-content:"";
-position:absolute;
-width:260px;
-height:260px;
-border-radius:50%;
-background:rgba(177,77,255,.08);
-right:-90px;
-top:-90px;
-}
-
-.game{
-font-size:12px;
-letter-spacing:3px;
-text-transform:uppercase;
-color:#d8b4fe;
-}
-
-.title{
-font-size:34px;
-font-weight:900;
-margin-top:10px;
-line-height:42px;
-}
-
-.desc{
-margin-top:14px;
-line-height:25px;
-color:#d1d5db;
-}
-
-.status{
-margin-top:18px;
-display:inline-flex;
-padding:10px 18px;
-background:#1f2937;
-border-radius:30px;
-font-size:13px;
-font-weight:700;
-color:#22c55e;
-}
-
-.card{
-background:#101010;
-border:1px solid var(--border);
-border-radius:20px;
-padding:18px;
-margin-bottom:18px;
-}
-
-.cardTitle{
-font-size:18px;
-font-weight:800;
-margin-bottom:16px;
-color:#d8b4fe;
-}
-
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
-}
-
-.box{
-background:#171717;
-padding:16px;
-border-radius:16px;
-border-left:5px solid var(--purple);
-}
-
-.label{
-font-size:13px;
-color:#9ca3af;
-margin-bottom:8px;
-font-weight:600;
-}
-
-.value{
-font-size:20px;
-font-weight:800;
-}
-
-.green{color:#22c55e;}
-.blue{color:#60a5fa;}
-
-.joinBtn{
-width:220px;
-height:56px;
-border:none;
-border-radius:16px;
-background:linear-gradient(90deg,#8d2cff,#d946ef);
-color:#fff;
-font-size:16px;
-font-weight:800;
-cursor:pointer;
-}
-
-.resourceNav{
-display:flex;
-gap:12px;
-margin-top:20px;
-}
-
-.navItem{
-flex:1;
-background:#171717;
-border:1px solid var(--border);
-border-radius:16px;
-padding:15px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:8px;
-cursor:pointer;
-}
-
-.navItem i{
-font-size:22px;
-color:#d8b4fe;
-}
-
-.navItem span{
-font-size:13px;
-font-weight:700;
-}
-
-.rule{
-background:#171717;
-padding:14px;
-border-radius:14px;
-margin-top:10px;
-line-height:24px;
-}
-
-.popup{
-position:fixed;
-inset:0;
-display:none;
-justify-content:center;
-align-items:center;
-background:rgba(0,0,0,.8);
-z-index:99999;
-}
-
-.popupBox{
-width:92%;
-max-width:430px;
-background:#101010;
-padding:22px;
-border-radius:20px;
-border:1px solid var(--border);
-}
-
-.popupBox h2{
-margin-bottom:18px;
-text-align:center;
-color:#d8b4fe;
-}
-
-.popupBox input,
-.popupBox select{
-width:100%;
-height:52px;
-margin-bottom:12px;
-border:none;
-outline:none;
-padding:0 15px;
-border-radius:14px;
-background:#1b1b1b;
-color:#fff;
-}
-
-.popupBtns{
-display:flex;
-gap:10px;
-margin-top:10px;
-}
-
-.popupBtns button{
-flex:1;
-height:50px;
-border:none;
-border-radius:14px;
-font-size:15px;
-font-weight:700;
-cursor:pointer;
-}
-
-#cancelPopup{
-background:#2f2f2f;
-color:#fff;
-}
-
-#confirmJoin{
-background:linear-gradient(90deg,#8d2cff,#d946ef);
-color:#fff;
-}
-
-</style>
-
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<header class="header">
+<header class="navbar">
+  <a href="tournaments.html" class="brand">
+    <img src="assets/image/logo.png" alt="GT ESPORTS">
+    <span>GT ESPORTS <small>INDIA</small></span>
+  </a>
 
-<div class="back" onclick="window.location.href='tournaments.html'">
-<i class="fa-solid fa-arrow-left"></i>
-</div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="tournaments.html" class="active">TOURNAMENTS</a>
+    <a href="shop.html">SHOP</a>
+  </nav>
 
-<div class="logo">
-GT ESPORTS
-</div>
-
-<div style="display:flex;align-items:center;gap:10px;">
-
-<div class="wallet">
-<i class="fa-solid fa-coins"></i>
-<span id="wallet">0</span>
-</div>
-
-<div class="back" onclick="window.location.href='details-admin.html  '">
-<i class="fa-solid fa-user-shield"></i>
-</div>
-
-</div>
-
+  <a href="profile.html" class="login-btn">PROFILE</a>
 </header>
 
-<div class="container">
+<main>
 
-<div class="hero">
+  <section class="hero" id="hero">
 
-    <div class="game">
-        FREE FIRE MAX
-    </div>
+    <div class="hero-overlay"></div>
 
-    <div class="title" id="tournamentName">
-        Loading...
-    </div>
+    <div class="hero-content">
 
-    <div class="desc" id="description">
-        Loading Tournament...
-    </div>
+      <a href="tournaments.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> BACK TO EVENTS
+      </a>
 
-    <div class="status" id="status">
-        Loading...
-    </div>
+      <div class="hero-badges">
+        <span class="game-badge" id="gameBadge">FREE FIRE MAX</span>
+        <span class="status-badge" id="statusBadge">UPCOMING</span>
+      </div>
 
-</div>
+      <h1 id="tournamentName">LOADING TOURNAMENT...</h1>
 
-<!-- YOUR REGISTRATION -->
-
-<div class="card" id="myCard" style="display:none;">
-
-    <div class="cardTitle">
-        <i class="fa-solid fa-circle-check"></i>
-        Your Registration
-    </div>
-
-    <div class="grid">
-
-        <div class="box">
-            <div class="label">Status</div>
-            <div class="value green" id="myStatus">Registered</div>
+      <div class="hero-stats">
+        <div>
+          <small>TOTAL PRIZE POOL</small>
+          <strong id="heroPrize">--</strong>
         </div>
-
-        <div class="box">
-            <div class="label">Team Name</div>
-            <div class="value" id="myTeam">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Group</div>
-            <div class="value blue" id="myGroup">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Slot</div>
-            <div class="value blue" id="mySlot">--</div>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Tournament Information -->
-
-<div class="card">
-
-    <div class="cardTitle">
-        Tournament Information
-    </div>
-
-    <div class="grid">
-
-        <div class="box">
-            <div class="label">Prize Pool</div>
-            <div class="value green" id="prizePool">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Entry Fee</div>
-            <div class="value blue" id="entryFee">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Mode</div>
-            <div class="value" id="mode">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Map</div>
-            <div class="value" id="map">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Date</div>
-            <div class="value" id="date">--</div>
-        </div>
-
-        <div class="box">
-            <div class="label">Slots</div>
-            <div class="value blue" id="slots">--</div>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Tournament Entry -->
-
-<div class="card">
-
-    <div class="cardTitle">
-        Tournament Entry
-    </div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;">
 
         <div>
+          <small>TOURNAMENT DATE</small>
+          <strong id="heroDate">--</strong>
+        </div>
+      </div>
 
-            <div style="font-size:13px;color:#9CA3AF;">
-                Entry Fee
-            </div>
+    </div>
+  </section>
 
-            <div id="bottomEntry" style="font-size:28px;font-weight:700;color:#60A5FA;">
-                0 GTC
-            </div>
 
+  <nav class="tabs" id="tabs">
+    <a href="#overview" class="tab active">OVERVIEW</a>
+    <a href="#rules" class="tab">RULES & FORMAT</a>
+    <a href="#sponsors" class="tab">OFFICIAL SPONSORS</a>
+    <a href="#roadmap" class="tab">ROADMAP</a>
+    <a href="#results" class="tab">RESULTS</a>
+    <a href="#finalists" class="tab">FINALISTS</a>
+  </nav>
+
+
+  <div class="content-layout">
+
+    <div class="main-content">
+
+      <section class="content-section" id="overview">
+
+        <div class="presenter-row">
+          <div class="presenter-card">
+            <small>PRESENTED BY</small>
+            <strong id="presentedBy">GT ESPORTS INDIA</strong>
+          </div>
+
+          <div class="presenter-card">
+            <small>PRODUCTION BY</small>
+            <strong id="productionBy">GT ESPORTS INDIA</strong>
+          </div>
         </div>
 
-        <button class="joinBtn" id="joinTournament">
-            JOIN TOURNAMENT
+        <h2 class="section-title">
+          <i class="fa-solid fa-circle-info"></i>
+          About The Event
+        </h2>
+
+        <p class="description" id="description">
+          Loading tournament information...
+        </p>
+
+        <h2 class="section-title prize-heading">
+          <i class="fa-solid fa-trophy"></i>
+          Prize Pool Distribution
+        </h2>
+
+        <div class="total-prize">
+          <div class="prize-icon">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+
+          <div>
+            <small>Total Prize Pool</small>
+            <strong id="totalPrize">--</strong>
+          </div>
+        </div>
+
+        <div id="prizeDistribution" class="prize-distribution">
+          <p class="section-placeholder">Prize distribution will be announced.</p>
+        </div>
+
+      </section>
+
+
+      <section class="content-section" id="rules">
+
+        <h2 class="section-title">
+          <i class="fa-solid fa-shield-halved"></i>
+          Rules & Format
+        </h2>
+
+        <div class="info-panel">
+          <div class="info-row">
+            <span>Game</span>
+            <strong id="rulesGame">--</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Format</span>
+            <strong id="rulesFormat">--</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Total Slots</span>
+            <strong id="rulesSlots">--</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Entry Fee</span>
+            <strong id="rulesEntry">--</strong>
+          </div>
+
+          <div class="info-row">
+            <span>Region</span>
+            <strong id="rulesRegion">India</strong>
+          </div>
+        </div>
+
+        <div id="rulesText" class="long-text">
+          Tournament rules will be announced by the organizer.
+        </div>
+
+      </section>
+
+
+      <section class="content-section" id="sponsors">
+
+        <h2 class="section-title">
+          <i class="fa-solid fa-handshake"></i>
+          Official Sponsors
+        </h2>
+
+        <div id="sponsorList" class="sponsor-list">
+          <p class="section-placeholder">Sponsor details will be announced.</p>
+        </div>
+
+      </section>
+
+
+      <section class="content-section" id="roadmap">
+
+        <h2 class="section-title">
+          <i class="fa-solid fa-route"></i>
+          Tournament Roadmap
+        </h2>
+
+        <div id="roadmapList" class="roadmap-list">
+          <p class="section-placeholder">Tournament schedule will be announced.</p>
+        </div>
+
+      </section>
+
+
+    
+<section class="content-section" id="results">
+
+  <h2 class="section-title">
+    <i class="fa-solid fa-ranking-star"></i>
+    Tournament Results
+  </h2>
+
+  <!-- ROUND AND GROUP SELECTION -->
+  <div class="result-filter">
+
+    <div class="result-filter-group">
+      <label for="resultRoundSelect">SELECT ROUND</label>
+      <select id="resultRoundSelect">
+        <option value="">Select Round</option>
+      </select>
+    </div>
+
+    <div class="result-filter-group">
+      <label for="resultGroupSelect">SELECT GROUP</label>
+      <select id="resultGroupSelect" disabled>
+        <option value="">Select Group</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- POINT TABLE -->
+  <div class="result-table-card" id="resultTableCard">
+
+    <div class="result-table-header">
+      <div>
+        <h3>POINT TABLE</h3>
+        <p id="resultTableInfo">Select round and group to view results.</p>
+      </div>
+
+      <span class="result-live-label">OFFICIAL</span>
+    </div>
+
+    <div class="result-table-scroll" id="resultTableScroll">
+
+      <table class="result-point-table">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>TEAM</th>
+            <th>BOOYAH</th>
+            <th>KILLS</th>
+            <th>PLACE</th>
+            <th>TOTAL</th>
+          </tr>
+        </thead>
+
+        <tbody id="resultPointTableBody">
+
+          <tr>
+            <td colspan="6" class="result-empty">
+              Select a round and group to view the point table.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <div id="resultMessage" class="result-message"></div>
+
+</section>
+
+
+
+      <section class="content-section" id="finalists">
+
+        <h2 class="section-title">
+          <i class="fa-solid fa-medal"></i>
+          Finalists
+        </h2>
+
+        <div id="finalistsList">
+          <p class="section-placeholder">Finalists will be announced.</p>
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <aside class="event-sidebar">
+
+      <div class="event-details-card">
+
+        <h3>EVENT DETAILS</h3>
+
+        <div class="info-row">
+          <span>Format</span>
+          <strong id="sideFormat">--</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Region</span>
+          <strong id="sideRegion">India</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Slots</span>
+          <strong id="sideSlots">--</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Entry</span>
+          <strong id="sideEntry">--</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Date</span>
+          <strong id="sideDate">--</strong>
+        </div>
+
+        <a href="#" id="registerBtn" class="register-btn">
+          REGISTER NOW <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</main>
+
+
+<footer class="footer">
+  <h3>GT ESPORTS INDIA</h3>
+  <p>Compete with passion. Play with pride.</p>
+  <small>© GT ESPORTS INDIA. ALL RIGHTS RESERVED.</small>
+</footer>
+
+<!-- REGISTRATION POPUP -->
+<div class="reg-modal" id="registrationModal" aria-hidden="true">
+  <div class="reg-backdrop" data-close-registration></div>
+
+  <div class="reg-dialog" role="dialog" aria-modal="true"
+       aria-labelledby="regTitle">
+
+    <div class="reg-header">
+      <div>
+        <span class="reg-eyebrow">GT ESPORTS INDIA</span>
+        <h2 id="regTitle">Tournament Registration</h2>
+        <p id="regTournamentName">Loading tournament...</p>
+      </div>
+      <button type="button" class="reg-close" data-close-registration
+              aria-label="Close">&times;</button>
+    </div>
+
+    <form id="registrationForm">
+      <div class="reg-scroll">
+
+        <div class="reg-fee">
+          <div>
+            <small>REGISTRATION FEE</small>
+            <strong id="regFee">₹--</strong>
+          </div>
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+
+        <h3 class="reg-section-title">PERSONAL DETAILS</h3>
+
+        <div class="reg-grid">
+          <label>
+            Full Name *
+            <input name="name" type="text" required maxlength="80"
+                   placeholder="Enter your name">
+          </label>
+
+          <label>
+            Email Address *
+            <input name="email" type="email" required maxlength="120"
+                   placeholder="Enter your email">
+          </label>
+
+          <label class="reg-full">
+            Mobile Number *
+            <input name="mobile" type="tel" required
+                   inputmode="numeric" pattern="[0-9]{10}"
+                   maxlength="10" placeholder="10 digit mobile number">
+          </label>
+        </div>
+
+        <h3 class="reg-section-title">TEAM DETAILS</h3>
+
+        <div class="reg-grid">
+          <label>
+            Team Name *
+            <input name="teamName" type="text" required maxlength="80"
+                   placeholder="Enter team name">
+          </label>
+
+          <label>
+            IGL Name *
+            <input name="iglName" type="text" required maxlength="80"
+                   placeholder="Enter IGL name">
+          </label>
+
+          <label class="reg-full">
+            IGL UID *
+            <input name="iglUid" type="text" required maxlength="30"
+                   placeholder="Enter IGL Free Fire UID">
+          </label>
+        </div>
+
+        <h3 class="reg-section-title">PAYMENT DETAILS</h3>
+
+        <div class="reg-payment">
+          <div class="reg-qr-wrap">
+            <img id="regQrImage" src="" alt="Tournament UPI QR Code">
+            <p id="regQrFallback">UPI QR not added by admin yet.</p>
+          </div>
+
+          <p class="reg-payment-note">
+            Scan the QR code using your UPI app and pay the displayed
+            registration fee.
+          </p>
+
+          <label class="reg-full">
+            Transaction ID *
+            <input name="transactionId" type="text" required
+                   maxlength="100" placeholder="Enter UPI transaction ID">
+          </label>
+        </div>
+
+        <p class="reg-message" id="regMessage" aria-live="polite"></p>
+      </div>
+
+      <div class="reg-footer">
+        <button type="button" class="reg-cancel" data-close-registration>
+          CANCEL
         </button>
+        <button type="submit" class="reg-submit" id="regSubmit">
+          SUBMIT REGISTRATION
+        </button>
+      </div>
+    </form>
 
-    </div>
-
-    <div id="resourceNav" class="resourceNav" style="display:none;">
-
-        <div class="navItem" id="slotBtn">
-            <i class="fa-solid fa-list-check"></i>
-            <span>Slot List</span>
-        </div>
-
-        <div class="navItem" id="roomBtn">
-            <i class="fa-solid fa-key"></i>
-            <span>ID & Password</span>
-        </div>
-
-        <div class="navItem" id="pointBtn">
-            <i class="fa-solid fa-table-list"></i>
-            <span>Point Table</span>
-        </div>
-
-    </div>
-
+  </div>
 </div>
 
-<div class="card">
-
-<div class="cardTitle">
-Registration Status
+<div id="pageLoading" class="page-loading">
+  <div class="loader"></div>
+  <p>LOADING TOURNAMENT DETAILS...</p>
 </div>
 
-<div class="grid">
-
-<div class="box">
-<div class="label">
-Registered Teams
-</div>
-<div class="value blue">
-<span id="registeredTeams">0</span>
-</div>
-</div>
-
-<div class="box">
-<div class="label">
-Available Slots
-</div>
-<div class="value green">
-<span id="availableSlots">0</span>
-</div>
-</div>
-
-<div class="box">
-<div class="label">
-Registration Ends
-</div>
-<div class="value" id="regEnd">--</div>
-</div>
-
-<div class="box">
-<div class="label">
-YOUR MATCH DATE/TIME
-</div>
-<div class="value" id="startTime">--</div>
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="cardTitle">
-Tournament Rules
-</div>
-
-<div id="rulesList">
-
-<p>Loading...</p>
-
-</div>
-
-</div>
-<script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
-
-import {
-getDatabase,
-ref,
-get,
-set,
-runTransaction,
-onValue
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
-
-import {
-getAuth,
-onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-
-const firebaseConfig = {
-apiKey:"AIzaSyAxxvbQlbvqtedhoicrijzAlljIjKeejWw",
-authDomain:"grind-treager.firebaseapp.com",
-databaseURL:"https://grind-treager-default-rtdb.firebaseio.com",
-projectId:"grind-treager",
-storageBucket:"grind-treager.firebasestorage.app",
-messagingSenderId:"236334920342",
-appId:"1:236334920342:web:5ae959f81b41541f5608b7"
-};
-
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-const auth=getAuth(app);
-
-const params=new URLSearchParams(location.search);
-const tournamentId=params.get("id");
-
-if(!tournamentId){
-alert("Tournament Not Found");
-location.href="tournament.html";
-}
-
-onAuthStateChanged(auth,()=>{
-loadTournament();
-});
-
-async function openRoundPopup(){
-
-const user = auth.currentUser;
-
-const entrySnap = await get(
-    ref(db, "tournamentEntries/" + tournamentId + "/" + user.uid)
-);
-
-if (!entrySnap.exists()) {
-    alert("You are not registered");
-    return;
-}
-
-const my = entrySnap.val();
-
-const select = document.getElementById("roundSelect");
-select.innerHTML = "";
-
-const rounds = my.qualifiedRounds || {
-    Round_1: true
-};
-
-Object.keys(rounds).forEach(round => {
-    select.innerHTML += `
-        <option value="${round}">${round}</option>
-    `;
-});
-
-document.getElementById("continueRound").onclick = loadSlotList;
-
-document.getElementById("roundPopup").style.display="flex";
-
-}
-
-async function loadSlotList(){
-
-const firstRound=document.getElementById("roundSelect").value;
-
-document.getElementById("roundPopup").style.display="none";
-
-const user=auth.currentUser;
-
-const entrySnap=await get(
-ref(db,"tournamentEntries/"+tournamentId+"/"+user.uid)
-);
-
-if(!entrySnap.exists()){
-alert("You are not registered.");
-return;
-}
-
-const my = entrySnap.val();
-
-const groupName =
-(my.roundGroups && my.roundGroups[firstRound]) || my.group;
-
-onValue(
-
-ref(
-db,
-"slotLists/"+tournamentId+"/"+firstRound+"/"+groupName
-),
-
-(snap)=>{
-
-const table=document.getElementById("slotTable");
-
-table.innerHTML="";
-
-if(!snap.exists()){
-
-table.innerHTML=`
-<tr>
-<td colspan="2">
-No Slot List
-</td>
-</tr>
-`;
-
-return;
-
-}
-
-const data=snap.val();
-
-for(let i=1;i<=12;i++){
-
-table.innerHTML+=`
-<tr>
-<td>${i}</td>
-<td>${data["slot"+i]||"-"}</td>
-</tr>
-`;
-
-}
-
-}
-
-);
-
-document.getElementById("slotPopup").style.display="flex";
-
-}
-
-async function openRoomRoundPopup() {
-    
-    const user = auth.currentUser;
-    
-    const entrySnap = await get(
-        ref(db, "tournamentEntries/" + tournamentId + "/" + user.uid)
-    );
-    
-    if (!entrySnap.exists()) {
-        alert("You are not registered");
-        return;
-    }
-    
-    const my = entrySnap.val();
-    
-    const select = document.getElementById("roundSelect");
-    
-    select.innerHTML = "";
-    
-    const rounds = my.qualifiedRounds || {
-        Round_1: true
-    };
-    
-    Object.keys(rounds).forEach(round => {
-        
-        select.innerHTML += `
-<option value="${round}">
-${round}
-</option>
-`;
-        
-    });
-    
-    document.getElementById("continueRound").onclick = loadRoomDetails;
-    
-    document.getElementById("roundPopup").style.display = "flex";
-    
-}
-async function openPointRoundPopup() {
-    
-    const user = auth.currentUser;
-    
-    const entrySnap = await get(
-        ref(db, "tournamentEntries/" + tournamentId + "/" + user.uid)
-    );
-    
-    if (!entrySnap.exists()) {
-        alert("You are not registered");
-        return;
-    }
-    
-    const my = entrySnap.val();
-    
-    const select = document.getElementById("roundSelect");
-    
-    select.innerHTML = "";
-    
-    const rounds = my.qualifiedRounds || {
-        Round_1: true
-    };
-    
-    Object.keys(rounds).forEach(round => {
-        
-        select.innerHTML += `
-<option value="${round}">
-${round}
-</option>
-`;
-        
-    });
-    
-    document.getElementById("continueRound").onclick = loadPointTable;
-    
-    document.getElementById("roundPopup").style.display = "flex";
-    
-}
-async function loadRoomDetails(){
-
-const selectedRound=document.getElementById("roundSelect").value;
-
-document.getElementById("roundPopup").style.display="none";
-
-const user=auth.currentUser;
-
-const entrySnap=await get(
-ref(db,"tournamentEntries/"+tournamentId+"/"+user.uid)
-);
-
-if(!entrySnap.exists()){
-alert("You are not registered.");
-return;
-}
-
-const my = entrySnap.val();
-
-const groupName =
-(my.roundGroups && my.roundGroups[selectedRound]) || my.group;
-
-
-const roomSnap=await get(
-ref(db,"roomDetails/"+tournamentId+"/"+selectedRound+"/"+groupName)
-);
-
-if(!roomSnap.exists()){
-alert("Room Details Coming Soon");
-return;
-}
-
-const room=roomSnap.val();
-
-document.getElementById("roomIdText").innerText=room.roomId||"--";
-document.getElementById("roomPassText").innerText=room.password||"--";
-
-document.getElementById("roomPopup").style.display="flex";
-
-}
-async function loadPointTable(){
-
-const selectedRound=document.getElementById("roundSelect").value;
-
-document.getElementById("roundPopup").style.display="none";
-
-const user=auth.currentUser;
-
-const entrySnap=await get(
-ref(db,"tournamentEntries/"+tournamentId+"/"+user.uid)
-);
-
-if(!entrySnap.exists()){
-alert("You are not registered.");
-return;
-}
-
-const my = entrySnap.val();
-
-const groupName =
-(my.roundGroups && my.roundGroups[selectedRound]) || my.group;
-
-const pointSnap=await get(
-ref(db,"pointTables/"+tournamentId+"/"+selectedRound+"/"+groupName)
-);
-
-const table=document.getElementById("pointTableBody");
-
-table.innerHTML="";
-
-if(!pointSnap.exists()){
-
-table.innerHTML=`
-<tr>
-<td colspan="5">Point Table Coming Soon</td>
-</tr>
-`;
-
-document.getElementById("pointPopup").style.display="flex";
-
-return;
-
-}
-
-const data=pointSnap.val();
-
-Object.keys(data).forEach((team,index)=>{
-
-const p=data[team];
-
-table.innerHTML+=`
-<tr>
-<td>${index+1}</td>
-<td>${team}</td>
-<td>${p.kills||0}</td>
-<td>${p.position||0}</td>
-<td>${p.total||0}</td>
-</tr>
-`;
-
-});
-
-document.getElementById("pointPopup").style.display="flex";
-
-}
-async function loadTournament(){
-    const snapshot=await get(
-ref(db,"tournaments/"+tournamentId)
-);
-
-if(!snapshot.exists()){
-alert("Tournament Not Found");
-return;
-}
-
-const t=snapshot.val();
-
-const user=auth.currentUser;
-
-if(user){
-
-const walletSnap=await get(
-ref(db,"wallets/"+user.uid+"/balance")
-);
-
-document.getElementById("wallet").innerText=
-walletSnap.exists()?walletSnap.val():0;
-
-const entrySnap=await get(
-ref(
-db,
-"tournamentEntries/"+tournamentId+"/"+user.uid
-)
-);
-
-if (entrySnap.exists()) {
-    
-    const my = entrySnap.val();
-    const currentRound = my.currentRound || "Round_1";
-    
-    const scheduleSnap = await get(
-        ref(
-            db,
-            "matchSchedule/" + tournamentId + "/" + currentRound + "/" + my.group
-        )
-    );
-    
-    if (scheduleSnap.exists()) {
-        
-        const s = scheduleSnap.val();
-        
-        document.getElementById("startTime").innerText =
-            (s.date || "--") + " | " + (s.time || "--");
-        
-    }
-    
-    document.getElementById("myCard").style.display = "block";
-    
-    document.getElementById("myStatus").innerText = my.status || "Registered";
-    document.getElementById("myTeam").innerText = my.teamName || "--";
-    document.getElementById("myGroup").innerText = my.group || "--";
-    document.getElementById("mySlot").innerText = my.slot || "--";
-
-
-}else{
-
-document.getElementById("myCard").style.display="none";
-
-}
-
-if(entrySnap.exists()){
-
-document.getElementById("joinTournament").style.display="none";
-document.getElementById("resourceNav").style.display="flex";
-
-}else{
-
-document.getElementById("joinTournament").style.display="block";
-document.getElementById("resourceNav").style.display="none";
-
-}
-
-}else{
-
-document.getElementById("joinTournament").style.display="block";
-document.getElementById("resourceNav").style.display="none";
-
-}
-
-document.getElementById("tournamentName").innerText=t.name;
-document.getElementById("description").innerText=t.details;
-document.getElementById("status").innerText=t.status;
-document.getElementById("prizePool").innerText=t.prize+" GTC";
-document.getElementById("entryFee").innerText=t.entry+" GTC";
-document.getElementById("bottomEntry").innerText=t.entry+" GTC";
-document.getElementById("mode").innerText="Squad";
-document.getElementById("map").innerText="Bermuda";
-document.getElementById("date").innerText=t.date;
-document.getElementById("slots").innerText=t.slots;
-
-document.getElementById("registeredTeams").innerText=
-t.registeredTeams||0;
-
-document.getElementById("availableSlots").innerText=
-Number(t.slots)-Number(t.registeredTeams||0);
-
-document.getElementById("regEnd").innerText=t.registration;
-
-
-document.getElementById("rulesList").innerHTML=`
-
-<div class="rule">
-Only registered teams are allowed to participate in the tournament.
-</div>
-
-<div class="rule">
-Join the room before match time.
-</div>
-
-<div class="rule">
-Hack, cheat or exploit = Permanent Ban.
-</div>
-
-<div class="rule">
-Use registered IGN & UID only.
-</div>
-
-<div class="rule">
-Organizer decision will be final.
-</div>
-
-`;
-
-const joinBtn=document.getElementById("joinTournament");
-const popup=document.getElementById("registerPopup");
-
-joinBtn.onclick=()=>{
-popup.style.display="flex";
-};
-
-document.getElementById("confirmJoin").onclick=async()=>{
-    const teamName=document.getElementById("teamName").value.trim();
-const iglName=document.getElementById("iglName").value.trim();
-const iglUid=document.getElementById("iglUid").value.trim();
-const whatsapp=document.getElementById("whatsapp").value.trim();
-
-if(!teamName || !iglName || !iglUid || !whatsapp){
-alert("Please fill all fields");
-return;
-}
-
-if(!/^[6-9]\d{9}$/.test(whatsapp)){
-alert("Enter a valid 10-digit WhatsApp Number");
-return;
-}
-
-const user=auth.currentUser;
-
-if(!user){
-alert("Please Login First");
-return;
-}
-
-const uid=user.uid;
-
-const walletRef=ref(db,"wallets/"+uid+"/balance");
-
-const walletSnap=await get(walletRef);
-
-if(!walletSnap.exists()){
-alert("Wallet Not Found");
-return;
-}
-
-const wallet=Number(walletSnap.val());
-
-const tourSnap=await get(
-ref(db,"tournaments/"+tournamentId)
-);
-
-const tour=tourSnap.val();
-
-if(wallet<Number(tour.entry)){
-alert("Insufficient GTC Coin");
-return;
-}
-
-const joinedRef=ref(
-db,
-"tournamentEntries/"+tournamentId+"/"+uid
-);
-
-const joinedSnap=await get(joinedRef);
-
-if(joinedSnap.exists()){
-alert("Already Registered");
-return;
-}
-
-const totalRegistered=Number(tour.registeredTeams||0);
-
-const groupSize=12;
-
-const groupNumber=Math.floor(totalRegistered/groupSize);
-
-const groupName="Group "+String.fromCharCode(65+groupNumber);
-
-const slotNumber=(totalRegistered%groupSize)+1;
-
-await runTransaction(walletRef,(coin)=>{
-return Number(coin||0)-Number(tour.entry);
-});
-
-await set(joinedRef,{
-
-uid:uid,
-tournamentId:tournamentId,
-tournamentName:tour.name,
-teamName:teamName,
-iglName:iglName,
-iglUid:iglUid,
-whatsapp:whatsapp,
-entryFee:tour.entry,
-prizePool:tour.prize,
-group:groupName,
-slot:slotNumber,
-
-status:"Registered",
-currentRound:"Round_1",
-
-qualifiedRounds:{
-Round_1:true
-},
-
-roundGroups:{
-Round_1:groupName
-},
-
-registeredAt:new Date().toLocaleString(),
-
-});
-
-await set(
-
-ref(
-db,
-"slotLists/"+tournamentId+"/Round_1/"+groupName+"/slot"+slotNumber
-),
-
-teamName
-
-);
-
-await runTransaction(
-ref(db,"tournaments/"+tournamentId+"/registeredTeams"),
-
-(value)=>{
-return (value||0)+1;
-}
-
-);
-
-popup.style.display="none";
-
-alert(
-"Registration Successful\n\n"+
-groupName+
-"\nSlot "+slotNumber
-);
-
-location.reload();
-
-};
-
-document.getElementById("cancelPopup").onclick=()=>{
-popup.style.display="none";
-};
-document.getElementById("slotBtn").onclick = openRoundPopup;
-document.getElementById("roomBtn").onclick = openRoomRoundPopup;
-document.getElementById("pointBtn").onclick = openPointRoundPopup;
-
-document.getElementById("closeSlotPopup").onclick = () => {
-
-document.getElementById("slotPopup").style.display = "none";
-
-};
-
-document.getElementById("continueRound").onclick = loadSlotList;
-
-document.getElementById("cancelRound").onclick = () => {
-
-document.getElementById("roundPopup").style.display = "none";
-
-};
-
-document.getElementById("closeRoomPopup").onclick = () => {
-
-document.getElementById("roomPopup").style.display = "none";
-
-};
-
-}
-</script>
-
-<!-- Registration Popup -->
-
-<div id="registerPopup" class="popup">
-
-<div class="popupBox">
-
-<h2>Tournament Registration</h2>
-
-<input
-type="text"
-id="teamName"
-placeholder="Team Name">
-
-<input
-type="text"
-id="iglName"
-placeholder="IGL Name">
-
-<input
-type="number"
-id="iglUid"
-placeholder="IGL UID">
-
-<input
-type="tel"
-id="whatsapp"
-placeholder="WhatsApp Number">
-
-<div class="popupBtns">
-
-<button id="cancelPopup">
-Cancel
-</button>
-
-<button id="confirmJoin">
-Confirm
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- Slot List Popup -->
-
-<div id="slotPopup" class="popup">
-
-<div class="popupBox">
-
-<h2>Slot List</h2>
-
-<table style="width:100%;border-collapse:collapse;">
-
-<thead>
-
-<tr>
-
-<th style="padding:10px">
-Slot
-</th>
-
-<th style="padding:10px">
-Team
-</th>
-
-</tr>
-
-</thead>
-
-<tbody id="slotTable">
-
-</tbody>
-
-</table>
-
-<div class="popupBtns">
-
-<button id="closeSlotPopup">
-Close
-</button>
-
-</div>
-
-</div>
-
-</div>
-<!-- Round Select Popup -->
-
-<div id="roundPopup" class="popup">
-
-<div class="popupBox">
-
-<h2>Select Round</h2>
-
-<select id="roundSelect" style="
-width:100%;
-height:52px;
-background:#1b1b1b;
-color:#fff;
-border:none;
-border-radius:14px;
-padding:0 15px;
-margin-bottom:15px;
-">
-
-</select>
-
-<div class="popupBtns">
-
-<button id="cancelRound">
-Cancel
-</button>
-
-<button id="continueRound">
-Continue
-</button>
-
-</div>
-
-</div>
-
-</div>
-<!-- Room Details Popup -->
-
-<div id="roomPopup" class="popup">
-
-<div class="popupBox">
-
-<h2>Room Details</h2>
-
-<div class="rule">
-<b>Room ID</b><br><br>
-<span id="roomIdText">--</span>
-</div>
-
-<div class="rule">
-<b>Password</b><br><br>
-<span id="roomPassText">--</span>
-</div>
-
-<div class="popupBtns">
-<button id="closeRoomPopup">Close</button>
-</div>
-
-</div>
-
-</div>
-<!-- Point Table Popup -->
-
-<div id="pointPopup" class="popup">
-
-<div class="popupBox">
-
-<h2>Point Table</h2>
-
-<table style="width:100%;border-collapse:collapse;">
-
-<thead>
-
-<tr>
-<th>Rank</th>
-<th>Team</th>
-<th>Kills</th>
-<th>Pos</th>
-<th>Total</th>
-</tr>
-
-</thead>
-
-<tbody id="pointTableBody">
-
-</tbody>
-
-</table>
-
-<div class="popupBtns">
-
-<button onclick="document.getElementById('pointPopup').style.display='none'">
-Close
-</button>
-
-</div>
-
-</div>
-
-</div>
+<script type="module" src="assets/js/details.js"></script>
+<script type="module" src="assets/js/registration-popup.js"></script>
 </body>
-
 </html>
-

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+
+<title>GT ESPORTS | SHOP ADMIN</title>
+
+<link rel="stylesheet" href="assets/css/shop-admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- GT ESPORTS ADMIN LOGIN -->
+<section id="adminLoginScreen" class="admin-login-screen">
+  <div class="admin-login-card">
+
+    <div class="admin-login-logo">
+      <i class="fas fa-shield-alt"></i>
+    </div>
+
+    <div class="admin-login-brand">GT ESPORTS INDIA</div>
+    <h1>ADMIN ACCESS</h1>
+    <p>Authorized management login only</p>
+
+    <form id="adminLoginForm">
+
+      <label for="adminEmail">ADMIN EMAIL</label>
+      <div class="admin-input-wrap">
+        <i class="fas fa-envelope"></i>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="Enter admin email"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <label for="adminPassword">PASSWORD</label>
+      <div class="admin-input-wrap">
+        <i class="fas fa-lock"></i>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button type="submit" id="adminLoginBtn">
+        <i class="fas fa-sign-in-alt"></i>
+        LOGIN TO DASHBOARD
+      </button>
+
+      <p id="adminLoginMessage" role="status"></p>
+
+    </form>
+
+    <div class="admin-login-footer">
+      GT ESPORTS INDIA • SECURE ADMIN PANEL
+    </div>
+
+  </div>
+</section>
+
+<div class="admin-layout" id="adminDashboard" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="assets/images/logo.png" alt="GT ESPORTS">
+            <div>
+                <h2>GT ESPORTS</h2>
+                <span>SHOP ADMIN</span>
+            </div>
+        </div>
+
+        
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#products" class="nav-link" data-page="products">
+                <i class="fa-solid fa-box"></i>
+                <span>All Products</span>
+            </a>
+<a href="#orders" class="nav-link" data-page="orders">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span>Orders</span>
+</a>
+            <a href="#add-product" class="nav-link" data-page="add-product">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Add Product</span>
+            </a>
+
+            <a href="#categories" class="nav-link" data-page="categories">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+
+            <p class="nav-heading">SHOP SETTINGS</p>
+
+            <a href="#featured" class="nav-link" data-page="featured">
+                <i class="fa-solid fa-star"></i>
+                <span>Featured Products</span>
+            </a>
+
+            <a href="#inventory" class="nav-link" data-page="inventory">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="shop.html" class="nav-link">
+                <i class="fa-solid fa-store"></i>
+                <span>View Shop</span>
+            </a>
+
+        </nav>
+
+        
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        
+<header class="topbar">
+
+    <div class="topbar-left">
+        <button id="menuToggle" class="menu-toggle" type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Manage your official GT ESPORTS store</p>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <a href="shop.html" target="_blank" class="view-shop-btn">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            View Shop
+        </a>
+
+        <button type="button" id="adminLogoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </div>
+
+</header>
+
+        <div class="content-wrapper">
+
+            <!-- DASHBOARD -->
+            <section class="admin-page active" id="dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="welcome-tag">SHOP MANAGEMENT</span>
+                        <h2>Welcome to GT Store</h2>
+                        <p>Manage products, pricing and inventory from one place.</p>
+                    </div>
+
+                    <i class="fa-solid fa-store banner-icon"></i>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <div>
+                            <span>Total Products</span>
+                            <h2 id="totalProducts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <span>Active Products</span>
+                            <h2 id="activeProducts">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-warehouse"></i>
+                        </div>
+                        <div>
+                            <span>Out of Stock</span>
+                            <h2 id="outOfStock">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon gold">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <span>Featured</span>
+                            <h2 id="featuredProducts">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="section-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Recent Products</h2>
+                            <p>Your latest store products</p>
+                        </div>
+
+                        <button class="primary-btn" data-open-page="add-product">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Product
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>STOCK</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentProductsTable">
+                                <tr>
+                                    <td colspan="5" class="empty-table">
+                                        Loading products...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ALL PRODUCTS -->
+            <section class="admin-page" id="products">
+
+                <div class="section-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>All Products</h2>
+                            <p>Manage your complete product catalogue</p>
+                        </div>
+
+                        <button class="primary-btn" data-open-page="add-product">
+                            <i class="fa-solid fa-plus"></i>
+                            Add New Product
+                        </button>
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <input type="search"
+                               id="adminProductSearch"
+                               placeholder="Search products...">
+
+                        <select id="adminCategoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="jerseys">Jerseys</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="gaming">Gaming</option>
+                        </select>
+
+                        <select id="adminStatusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>STOCK</th>
+                                    <th>FEATURED</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="allProductsTable">
+                                <tr>
+                                    <td colspan="7" class="empty-table">
+                                        Loading products...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ADD / EDIT PRODUCT -->
+            <section class="admin-page" id="add-product">
+
+                <div class="section-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2 id="productFormTitle">Add New Product</h2>
+                            <p>Add a new product to GT ESPORTS Shop</p>
+                        </div>
+                    </div>
+
+                    <form id="productForm">
+
+                        <input type="hidden" id="editProductId">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label>Product Name *</label>
+                                <input type="text"
+                                       id="productName"
+                                       placeholder="GT ESPORTS Official Jersey"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="jerseys">Jerseys</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="gaming">Gaming</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Product Price (₹) *</label>
+                                <input type="number"
+                                       id="productPrice"
+                                       min="0"
+                                       placeholder="799"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Original Price (₹)</label>
+                                <input type="number"
+                                       id="productOriginalPrice"
+                                       min="0"
+                                       placeholder="999">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Available Stock *</label>
+                                <input type="number"
+                                       id="productStock"
+                                       min="0"
+                                       placeholder="25"
+                                       required>
+                            </div>
+
+                     <div class="form-group full-width">
+    <label>Product Images *</label>
+
+    <textarea
+        id="productImages"
+        rows="4"
+        placeholder="Paste first image URL&#10;Paste second image URL&#10;Paste third image URL"
+        required
+    ></textarea>
+
+    <span class="input-hint">
+        Add multiple image URLs. One URL per line.
+    </span>
+
+    <div class="multi-image-preview" id="multiImagePreview"></div>
+</div>
+
+                            <div class="form-group full-width">
+                                <label>Product Description *</label>
+                                <textarea id="productDescription"
+                                          rows="5"
+                                          placeholder="Write product details..."
+                                          required></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Available Sizes</label>
+
+                                <div class="size-options">
+                                    <label><input type="checkbox" value="S" class="productSize"> S</label>
+                                    <label><input type="checkbox" value="M" class="productSize"> M</label>
+                                    <label><input type="checkbox" value="L" class="productSize"> L</label>
+                                    <label><input type="checkbox" value="XL" class="productSize"> XL</label>
+                                    <label><input type="checkbox" value="XXL" class="productSize"> XXL</label>
+                                </div>
+
+                                <span class="input-hint">
+                                    Select sizes only if the product has size variants.
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="form-options">
+
+                            <label class="toggle-option">
+                                <input type="checkbox" id="productFeatured">
+                                <span>Featured Product</span>
+                            </label>
+
+                            <label class="toggle-option">
+                                <input type="checkbox" id="productEnabled" checked>
+                                <span>Publish Product on Shop</span>
+                            </label>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-btn" id="resetProductForm">
+                                Reset Form
+                            </button>
+
+                            <button type="submit" class="primary-btn" id="saveProductBtn">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Product
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- CATEGORIES -->
+            <section class="admin-page" id="categories">
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Product Categories</h2>
+                            <p>Categories currently supported by the shop</p>
+                        </div>
+                    </div>
+
+                    <div class="category-grid">
+
+                        <div class="category-card">
+                            <i class="fa-solid fa-shirt"></i>
+                            <h3>Jerseys</h3>
+                            <span id="jerseysCount">0 Products</span>
+                        </div>
+
+                        <div class="category-card">
+                            <i class="fa-solid fa-shirt"></i>
+                            <h3>Clothing</h3>
+                            <span id="clothingCount">0 Products</span>
+                        </div>
+
+                        <div class="category-card">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <h3>Accessories</h3>
+                            <span id="accessoriesCount">0 Products</span>
+                        </div>
+
+                        <div class="category-card">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <h3>Gaming</h3>
+                            <span id="gamingCount">0 Products</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FEATURED -->
+            <section class="admin-page" id="featured">
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Featured Products</h2>
+                            <p>Control which products are highlighted in the shop</p>
+                        </div>
+                    </div>
+
+                    <div class="featured-list" id="featuredProductsList">
+                        <p class="empty-table">Loading featured products...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- INVENTORY -->
+            <section class="admin-page" id="inventory">
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Inventory Management</h2>
+                            <p>Monitor product stock levels</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT</th>
+                                    <th>CATEGORY</th>
+                                    <th>AVAILABLE STOCK</th>
+                                    <th>INVENTORY STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="inventoryTable">
+                                <tr>
+                                    <td colspan="5" class="empty-table">
+                                        Loading inventory...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+<!-- ORDERS MANAGEMENT -->
+<section class="admin-page" id="orders">
+
+    <div class="section-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Order Management</h2>
+                <p>View customer orders and manage delivery status.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid order-stats">
+
+            <div class="stat-card">
+                <div>
+                    <span>Total Orders</span>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <span>Pending</span>
+                    <h2 id="pendingOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <span>Shipped</span>
+                    <h2 id="shippedOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <span>Delivered</span>
+                    <h2 id="deliveredOrders">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="filter-bar">
+
+            <input
+                type="search"
+                id="adminOrderSearch"
+                placeholder="Search order ID, customer or tracking ID..."
+            >
+
+            <select id="adminOrderStatusFilter">
+                <option value="all">All Orders</option>
+                <option value="order_placed">Order Submitted</option>
+                <option value="payment_verified">Payment Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ORDER</th>
+                        <th>CUSTOMER</th>
+                        <th>PRODUCT</th>
+                        <th>AMOUNT</th>
+                        <th>PAYMENT</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminOrdersTable">
+                    <tr>
+                        <td colspan="7" class="empty-table">
+                            Loading orders...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ORDER DETAILS MODAL -->
+<div class="admin-order-modal" id="adminOrderModal">
+
+    <div class="admin-order-box">
+
+        <button type="button" id="closeAdminOrderModal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>ORDER DETAILS</h2>
+
+        <div id="adminOrderDetails"></div>
+
+        <div class="form-group">
+            <label for="adminOrderStatus">UPDATE ORDER STATUS</label>
+
+            <select id="adminOrderStatus">
+                <option value="order_placed">Order Submitted</option>
+                <option value="payment_verified">Payment Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="cancelDescriptionGroup" hidden>
+            <label for="cancelOrderDescription">
+                CANCELLATION DESCRIPTION *
+            </label>
+
+            <textarea
+                id="cancelOrderDescription"
+                rows="4"
+                placeholder="Write the reason for cancelling this order..."
+            ></textarea>
+        </div>
+
+        <button type="button" class="primary-btn" id="saveOrderStatus">
+            SAVE STATUS
+        </button>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- TOAST -->
+<div class="admin-toast" id="adminToast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="adminToastText">Success</span>
+</div>
+
+<script type="module" src="assets/js/shop-admin.js"></script>
+
+</body>
+</html>

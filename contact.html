@@ -1,119 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
 <title>GT ESPORTS INDIA | CONTACT</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
 
-<style>
-
-body{
-background:#050505;
-font-family:'Poppins',sans-serif;
-color:#fff;
-padding:20px;
-}
-
-.contact-box{
-max-width:900px;
-margin:auto;
-background:#0b0b0b;
-border:1px solid #181818;
-border-radius:25px;
-padding:30px;
-}
-
-h1{
-font-family:'Orbitron',sans-serif;
-text-align:center;
-margin-bottom:30px;
-}
-
-.contact-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:15px;
-margin-bottom:30px;
-}
-
-.contact-card{
-background:#111;
-border:1px solid #222;
-border-radius:15px;
-padding:20px;
-color:#fff;
-cursor:pointer;
-}
-
-.contact-card i{
-font-size:28px;
-color:#a855f7;
-margin-bottom:10px;
-display:block;
-}
-
-details{
-background:#111;
-border:1px solid #222;
-border-radius:12px;
-padding:15px;
-margin-bottom:10px;
-}
-
-summary{
-cursor:pointer;
-font-weight:600;
-}
-
-details p{
-margin-top:10px;
-color:#aaa;
-}
-
-.direct-contact,
-.office-box{
-margin-top:25px;
-background:#111;
-border:1px solid #222;
-border-radius:15px;
-padding:20px;
-}
-
-.support-box{
-margin-top:30px;
-}
-
-input,
-textarea{
-width:100%;
-padding:15px;
-background:#111;
-border:1px solid #222;
-border-radius:12px;
-color:#fff;
-margin-bottom:15px;
-}
-
-textarea{
-height:140px;
-resize:none;
-}
-
-.send-btn{
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-background:linear-gradient(135deg,#c084fc,#9333ea);
-color:#fff;
-font-weight:700;
-cursor:pointer;
-}
-
-</style>
+<link rel="stylesheet" href="assets/css/contact.css">
 </head>
 
 <body>
@@ -124,109 +21,309 @@ cursor:pointer;
 
 <div class="contact-grid">
 
-<div class="contact-card">
-<i class="ri-question-line"></i>
-FAQ
+<div class="contact-card" onclick="openPopup('faqPopup')">
+    <i class="ri-question-line"></i>
+    FAQ
 </div>
 
-<div class="contact-card">
-<i class="ri-customer-service-2-line"></i>
-CONTACT SUPPORT
+<div class="contact-card" onclick="openPopup('supportPopup')">
+    <i class="ri-customer-service-2-line"></i>
+    CONTACT SUPPORT
 </div>
 
-<div class="contact-card">
-<i class="ri-flashlight-line"></i>
-PARTNERSHIPS
+<div class="contact-card" onclick="openPopup('partnerPopup')">
+    <i class="ri-flashlight-line"></i>
+    PARTNERSHIPS
 </div>
 
-<div class="contact-card">
-<i class="ri-discord-line"></i>
-DISCORD SUPPORT
+<div class="contact-card" onclick="window.open('https://https://discord.gg/QySUqxzF6/','_blank')">
+    <i class="ri-discord-line"></i>
+    DISCORD SUPPORT
 </div>
 
 </div>
-
-<h2>COMMON FAQS</h2>
-
-<details>
-<summary>How do I register for GT Esports tournaments?</summary>
-<p>Go to registration page and complete your team registration.</p>
-</details>
-
-<details>
-<summary>How can my team qualify for invitation events?</summary>
-<p>Perform consistently in daily scrims and tournaments.</p>
-</details>
-
-<details>
-<summary>My result is not showing?</summary>
-<p>Contact support with screenshots.</p>
-</details>
-
-<details>
-<summary>When are prize pools distributed?</summary>
-<p>Prize pools are distributed within 3-7 working days.</p>
-</details>
 
 <div class="direct-contact">
-<h3>DIRECT CONTACT</h3>
-<p>gtesportsindiabuisness@zohomail.in</p>
+    <h3>DIRECT CONTACT</h3>
+    <p>
+        <a class="email-link" href="mailto:gtesportsindiabuisness@zohomail.in">
+            gtesportsindiabuisness@zohomail.in
+        </a>
+    </p>
 </div>
 
 <div class="office-box">
-<h3>HEAD OFFICE</h3>
-<p>📍 West Bengal, India</p>
-</div>
-
-<div class="support-box">
-
-<h2>CONTACT SUPPORT</h2>
-
-<input id="supportName" type="text" placeholder="Your Name">
-
-<input id="supportEmail" type="email" placeholder="Email Address">
-
-<textarea id="supportMessage" placeholder="Your Message"></textarea>
-
-<button class="send-btn" onclick="sendMessage()">
-SEND MESSAGE
-</button>
-
+    <h3>HEAD OFFICE</h3>
+    <p>Kolkata, West Bengal, India</p>
 </div>
 
 </div>
 
-<script>
-async function sendMessage(){
 
-const name=document.getElementById("supportName").value;
-const email=document.getElementById("supportEmail").value;
-const message=document.getElementById("supportMessage").value;
+<!-- GT AI SUPPORT AGENT -->
 
-const webhookURL="YOUR_WEBHOOK_URL";
+<section class="ai-section" id="gt-ai-agent">
 
-await fetch(webhookURL,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-content:
-`📩 NEW SUPPORT TICKET
+    <div class="ai-heading">
+        <span class="ai-heading-line"></span>
+        <span>INTELLIGENT SUPPORT SYSTEM</span>
+        <span class="ai-heading-line"></span>
+    </div>
 
-👤 Name: ${name}
+    <div class="ai-card">
 
-📧 Email: ${email}
+        <div class="ai-topbar">
 
-💬 Message:
-${message}`
-})
-});
+            <div class="ai-brand">
+                <div class="ai-avatar">
+                    <i class="ri-robot-2-line"></i>
+                    <span class="avatar-pulse"></span>
+                </div>
 
-alert("Message Sent ✅");
+                <div class="ai-brand-info">
+                    <h2>GT ESPORTS AI AGENT</h2>
+                    <div class="ai-status">
+                        <span class="online-dot"></span>
+                        AI ASSISTANT
+                    </div>
+                </div>
+            </div>
 
-}
-</script>
+            <div class="ai-powered">
+                <i class="ri-flashlight-fill"></i>
+                POWERED BY AI
+            </div>
+
+        </div>
+
+        <div class="ai-welcome">
+
+            <div class="welcome-icon">
+                <i class="ri-sparkling-2-fill"></i>
+            </div>
+
+            <h3>HOW CAN I HELP YOU?</h3>
+
+            <p>
+                Welcome to GT ESPORTS INDIA. Ask me anything about
+                tournaments, registrations, teams, payments or partnerships.
+            </p>
+
+        </div>
+
+        <div class="quick-title">SUGGESTED QUESTIONS</div>
+
+        <div class="quick-prompts">
+
+            <button class="prompt-btn" data-prompt="How can I register for a GT ESPORTS tournament?">
+                <i class="ri-trophy-line"></i>
+                Tournament Registration
+            </button>
+
+            <button class="prompt-btn" data-prompt="Explain the payment and refund process.">
+                <i class="ri-wallet-3-line"></i>
+                Payment & Refund
+            </button>
+
+            <button class="prompt-btn" data-prompt="How can I join GT ESPORTS INDIA as a player?">
+                <i class="ri-team-line"></i>
+                Team Recruitment
+            </button>
+
+            <button class="prompt-btn" data-prompt="How can I contact GT ESPORTS INDIA for sponsorship or partnership?">
+                <i class="ri-handshake-line"></i>
+                Partnership
+            </button>
+
+        </div>
+
+        <div class="chat-divider"></div>
+
+        <div class="chat-label">
+            <span>LIVE AI CONVERSATION</span>
+            <span class="chat-encrypted">
+                <i class="ri-shield-check-line"></i> AI CHAT
+            </span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+            <div class="message ai-message">
+                <div class="message-avatar">
+                    <i class="ri-robot-2-line"></i>
+                </div>
+
+                <div class="message-content">
+                    <div class="message-name">GT ESPORTS AI AGENT</div>
+                    <div class="message-bubble">
+                        Hello! Welcome to GT ESPORTS INDIA.
+                        I'm your AI support assistant. How can I help you today?
+                    </div>
+                    <div class="message-time">JUST NOW</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="typing-row" id="typingRow" hidden>
+            <div class="message-avatar">
+                <i class="ri-robot-2-line"></i>
+            </div>
+            <div class="typing-bubble">
+                <span></span><span></span><span></span>
+                <small>GT AI is thinking...</small>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+
+            <div class="chat-input-wrap">
+                <textarea
+                    id="chatInput"
+                    rows="1"
+                    maxlength="2000"
+                    placeholder="Ask GT AI anything..."
+                    aria-label="Write your message"
+                ></textarea>
+
+                <button id="sendBtn" class="send-chat-btn" aria-label="Send message">
+                    <i class="ri-arrow-up-line"></i>
+                </button>
+            </div>
+
+            <div class="input-footer">
+                <span>ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span>
+                <span id="charCount">0 / 2000</span>
+            </div>
+
+        </div>
+
+        <div class="ai-footer">
+            <i class="ri-information-line"></i>
+            AI responses may not always be accurate. Verify important tournament and payment details with the official team.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ POPUP -->
+
+<div class="popup-overlay" id="faqPopup" onclick="outsideClose(event,'faqPopup')">
+<div class="popup-box">
+
+<button class="popup-close" onclick="closePopup('faqPopup')">&times;</button>
+
+<h2 class="popup-title">FREQUENTLY ASKED QUESTIONS</h2>
+
+<div class="popup-item">
+<h4>How do I register for GT Esports tournaments?</h4>
+<p>Visit our tournament registration page, select an available event and complete your team registration.</p>
+</div>
+
+<div class="popup-item">
+<h4>How can my team qualify for invitation events?</h4>
+<p>Perform consistently in official scrims and tournaments. Strong performance and discipline may help your team get noticed.</p>
+</div>
+
+<div class="popup-item">
+<h4>My result is not showing. What should I do?</h4>
+<p>Contact our support team with your team name, tournament details and relevant screenshots.</p>
+</div>
+
+<div class="popup-item">
+<h4>When are prize pools distributed?</h4>
+<p>Prize distribution is subject to result verification and tournament rules. The expected timeline will be communicated by the organizers.</p>
+</div>
+
+<div class="popup-item">
+<h4>How can I join GT ESPORTS INDIA?</h4>
+<p>Follow our official recruitment announcements and contact the organization through its official channels.</p>
+</div>
+
+</div>
+</div>
+
+
+<!-- CONTACT SUPPORT POPUP -->
+
+<div class="popup-overlay" id="supportPopup" onclick="outsideClose(event,'supportPopup')">
+<div class="popup-box">
+
+<button class="popup-close" onclick="closePopup('supportPopup')">&times;</button>
+
+<h2 class="popup-title">CONTACT SUPPORT</h2>
+
+<p class="popup-text">
+Need assistance? Send your query to our support team. Please provide accurate details so we can understand your issue.
+</p>
+
+<form onsubmit="sendSupport(event)">
+
+<input id="supportName" type="text" placeholder="Your Name" required>
+<input id="supportEmail" type="email" placeholder="Email Address" required>
+<textarea id="supportMessage" placeholder="Describe your issue..." required></textarea>
+
+<button type="submit" class="send-btn">SEND MESSAGE</button>
+
+</form>
+
+<p class="popup-text" style="margin-top:18px;">
+Or contact us directly:
+</p>
+
+<a class="popup-email" href="mailto:gtesportsindiabuisness@zohomail.in">
+gtesportsindiabuisness@zohomail.in
+</a>
+
+</div>
+</div>
+
+
+<!-- PARTNERSHIP POPUP -->
+
+<div class="popup-overlay" id="partnerPopup" onclick="outsideClose(event,'partnerPopup')">
+<div class="popup-box">
+
+<button class="popup-close" onclick="closePopup('partnerPopup')">&times;</button>
+
+<h2 class="popup-title">PARTNERSHIP & BUSINESS INQUIRY</h2>
+
+<p class="popup-text">
+Interested in collaborating with GT ESPORTS INDIA?
+We welcome brand partnerships, sponsorships, event collaborations and business opportunities.
+</p>
+
+<div class="popup-item" style="margin-top:18px;">
+<h4>BRAND PARTNERSHIP</h4>
+<p>Collaborate with our esports organization and connect with the gaming community.</p>
+</div>
+
+<div class="popup-item">
+<h4>SPONSORSHIP</h4>
+<p>Explore sponsorship opportunities for tournaments, teams, events and digital campaigns.</p>
+</div>
+
+<div class="popup-item">
+<h4>BUSINESS COLLABORATION</h4>
+<p>For media, marketing, merchandise and other business-related proposals, contact our team.</p>
+</div>
+
+<a class="send-btn business-btn"
+href="mailto:partnership@gtesportsindia.com"
+   class="collab-btn"
+   onclick="window.location.href='mailto:partnership@gtesportsindia.com'; return false;">
+
+  CONTACT BUISNESS TEAM
+
+</a>
+
+</div>
+</div>
+
+
+<script src="assets/js/contact.js" defer></script>
 
 </body>
 </html>

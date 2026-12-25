@@ -1,250 +1,211 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GT RESULTS ADMIN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070e">
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<title>GT ESPORTS INDIA | Admin Control Center</title>
+
+<meta name="description" content="GT ESPORTS INDIA Official Admin Dashboard">
+
+<link rel="stylesheet" href="assets/css/admin.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-body{
-background:#050505;
-font-family:Arial;
-color:#fff;
-padding:20px;
+.sidebar,
+.menu-toggle {
+  display: none !important;
 }
 
-.card{
-max-width:700px;
-margin:auto;
-background:#0a0a0a;
-border:1px solid #222;
-padding:20px;
-border-radius:20px;
+.main-area {
+  width: 100%;
+  margin-left: 0 !important;
 }
 
-h1{
-font-family:Orbitron;
-margin-bottom:20px;
+.topbar {
+  width: 100%;
 }
 
-input,select{
-width:100%;
-padding:14px;
-margin-bottom:12px;
-background:#111;
-border:1px solid #333;
-border-radius:12px;
-color:#fff;
+.dashboard-content {
+  width: 100%;
 }
 
-button{
-width:100%;
-padding:15px;
-background:#a855f7;
-border:none;
-border-radius:12px;
-color:#fff;
-font-weight:bold;
-cursor:pointer;
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.result-item{
-background:#111;
-padding:15px;
-margin-top:10px;
-border-radius:12px;
-display:flex;
-justify-content:space-between;
-align-items:center;
+.management-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-.delete-btn{
-background:red;
-padding:8px 12px;
-border:none;
-border-radius:8px;
-color:#fff;
-cursor:pointer;
+.module-info {
+  flex: 1;
 }
 
-.admin-nav{
-display:flex;
-gap:10px;
-margin-bottom:15px;
-}
-
-.nav-btn{
-flex:1;
-display:flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-
-padding:12px;
-background:#1a1a1a;
-border:1px solid #b95cff;
-border-radius:10px;
-
-color:#fff;
-text-decoration:none;
-font-weight:700;
-font-size:12px;
-}
-
-.nav-btn i{
-font-size:18px;
-color:#b95cff;
+@media(max-width: 600px) {
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
+
 </head>
+
 <body>
 
-<div class="card">
+<div class="main-area">
 
-<h1>GT RESULTS ADMIN</h1>
+  <!-- TOPBAR -->
 
-<input type="text" id="title" placeholder="Result Title">
+  <header class="topbar">
 
-<input type="date" id="date">
+    <div class="topbar-title">
+      <span>GT ESPORTS INDIA</span>
+      <h2>ADMIN CONTROL CENTER</h2>
+    </div>
 
-<select id="slot">
-<option>3:00 PM</option>
-<option>5:00 PM</option>
-<option>9:00 PM</option>
-</select>
+    <div class="admin-profile">
 
-<select id="game">
-<option>FREE FIRE MAX</option>
-<option>BGMI</option>
-<option>VALORANT</option>
-<option>MOBA</option>
-<option>FIFA</option>
-</select>
+      <div class="admin-status">
+        <span class="status-dot"></span>
+        ONLINE
+      </div>
 
-<input type="text" id="image"
-placeholder="ImageBB Direct URL">
+      <div class="admin-avatar">GT</div>
 
-<button onclick="publishResult()">
-PUBLISH RESULT
-</button>
+    </div>
 
-<div id="list"></div>
+  </header>
 
-</div>
-<div class="admin-nav">
 
-<a href="slot-admin.html" class="nav-btn">
-<i class="ri-list-check-3"></i>
-SLOT LIST ADMIN
-</a>
+  <!-- MANAGEMENT BUTTONS -->
 
-<a href="table-admin.html" class="nav-btn">
-<i class="ri-bar-chart-box-line"></i>
-TABLE ADMIN
-</a>
+  <main class="dashboard-content">
 
-<a href="standing.html" class="nav-btn">
-<i class="ri-bar-chart-box-line"></i>
-TABLE PAGE
-</a>
+    <section class="management-section">
 
-</div>
+      <div class="section-heading">
+        <div>
+          <span>CONTROL MODULES</span>
+          <h2>MANAGEMENT CENTER</h2>
+        </div>
+      </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+      <div class="management-grid">
 
-<script>
+       <div class="management-card"
+     onclick="window.location.href='/point-table-admin.html'"
+     style="cursor:pointer;">
 
-const firebaseConfig = {
-apiKey: "AIzaSyAxxvbQlbvqtedhoicrijzAlljIjKeejWw",
-authDomain: "grind-treager.firebaseapp.com",
-databaseURL: "https://grind-treager-default-rtdb.firebaseio.com",
-projectId: "grind-treager",
-storageBucket: "grind-treager.firebasestorage.app",
-messagingSenderId: "236334920342",
-appId: "1:236334920342:web:5ae959f81b41541f5608b7"
-};
+  <div class="module-icon">▤</div>
 
-firebase.initializeApp(firebaseConfig);
+  <div class="module-info">
+    <h3>Point Table Admin</h3>
+    <p>Update kills, placements, total points and rankings.</p>
+  </div>
 
-const db = firebase.database();
-
-function publishResult(){
-
-let title=document.getElementById("title").value;
-let date=document.getElementById("date").value;
-let slot=document.getElementById("slot").value;
-let game=document.getElementById("game").value;
-let image=document.getElementById("image").value;
-
-if(!title || !date || !image){
-alert("Fill all fields");
-return;
-}
-
-db.ref("results").push({
-title,
-date,
-slot,
-game,
-image
-});
-
-alert("Result Published");
-
-document.getElementById("title").value="";
-document.getElementById("image").value="";
-}
-
-db.ref("results").on("value",snap=>{
-
-let data=snap.val();
-let html="";
-
-if(data){
-
-for(let id in data){
-
-html+=`
-<div class="result-item">
-
-<span>${data[id].title}</span>
-
-<button class="delete-btn"
-onclick="deleteResult('${id}')">
-DELETE
-</button>
+  <span class="module-arrow">↗</span>
 
 </div>
-`;
-}
 
-}
+     <a href="/point-table-admin.html" class="management-card">
+  <div class="module-icon">▤</div>
+  <div class="module-info">
+    <h3>Point Table Admin</h3>
+    <p>Update kills, placements, total points and rankings.</p>
+  </div>
+  <span class="module-arrow">↗</span>
+</a>
 
-document.getElementById("list").innerHTML=html;
+        <a href="broadcast-admin.html" class="management-card">
+          <div class="module-icon">◉</div>
+          <div class="module-info">
+            <h3>Broadcast Admin</h3>
+            <p>Control YouTube Live and broadcast screens.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-});
+        <a href="events-admin.html" class="management-card">
+          <div class="module-icon">▣</div>
+          <div class="module-info">
+            <h3>Events Admin</h3>
+            <p>Create upcoming events and manage ticket slots.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-function deleteResult(id){
+        <a href="players-admin.html" class="management-card">
+          <div class="module-icon">♙</div>
+          <div class="module-info">
+            <h3>Players Admin</h3>
+            <p>Manage player profiles, UID and player information.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-if(confirm("Delete Result?")){
+        <a href="team-admin.html" class="management-card">
+          <div class="module-icon">♧</div>
+          <div class="module-info">
+            <h3>Team Admin</h3>
+            <p>Manage esports teams, rosters and registrations.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-db.ref("results/"+id).remove();
+        <a href="payment-admin.html" class="management-card">
+          <div class="module-icon">₹</div>
+          <div class="module-info">
+            <h3>Payment Admin</h3>
+            <p>Manage booking payments and transaction records.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-}
+        <a href="media-admin.html" class="management-card">
+          <div class="module-icon">▧</div>
+          <div class="module-info">
+            <h3>Media Admin</h3>
+            <p>Upload banners, PNG templates and website media.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-}
+        <a href="announcement-admin.html" class="management-card">
+          <div class="module-icon">◈</div>
+          <div class="module-info">
+            <h3>Announcement Admin</h3>
+            <p>Publish news, notifications and important updates.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-</script>
-<script>
-const password = prompt("ENTER ADMIN PASSWORD");
+        <a href="website-settings.html" class="management-card">
+          <div class="module-icon">⚙</div>
+          <div class="module-info">
+            <h3>Website Settings</h3>
+            <p>Manage website information and configurations.</p>
+          </div>
+          <span class="module-arrow">↗</span>
+        </a>
 
-if(password !== "IMADMIN"){
-alert("ACCESS DENIED");
-window.location.href = "index.html";
-}
-</script>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="admin.js"></script>
+
 </body>
 </html>

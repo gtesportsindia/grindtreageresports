@@ -1,0 +1,418 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+background: #050505;
+font-family: 'Poppins', sans-serif;
+color: #fff;
+overflow-x: hidden;
+}
+
+.container {
+max-width: 1400px;
+margin: auto;
+padding: 20px;
+}
+
+/* HEADER */
+
+.header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px;
+background: #0b0b0b;
+border: 1px solid #181818;
+border-radius: 20px;
+margin-bottom: 40px;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo img {
+width: 55px;
+}
+
+.logo h2 {
+font-family: 'Orbitron', sans-serif;
+font-size: 15px;
+}
+
+.home-btn {
+padding: 12px 24px;
+border-radius: 30px;
+text-decoration: none;
+color: #fff;
+font-weight: 600;
+background: linear-gradient(135deg, #c084fc, #9333ea);
+}
+
+/* ABOUT HERO */
+
+.about-hero {
+text-align: center;
+padding: 120px 20px;
+}
+
+.about-tag {
+display: inline-block;
+padding: 10px 20px;
+border: 1px solid #222;
+border-radius: 30px;
+color: #a855f7;
+letter-spacing: 4px;
+font-size: 12px;
+margin-bottom: 30px;
+}
+
+.about-hero h1 {
+font-family: 'Orbitron', sans-serif;
+font-size: 80px;
+font-weight: 900;
+margin-bottom: 20px;
+}
+
+.about-hero span {
+color: #a855f7;
+}
+
+.about-hero p {
+max-width: 800px;
+margin: auto;
+color: #888;
+line-height: 1.8;
+letter-spacing: 2px;
+}
+
+/* STATS */
+
+.stats-section {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+margin: 80px 0;
+}
+
+.stat-box {
+background: #0b0b0b;
+border: 1px solid #181818;
+border-radius: 25px;
+padding: 40px;
+text-align: center;
+}
+
+.stat-box h2 {
+font-family: 'Orbitron', sans-serif;
+font-size: 55px;
+}
+
+.stat-box p {
+margin-top: 10px;
+color: #a855f7;
+letter-spacing: 3px;
+}
+
+/* HOW WE OPERATE */
+
+.operate-section,
+.mission-section,
+.journey-section {
+padding: 80px 20px;
+}
+
+.section-tag {
+color: #a855f7;
+letter-spacing: 3px;
+font-size: 12px;
+margin-bottom: 15px;
+}
+
+.operate-section h2,
+.journey-section h2 {
+font-size: 55px;
+font-family: 'Orbitron', sans-serif;
+margin-bottom: 10px;
+}
+
+.operate-section span,
+.journey-section span {
+color: #a855f7;
+}
+
+.operate-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 25px;
+margin-top: 40px;
+}
+
+.operate-card,
+.mission-card,
+.journey-card {
+background: #0b0b0b;
+border: 1px solid #181818;
+border-radius: 25px;
+padding: 30px;
+position: relative;
+}
+
+.operate-card i {
+font-size: 32px;
+color: #a855f7;
+margin-bottom: 20px;
+}
+
+.num {
+position: absolute;
+top: 20px;
+right: 25px;
+font-size: 40px;
+font-weight: 800;
+color: #2d1548;
+}
+
+.operate-card h3 {
+margin-bottom: 15px;
+}
+
+/* MISSION & VISION */
+
+.mission-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 25px;
+}
+
+.mission-card span {
+color: #a855f7;
+font-size: 12px;
+letter-spacing: 2px;
+}
+
+.mission-card h3 {
+margin: 15px 0;
+font-size: 30px;
+font-family: 'Orbitron', sans-serif;
+}
+
+/* JOURNEY */
+
+.journey-card {
+display: flex;
+align-items: center;
+gap: 40px;
+margin-top: 25px;
+}
+
+.journey-card h1 {
+font-size: 70px;
+color: #222;
+font-family: 'Orbitron', sans-serif;
+}
+
+/* SOCIAL FOOTER */
+
+.social-footer {
+display: flex;
+justify-content: center;
+gap: 12px;
+margin-top: 50px;
+margin-bottom: 30px;
+}
+
+.social-footer a {
+width: 42px;
+height: 42px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 10px;
+font-size: 20px;
+text-decoration: none;
+border: 1px solid rgba(255,255,255,.08);
+background: #111;
+transition: .3s;
+}
+
+.youtube {
+color: #ff0000;
+background: rgba(255,0,0,.08);
+box-shadow: 0 0 12px rgba(255,0,0,.25);
+}
+
+.instagram {
+color: #E1306C;
+background: rgba(225,48,108,.08);
+box-shadow: 0 0 12px rgba(225,48,108,.25);
+}
+
+.discord {
+color: #5865F2;
+background: rgba(88,101,242,.08);
+box-shadow: 0 0 12px rgba(88,101,242,.25);
+}
+
+.whatsapp {
+color: #25D366;
+background: rgba(37,211,102,.08);
+box-shadow: 0 0 12px rgba(37,211,102,.25);
+}
+
+.social-footer a:hover {
+transform: translateY(-3px);
+}
+
+/* COPYRIGHT & DISCLAIMER */
+
+.copyright-disclaimer {
+max-width: 900px;
+margin: 40px auto 20px;
+text-align: center;
+color: #777;
+font-size: 13px;
+line-height: 1.8;
+padding: 0 20px;
+display: block;
+width: 100%;
+}
+
+.copyright-disclaimer p:first-child {
+color: #aaa;
+font-weight: 600;
+margin-bottom: 10px;
+}
+
+/* FOOTER LAYOUT */
+
+.footer {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+}
+
+.social-footer {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-bottom: 30px;
+}
+
+.copyright-disclaimer {
+display: block;
+width: 100%;
+text-align: center;
+margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+.about-hero h1 {
+font-size: 42px;
+}
+
+.stat-box h2 {
+font-size: 40px;
+}
+
+.operate-section h2,
+.journey-section h2 {
+font-size: 38px;
+}
+
+.journey-card {
+flex-direction: column;
+align-items: flex-start;
+}
+
+.journey-card h1 {
+font-size: 50px;
+}
+
+}
+
+@media(max-width: 480px) {
+
+.container {
+padding: 12px;
+}
+
+.header {
+padding: 14px;
+}
+
+.logo img {
+width: 42px;
+}
+
+.logo h2 {
+font-size: 11px;
+}
+
+.home-btn {
+padding: 10px 17px;
+font-size: 12px;
+}
+
+.about-hero {
+padding: 80px 10px;
+}
+
+.about-hero h1 {
+font-size: 34px;
+}
+
+.about-hero p {
+font-size: 12px;
+letter-spacing: 1px;
+}
+
+.stat-box {
+padding: 28px 15px;
+}
+
+.stat-box h2 {
+font-size: 35px;
+}
+
+.operate-section,
+.mission-section,
+.journey-section {
+padding: 55px 10px;
+}
+
+.operate-section h2,
+.journey-section h2 {
+font-size: 30px;
+}
+
+.operate-card,
+.mission-card,
+.journey-card {
+padding: 23px;
+}
+
+.journey-card h1 {
+font-size: 42px;
+}
+
+.social-footer {
+gap: 10px;
+}
+
+.copyright-disclaimer {
+font-size: 11px;
+padding: 0 15px;
+}
+
+}

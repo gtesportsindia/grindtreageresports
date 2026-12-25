@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080510">
+
+  <title>Point Table Admin | GT ESPORTS INDIA</title>
+
+  <link rel="stylesheet" href="assets/css/point-table-admin.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="header-brand">
+      <img src="assets/image/logo.png" alt="GT ESPORTS Logo" class="brand-logo">
+
+      <div class="brand-info">
+        <h1>GT ESPORTS INDIA</h1>
+        <p>POINT TABLE ADMIN PANEL</p>
+      </div>
+    </div>
+
+    <div class="admin-status">
+      <span class="status-dot"></span>
+      FIREBASE
+    </div>
+  </header>
+
+
+  <!-- PAGE HEADING -->
+  <section class="page-heading">
+    <div>
+      <span class="section-label">ADMINISTRATION</span>
+      <h2>Point Table Management</h2>
+      <p>Create and manage scrims and tournament point tables.</p>
+    </div>
+  </section>
+
+
+  <!-- ================================= -->
+  <!-- SECTION 01 : SCRIMS POINT TABLE -->
+  <!-- ================================= -->
+
+  <section class="admin-card" id="scrimsSection">
+
+    <div class="card-heading">
+      <div>
+        <span class="section-label">SECTION 01</span>
+        <h2>Scrims Point Table</h2>
+        <p>Create a new daily scrims scoreboard.</p>
+      </div>
+
+      <span class="section-number">01</span>
+    </div>
+
+
+    <!-- DATE AND TIME -->
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="scrimDate">SELECT DATE</label>
+        <input type="date" id="scrimDate" required>
+      </div>
+
+      <div class="form-group">
+        <label for="scrimTime">SELECT TIME</label>
+        <input type="time" id="scrimTime" required>
+      </div>
+
+    </div>
+
+
+    <!-- CREATE NEW TABLE -->
+    <div class="card-actions">
+      <button type="button" id="createScrimBtn" class="btn-primary">
+        Create New Point Table
+      </button>
+    </div>
+
+
+    <!-- SCRIMS EDITOR -->
+    <div id="scrimEditor" class="table-editor hidden">
+
+      <div class="table-heading">
+        <div>
+          <h3>Scrims Scoreboard</h3>
+          <p id="scrimTableInfo">New Scrims Point Table</p>
+        </div>
+
+        <span class="table-type">SCRIMS</span>
+      </div>
+
+
+      <div class="table-responsive">
+        <table class="point-table">
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>TEAM NAME</th>
+              <th>BOOYAH</th>
+              <th>KILLS</th>
+              <th>PLACEMENT</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+
+          <tbody id="scrimRows">
+            <!-- JavaScript generates 12 rows -->
+          </tbody>
+
+        </table>
+      </div>
+
+
+      <div class="save-area">
+        <button type="button" id="saveScrimBtn" class="btn-primary">
+          Save Scrims Point Table
+        </button>
+      </div>
+
+    </div>
+
+    <div id="scrimMessage" class="message"></div>
+
+  </section>
+
+
+
+  <!-- ====================================== -->
+  <!-- SECTION 02 : TOURNAMENT POINT TABLE -->
+  <!-- ====================================== -->
+
+  <section class="admin-card" id="tournamentSection">
+
+    <div class="card-heading">
+      <div>
+        <span class="section-label">SECTION 02</span>
+        <h2>Tournament Point Table</h2>
+        <p>Manage published tournament scoreboards.</p>
+      </div>
+
+      <span class="section-number">02</span>
+    </div>
+
+
+    <!-- TOURNAMENT SELECTION -->
+    <div class="form-grid tournament-fields">
+
+      <div class="form-group">
+        <label for="tournamentSelect">SELECT TOURNAMENT</label>
+
+        <select id="tournamentSelect">
+          <option value="">Loading published tournaments...</option>
+        </select>
+
+        <small>Published tournaments will load from Firebase.</small>
+      </div>
+
+
+      <div class="form-group">
+        <label for="groupSelect">SELECT GROUP</label>
+
+        <select id="groupSelect">
+          <option value="">Select Group</option>
+          <option value="Group A">Group A</option>
+          <option value="Group B">Group B</option>
+          <option value="Group C">Group C</option>
+          <option value="Group D">Group D</option>
+          <option value="Group E">Group E</option>
+          <option value="Group F">Group F</option>
+          <option value="Group G">Group G</option>
+          <option value="Group H">Group H</option>
+          <option value="Group I">Group I</option>
+          <option value="Group J">Group J</option>
+          <option value="Group K">Group K</option>
+          <option value="Group L">Group L</option>
+        </select>
+      </div>
+
+
+      <div class="form-group">
+        <label for="roundSelect">SELECT ROUND</label>
+
+        <select id="roundSelect">
+          <option value="">Select Round</option>
+          <option value="Round 1">Round 1</option>
+          <option value="Round 2">Round 2</option>
+          <option value="Round 3">Round 3</option>
+          <option value="Quarter Final">Quarter Final</option>
+          <option value="Semi Final">Semi Final</option>
+          <option value="Grand Final">Grand Final</option>
+          <option value="Point Rush">Point Rush</option>
+          <option value="Champion Rush">Champion Rush</option>
+        </select>
+      </div>
+
+    </div>
+
+
+    <!-- TOURNAMENT ACTIONS -->
+    <div class="card-actions">
+
+      <button type="button" id="createTournamentBtn" class="btn-primary">
+        Create New Point Table
+      </button>
+
+      <button type="button" id="refreshTournamentBtn" class="btn-secondary">
+        Refresh Tournaments
+      </button>
+
+    </div>
+
+
+    <!-- TOURNAMENT EDITOR -->
+    <div id="tournamentEditor" class="table-editor hidden">
+
+      <div class="table-heading">
+        <div>
+          <h3>Tournament Scoreboard</h3>
+          <p id="selectedTournamentInfo">
+            Selected tournament details will appear here.
+          </p>
+        </div>
+
+        <span class="table-type">TOURNAMENT</span>
+      </div>
+
+
+      <div class="table-responsive">
+        <table class="point-table">
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>TEAM NAME</th>
+              <th>BOOYAH</th>
+              <th>KILLS</th>
+              <th>PLACEMENT</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+
+          <tbody id="tournamentRows">
+            <!-- JavaScript generates 12 rows -->
+          </tbody>
+
+        </table>
+      </div>
+
+
+      <div class="save-area">
+        <button type="button" id="saveTournamentBtn" class="btn-primary">
+          Save Tournament Point Table
+        </button>
+      </div>
+
+    </div>
+
+    <div id="tournamentMessage" class="message"></div>
+
+  </section>
+
+
+<!-- ====================================== -->
+<!-- SECTION 03 : TOURNAMENT STRUCTURE -->
+<!-- ====================================== -->
+
+<section class="admin-card" id="structureSection">
+
+  <div class="card-heading">
+    <div>
+      <span class="section-label">SECTION 03</span>
+      <h2>Tournament Structure Management</h2>
+      <p>Create and manage tournament rounds and groups.</p>
+    </div>
+
+    <span class="section-number">03</span>
+  </div>
+
+
+  <!-- SELECT TOURNAMENT -->
+  <div class="form-grid">
+
+    <div class="form-group">
+      <label for="structureTournamentSelect">SELECT TOURNAMENT</label>
+
+      <select id="structureTournamentSelect">
+        <option value="">Loading tournaments...</option>
+      </select>
+
+      <small>Select the tournament for which you want to create rounds and groups.</small>
+    </div>
+
+  </div>
+
+
+  <!-- CREATE ROUND -->
+  <div class="structure-box">
+
+    <div class="structure-heading">
+      <h3>Create New Round</h3>
+      <p>Add a round to the selected tournament.</p>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="newRoundName">ROUND NAME</label>
+
+        <input
+          type="text"
+          id="newRoundName"
+          placeholder="Example: Round 1"
+          maxlength="60"
+        >
+      </div>
+
+    </div>
+
+    <div class="card-actions">
+      <button type="button" id="createRoundBtn" class="btn-primary">
+        Create Round
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- CREATE GROUP -->
+  <div class="structure-box">
+
+    <div class="structure-heading">
+      <h3>Create New Group</h3>
+      <p>Select a round and create a group inside it.</p>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="structureRoundSelect">SELECT ROUND</label>
+
+        <select id="structureRoundSelect">
+          <option value="">Select Round</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="newGroupName">GROUP NAME</label>
+
+        <input
+          type="text"
+          id="newGroupName"
+          placeholder="Example: Group A"
+          maxlength="60"
+        >
+      </div>
+
+    </div>
+
+    <div class="card-actions">
+      <button type="button" id="createGroupBtn" class="btn-primary">
+        Create Group
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- EXISTING STRUCTURE -->
+  <div class="structure-list">
+
+    <div class="structure-heading">
+      <h3>Existing Tournament Structure</h3>
+      <p>Rounds and groups saved in Firebase.</p>
+    </div>
+
+    <div id="tournamentStructureList" class="structure-tree">
+      <div class="structure-empty">
+        Select a tournament to view its structure.
+      </div>
+    </div>
+
+  </div>
+
+
+  <div id="structureMessage" class="message"></div>
+
+</section>
+
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+    <p>GT ESPORTS INDIA</p>
+    <span>POINT TABLE MANAGEMENT SYSTEM</span>
+  </footer>
+
+</div>
+
+
+<!-- FIREBASE / PAGE LOGIC -->
+<script type="module" src="assets/js/point-table-admin.js"></script>
+
+</body>
+</html>

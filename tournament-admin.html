@@ -1,419 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tournament Admin</title>
+<meta name="theme-color" content="#08070e">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<title>GT ESPORTS | Tournament Admin</title>
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
+<link rel="stylesheet" href="assets/css/tournament-admin.css">
 
-body{
-background:#0f0f0f;
-color:#fff;
-padding:20px;
-}
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-.container{
-max-width:900px;
-margin:auto;
-}
-
-.card{
-background:#1a1a1a;
-padding:20px;
-border-radius:12px;
-margin-bottom:20px;
-border:1px solid #333;
-}
-
-h1{
-text-align:center;
-margin-bottom:20px;
-}
-
-input,
-select{
-width:100%;
-padding:12px;
-margin-bottom:12px;
-border:none;
-outline:none;
-background:#252525;
-color:#fff;
-border-radius:8px;
-}
-
-button{
-width:100%;
-padding:14px;
-background:#ff2d2d;
-border:none;
-border-radius:8px;
-color:#fff;
-font-size:16px;
-cursor:pointer;
-}
-
-button:hover{
-background:#ff0000;
-}
-
-#bannerPreview{
-width:100%;
-height:180px;
-object-fit:cover;
-border-radius:10px;
-display:none;
-margin-bottom:15px;
-}
-
-#tournamentList{
-margin-top:20px;
-}
-
-.tournament-item{
-background:#222;
-padding:15px;
-border-radius:10px;
-margin-bottom:15px;
-border:1px solid #333;
-}
-
-.action-buttons{
-display:flex;
-gap:10px;
-margin-top:15px;
-}
-
-.action-buttons button{
-flex:1;
-}
-.meta-item{
-display:flex;
-align-items:center;
-gap:10px;
-background:#2b2b2b;
-padding:12px;
-border-radius:10px;
-}
-
-.meta-item i{
-font-size:20px;
-color:#ff3b3b;
-}
-
-.meta-item small{
-display:block;
-font-size:11px;
-color:#aaa;
-margin-bottom:3px;
-}
-
-.meta-item b{
-font-size:15px;
-color:#fff;
-}
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="container">
+<header class="topbar">
+  <a href="admin.html" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+  </a>
 
-<h1>
-<i class="fa-solid fa-trophy"></i>
-Tournament Admin
-</h1>
+  <div>
+    <span>GT ESPORTS INDIA</span>
+    <h2>TOURNAMENT ADMIN</h2>
+  </div>
 
-<div class="card">
+  <div class="connection" id="connectionStatus">
+    CONNECTING...
+  </div>
+</header>
 
-<h2>Create Tournament</h2>
+<main class="page">
 
-<input type="text" id="name" placeholder="Tournament Name">
+  <section class="page-heading">
+    <span>TOURNAMENT MANAGEMENT SYSTEM</span>
+    <h1>TOURNAMENT <b>CONTROL</b></h1>
+    <p>Create, update and manage your official tournaments.</p>
+  </section>
 
-<input type="text" id="game" placeholder="Game Name">
+  <section class="editor">
 
-<input type="text" id="banner" placeholder="Banner Image URL">
+    <div class="section-title">
+      <h2 id="formTitle">CREATE TOURNAMENT</h2>
+      <span id="editLabel">NEW EVENT</span>
+    </div>
 
-<img id="bannerPreview">
+    <form id="tournamentForm">
 
-<input type="number" id="prize" placeholder="Prize">
+      <input type="hidden" id="tournamentId">
 
-<input type="number" id="entry" placeholder="Entry Fee">
+      <!-- BASIC DETAILS -->
 
-<input type="number" id="slots" placeholder="Slots">
+      <div class="form-grid">
 
-<input type="text" id="date" placeholder="Date">
+        <div class="field full">
+          <label>Tournament Name *</label>
+          <input id="name" type="text" placeholder="GT PREMIER LEAGUE" required>
+        </div>
 
-<select id="status">
-<option value="LIVE">LIVE</option>
-<option value="UPCOMING">UPCOMING</option>
-<option value="COMPLETED">COMPLETED</option>
-</select>
+        <div class="field">
+          <label>Game *</label>
+          <select id="game" required>
+            <option value="Free Fire MAX">Free Fire MAX</option>
+            <option value="BGMI">BGMI</option>
+            <option value="VALORANT">VALORANT</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
 
-<select id="registration">
-<option value="OPEN">Registration Open</option>
-<option value="CLOSED">Registration Closed</option>
-</select>
+        <div class="field">
+          <label>Tournament Format</label>
+          <select id="format">
+            <option value="Squad">Squad</option>
+            <option value="Duo">Duo</option>
+            <option value="Solo">Solo</option>
+          </select>
+        </div>
 
+        <div class="field">
+          <label>Prize Pool *</label>
+          <input id="prize" type="text" placeholder="₹5,000" required>
+        </div>
 
-<button id="saveTournament">
-<i class="fa-solid fa-plus"></i>
-Create Tournament
-</button>
+        <div class="field">
+          <label>Entry Fee *</label>
+          <input id="entryFee" type="text" placeholder="₹50" required>
+        </div>
 
+        <div class="field">
+          <label>Total Slots *</label>
+          <input id="slots" type="text" placeholder="144 Teams" required>
+        </div>
+
+        <div class="field">
+          <label>Tournament Date *</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>Status</label>
+          <select id="status">
+            <option value="upcoming">Upcoming</option>
+            <option value="live">Live</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Details Page URL</label>
+          <input id="detailsUrl" type="text" value="register.html">
+        </div>
+
+        <div class="field full">
+          <label>Banner Image URL (ImgBB)</label>
+          <input id="banner" type="url" placeholder="https://i.ibb.co/example/banner.jpg">
+
+          <div class="preview-wrap">
+            <img id="bannerPreview" alt="Banner preview" hidden>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>Description</label>
+          <textarea id="description" rows="3" placeholder="Tournament description..."></textarea>
+        </div>
+
+      </div>
+
+      <!-- GOOGLE SHEET -->
+
+      <div class="admin-extra-section">
+
+        <div class="section-title">
+          <h2>REGISTRATION SHEET</h2>
+          <span>GOOGLE SHEETS</span>
+        </div>
+
+        <div class="field">
+          <label>Google Sheet Link</label>
+          <input id="sheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/...">
+        </div>
+
+      </div>
+
+<div class="field">
+  <label for="qrUrl">UPI PAYMENT QR IMAGE URL (ImgBB)</label>
+  <input
+    type="url"
+    id="qrUrl"
+    placeholder="https://i.ibb.co/example/payment-qr.png"
+  >
+  <small>Upload your UPI QR on ImgBB and paste its direct image URL.</small>
 </div>
 
-<div class="card">
-
-<h2>All Tournaments</h2>
+      <!-- OFFICIAL SPONSORS -->
 
-<input type="text" id="searchTournament" placeholder="Search Tournament">
-
-<div id="tournamentList">
-No Tournament Found
-</div>
-
-</div>
+      <div class="admin-extra-section">
 
-</div>
-<script type="module">
+        <div class="section-title">
+          <h2>OFFICIAL SPONSORS</h2>
+          <span>SPONSOR MANAGEMENT</span>
+        </div>
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        <p class="section-description">
+          Add sponsor name and sponsor logo URL from ImgBB.
+        </p>
 
-import {
-getDatabase,
-ref,
-push,
-set,
-update,
-get,
-onValue,
-remove
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        <div id="sponsorFields"></div>
 
-const firebaseConfig={
-apiKey:"AIzaSyAxxvbQlbvqtedhoicrijzAlljIjKeejWw",
-authDomain:"grind-treager.firebaseapp.com",
-databaseURL:"https://grind-treager-default-rtdb.firebaseio.com",
-projectId:"grind-treager",
-storageBucket:"grind-treager.firebasestorage.app",
-messagingSenderId:"236334920342",
-appId:"1:236334920342:web:5ae959f81b41541f5608b7"
-};
+        <button type="button" class="secondary-btn" id="addSponsor">
+          <i class="fa-solid fa-plus"></i>
+          ADD SPONSOR
+        </button>
 
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
+      </div>
 
-const banner=document.getElementById("banner");
-const preview=document.getElementById("bannerPreview");
-const list=document.getElementById("tournamentList");
-let editingId = null;
+      <!-- ROADMAP -->
 
-banner.oninput=()=>{
+      <div class="admin-extra-section">
 
-if(banner.value.trim()==""){
-preview.style.display="none";
-return;
-}
+        <div class="section-title">
+          <h2>TOURNAMENT ROADMAP</h2>
+          <span>EVENT STAGES</span>
+        </div>
 
-preview.src=banner.value;
-preview.style.display="block";
+        <p class="section-description">
+          Add tournament stages, dates and descriptions. No images required.
+        </p>
 
-};
+        <div id="roadmapFields"></div>
 
-document.getElementById("saveTournament").onclick=async()=>{
+        <button type="button" class="secondary-btn" id="addRoadmap">
+          <i class="fa-solid fa-plus"></i>
+          ADD ROADMAP STAGE
+        </button>
 
-const data={
+      </div>
 
-name:document.getElementById("name").value.trim(),
-game:document.getElementById("game").value.trim(),
-banner:document.getElementById("banner").value.trim(),
-prize:document.getElementById("prize").value.trim(),
-entry:document.getElementById("entry").value.trim(),
-slots:document.getElementById("slots").value.trim(),
-date:document.getElementById("date").value.trim(),
-status:document.getElementById("status").value,
-registration:document.getElementById("registration").value,
-details:document.getElementById("details").value.trim()
+      <!-- FINALISTS -->
 
-};
+      <div class="admin-extra-section">
 
-for(const k in data){
+        <div class="section-title">
+          <h2>GRAND FINAL FINALISTS</h2>
+          <span>TEAM MANAGEMENT</span>
+        </div>
 
-if(data[k]==""){
+        <p class="section-description">
+          Add all Grand Final participating teams and their final ranks.
+          Rank 1 will be highlighted as the winner.
+        </p>
 
-alert("Please fill all fields");
+        <div id="finalistFields"></div>
 
-return;
+        <button type="button" class="secondary-btn" id="addFinalist">
+          <i class="fa-solid fa-plus"></i>
+          ADD FINALIST
+        </button>
 
-}
+      </div>
 
-}
+      <!-- ENABLE TOURNAMENT -->
 
-if (editingId) {
-  
-  await update(
-    ref(db, "tournaments/" + editingId),
-    data
-  );
-  
-  alert("Tournament Updated");
-  
-  editingId = null;
-  
-  document.getElementById("saveTournament").innerHTML =
-    '<i class="fa-solid fa-plus"></i> Create Tournament';
-  
-} else {
+      <div class="form-grid">
 
-  await set(
-    push(ref(db,"tournaments")),
-    data
-  );
+        <div class="field full checkbox-field">
+          <label>
+            <input id="enabled" type="checkbox" checked>
+            Show this tournament on the public website
+          </label>
+        </div>
 
-  alert("Tournament Created");
+      </div>
 
-}
+      <!-- ACTIONS -->
 
-document.querySelectorAll("input").forEach(i=>i.value="");
+      <div class="form-actions">
 
-document.getElementById("status").value="LIVE";
-document.getElementById("registration").value="OPEN";
+        <button type="submit" class="primary-btn" id="saveBtn">
+          <i class="fa-solid fa-plus"></i>
+          CREATE TOURNAMENT
+        </button>
 
-preview.style.display="none";
-editingId = null;
+        <button type="button" class="secondary-btn" id="cancelEditBtn" hidden>
+          CANCEL EDIT
+        </button>
 
-};
+      </div>
 
-onValue(ref(db,"tournaments"),snap=>{
+      <p id="formMessage" class="form-message"></p>
 
-list.innerHTML="";
+    </form>
 
-if(!snap.exists()){
+  </section>
 
-list.innerHTML="No Tournament Found";
+  <!-- ALL TOURNAMENTS -->
 
-return;
+  <section class="list-section">
 
-}
+    <div class="list-heading">
+      <div>
+        <span>FIREBASE REALTIME DATABASE</span>
+        <h2>ALL TOURNAMENTS</h2>
+      </div>
 
-snap.forEach(c=>{
+      <strong id="tournamentCount">0 EVENTS</strong>
+    </div>
 
-const t=c.val();
+    <div id="loadingState" class="loading-state">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      Loading tournaments...
+    </div>
 
-list.innerHTML += `
+    <div id="tournamentList" class="tournament-list"></div>
 
-<div class="tournament-item">
+    <div id="emptyState" class="empty-state" hidden>
+      No tournaments found. Create your first tournament above.
+    </div>
 
-<img src="${t.banner}" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:15px;">
+  </section>
 
-<h3 style="margin-bottom:15px;">${t.name}</h3>
+</main>
 
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
-
-<div class="meta-item">
-<i class="fa-solid fa-trophy"></i>
-<div>
-<small>Prize Pool</small>
-<b>${t.prize} GTC</b>
-</div>
-</div>
-
-<div class="meta-item">
-<i class="fa-solid fa-ticket"></i>
-<div>
-<small>Entry Fee</small>
-<b>${t.entry} GTC</b>
-</div>
-</div>
-
-<div class="meta-item">
-<i class="fa-solid fa-users"></i>
-<div>
-<small>Total Slots</small>
-<b>${t.slots} Teams</b>
-</div>
-</div>
-
-<div class="meta-item">
-<i class="fa-solid fa-calendar-days"></i>
-<div>
-<small>Tournament Date</small>
-<b>${t.date}</b>
-</div>
-</div>
-
-</div>
-
-<p style="margin:15px 0;">
-<b>Status:</b> ${t.status}
-</p>
-
-<div class="action-buttons">
-  
-  <button onclick="editTournament('${c.key}')">
-    <i class="fa-solid fa-pen"></i>
-    Edit
-  </button>
-  
-  <button onclick="deleteTournament('${c.key}')">
-    <i class="fa-solid fa-trash"></i>
-    Delete
-  </button>
-  
-</div>
-</div>
-
-`;
-});
-});
-window.deleteTournament = async function(id){
-
-if(!confirm("Delete this tournament?")) return;
-
-await remove(ref(db,"tournaments/"+id));
-
-alert("Tournament Deleted");
-
-};
-window.editTournament = async function(id){
-
-editingId = id;
-
-const snap = await get(ref(db,"tournaments/"+id));
-
-if(!snap.exists()) return;
-
-const t = snap.val();
-
-document.getElementById("name").value = t.name || "";
-document.getElementById("game").value = t.game || "";
-document.getElementById("banner").value = t.banner || "";
-document.getElementById("prize").value = t.prize || "";
-document.getElementById("entry").value = t.entry || "";
-document.getElementById("slots").value = t.slots || "";
-document.getElementById("date").value = t.date || "";
-document.getElementById("status").value = t.status || "LIVE";
-document.getElementById("registration").value = t.registration || "OPEN";
-document.getElementById("details").value = t.details || "";
-
-document.getElementById("bannerPreview").src = t.banner;
-document.getElementById("bannerPreview").style.display = "block";
-
-document.getElementById("saveTournament").innerHTML =
-'<i class="fa-solid fa-floppy-disk"></i> Update Tournament';
-
-};
-</script>
+<script type="module" src="assets/js/tournament-admin.js"></script>
 
 </body>
 </html>

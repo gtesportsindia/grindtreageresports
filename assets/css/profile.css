@@ -1,0 +1,2304 @@
+
+/* =========================================
+   GT ESPORTS INDIA - PROFILE PAGE
+   DARK PREMIUM PURPLE THEME
+========================================= */
+
+:root {
+    --bg: #08090d;
+    --surface: #11131b;
+    --surface2: #171a24;
+    --accent: #a78bfa;
+    --accent-hover: #bdaaff;
+    --white: #f5f5f7;
+    --text: #d5d6df;
+    --muted: #898c9b;
+    --border: rgba(255,255,255,.09);
+}
+
+/* RESET */
+
+.profile-page,
+.profile-page * {
+    box-sizing: border-box;
+}
+
+.profile-page button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.profile-page img {
+    max-width: 100%;
+}
+
+/* =========================================
+   HEADER - ACTUAL HTML HEADER
+========================================= */
+
+body > header {
+    width: 100%;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+
+    background: #0b0c12;
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+body > header .wrap {
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    margin: auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+body > header .brand {
+    display: flex;
+    align-items: center;
+}
+
+body > header .brand img {
+    width: 155px;
+    max-height: 45px;
+    object-fit: contain;
+}
+
+#profileMenuBtn {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background: var(--surface2);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 21px;
+    transition: .25s ease;
+}
+
+#profileMenuBtn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: #202330;
+}
+
+/* =========================================
+   DRAWER
+========================================= */
+
+#profileDrawer {
+    position: fixed;
+    top: 70px;
+    left: 0;
+
+    width: 290px;
+    max-width: 85vw;
+    height: calc(100dvh - 70px);
+
+    padding: 20px;
+
+    background: #11131b;
+    border-right: 1px solid var(--border);
+
+    z-index: 1000;
+
+    transform: translateX(-105%);
+    transition: transform .3s ease;
+
+    box-shadow: 15px 0 40px rgba(0,0,0,.4);
+}
+
+#profileDrawer[hidden] {
+    display: none !important;
+}
+
+#profileDrawer.active {
+    transform: translateX(0);
+}
+
+#profileDrawer .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#profileDrawer a {
+    display: block;
+    padding: 14px;
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 9px;
+    transition: .25s ease;
+}
+
+#profileDrawer a:hover {
+    color: var(--accent);
+    background: var(--surface2);
+}
+
+/* =========================================
+   PROFILE PAGE CONTAINER
+========================================= */
+
+main.profile-page {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 25px 24px 70px;
+}
+
+/* =========================================
+   PROFILE BANNER
+========================================= */
+
+.profile-banner {
+    width: 100%;
+    height: 230px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #171923;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.profile-banner img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform .5s ease;
+}
+
+.profile-banner:hover img {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   PROFILE INFORMATION
+========================================= */
+
+.profile-info {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+
+    min-width: 0;
+
+    margin-top: -58px;
+    padding: 0 25px;
+
+    animation: profileFade .5s ease;
+}
+
+/* AVATAR */
+
+.profile-avatar {
+    display: block;
+
+    width: 125px;
+    height: 125px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #171923;
+
+    border: 5px solid var(--bg);
+    border-radius: 50%;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.4);
+}
+
+/* DETAILS */
+
+.profile-details {
+    flex: 1;
+    min-width: 0;
+
+    padding-bottom: 10px;
+}
+
+#profileName {
+    margin: 0 0 7px;
+
+    color: var(--white);
+
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+#profileHandle {
+    margin: 0;
+
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#profileBio {
+    max-width: 600px;
+
+    margin-top: 10px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PROFILE ACTIONS
+========================================= */
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex-shrink: 0;
+    padding-bottom: 10px;
+}
+
+.profile-actions button {
+    min-height: 42px;
+    padding: 0 17px;
+
+    color: var(--white);
+    background: var(--surface2);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.profile-actions button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.profile-actions .primary {
+    color: #100d19;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.profile-actions .primary:hover {
+    color: #100d19;
+    background: var(--accent-hover);
+}
+
+/* =========================================
+   PROFILE TABS
+========================================= */
+
+.profile-tabs {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    margin-top: 35px;
+    padding: 0 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.profile-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.profile-tabs .profile-tab {
+    position: relative;
+
+    flex-shrink: 0;
+
+    padding: 16px 4px;
+
+    color: var(--muted);
+    background: transparent;
+
+    border: 0;
+    border-bottom: 2px solid transparent;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.profile-tabs .profile-tab:hover {
+    color: white;
+}
+
+.profile-tabs .profile-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* =========================================
+   PROFILE PANELS
+========================================= */
+
+.profile-panel {
+    display: block;
+    padding: 28px 5px;
+
+    animation: panelFade .3s ease;
+}
+
+.profile-panel[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   PROFILE BOX
+========================================= */
+
+.profile-box {
+    width: 100%;
+
+    padding: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    transition: .25s ease;
+}
+
+.profile-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.profile-box-header h2 {
+    color: var(--white);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* ADD BUTTON */
+
+.profile-add-btn {
+    width: 39px;
+    height: 39px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #100d19;
+    background: var(--accent);
+
+    border: 0;
+    border-radius: 9px;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+.profile-add-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.profile-empty {
+    width: 100%;
+    padding: 40px 18px;
+
+    text-align: center;
+
+    color: var(--muted);
+    background: var(--surface2);
+
+    border: 1px dashed rgba(255,255,255,.14);
+    border-radius: 11px;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   LIST ITEMS
+========================================= */
+
+.profile-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 17px;
+    margin-bottom: 12px;
+
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    transition: .25s ease;
+}
+
+.profile-list-item:hover {
+    border-color: rgba(167,139,250,.4);
+    transform: translateY(-2px);
+}
+
+.profile-list-item h3 {
+    margin-bottom: 6px;
+    color: var(--white);
+    font-size: 15px;
+}
+
+.profile-list-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   DIALOG
+========================================= */
+
+.profile-dialog {
+    width: min(92%, 490px);
+    max-height: 88vh;
+
+    padding: 26px;
+
+    overflow-y: auto;
+
+    color: var(--white);
+    background: #141620;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: 0 25px 90px rgba(0,0,0,.65);
+}
+
+.profile-dialog::backdrop {
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(7px);
+}
+
+.profile-dialog h3 {
+    margin-bottom: 20px;
+    color: var(--white);
+    font-size: 21px;
+}
+
+.profile-dialog label {
+    display: block;
+    margin: 15px 0 8px;
+
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-dialog input,
+.profile-dialog textarea,
+.profile-dialog select {
+    width: 100%;
+    padding: 13px;
+
+    color: white;
+    background: #0b0d14;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    outline: none;
+    font-size: 14px;
+}
+
+.profile-dialog input:focus,
+.profile-dialog textarea:focus,
+.profile-dialog select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(167,139,250,.1);
+}
+
+.profile-dialog textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.profile-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.profile-dialog button {
+    min-height: 42px;
+    padding: 0 17px;
+
+    color: #100d19;
+    background: var(--accent);
+
+    border: 0;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-dialog button[data-profile-close] {
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+}
+
+/* =========================================
+   TOAST
+========================================= */
+
+#profileToast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 2000;
+
+    max-width: 90%;
+    padding: 13px 22px;
+
+    color: white;
+    background: #202330;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, 20px);
+    transition: .3s ease;
+}
+
+#profileToast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes profileFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes panelFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    main.profile-page {
+        padding: 20px 18px 55px;
+    }
+
+    .profile-banner {
+        height: 190px;
+    }
+
+    .profile-info {
+        gap: 15px;
+        padding: 0 16px;
+    }
+
+    .profile-avatar {
+        width: 105px;
+        height: 105px;
+    }
+
+    #profileName {
+        font-size: 23px;
+    }
+
+    .profile-actions {
+        gap: 7px;
+    }
+
+    .profile-actions button {
+        padding: 0 11px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body > header {
+        height: 62px;
+    }
+
+    body > header .wrap {
+        padding: 0 15px;
+    }
+
+    body > header .brand img {
+        width: 130px;
+        max-height: 38px;
+    }
+
+    #profileMenuBtn {
+        width: 39px;
+        height: 39px;
+    }
+
+    #profileDrawer {
+        top: 62px;
+        height: calc(100dvh - 62px);
+    }
+
+    main.profile-page {
+        padding: 14px 12px 45px;
+    }
+
+    .profile-banner {
+        height: 155px;
+        border-radius: 11px;
+    }
+
+    .profile-info {
+        display: grid;
+
+        grid-template-columns: 88px minmax(0, 1fr);
+
+        align-items: start;
+        column-gap: 13px;
+        row-gap: 12px;
+
+        margin-top: -43px;
+        padding: 0 10px;
+    }
+
+    .profile-avatar {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 88px;
+        height: 88px;
+
+        border-width: 4px;
+    }
+
+    .profile-details {
+        grid-column: 2;
+        grid-row: 1;
+
+        min-width: 0;
+        padding-top: 47px;
+        padding-bottom: 0;
+    }
+
+    #profileName {
+        margin-bottom: 5px;
+        font-size: 19px;
+    }
+
+    #profileHandle {
+        font-size: 12px;
+    }
+
+    #profileBio {
+        margin-top: 7px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .profile-actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        display: flex;
+        width: 100%;
+        gap: 9px;
+
+        padding: 5px 0 0;
+    }
+
+    .profile-actions button {
+        flex: 1;
+        min-width: 0;
+        min-height: 40px;
+        padding: 0 8px;
+
+        font-size: 12px;
+    }
+
+    .profile-tabs {
+        gap: 23px;
+        margin-top: 25px;
+        padding: 0 5px;
+    }
+
+    .profile-tabs .profile-tab {
+        padding: 14px 2px;
+        font-size: 13px;
+    }
+
+    .profile-panel {
+        padding: 20px 2px;
+    }
+
+    .profile-box {
+        padding: 16px;
+    }
+
+    .profile-box-header h2 {
+        font-size: 17px;
+    }
+
+    .profile-empty {
+        padding: 30px 12px;
+        font-size: 13px;
+    }
+
+    .profile-dialog {
+        padding: 21px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .profile-banner {
+        height: 130px;
+    }
+
+    .profile-info {
+        grid-template-columns: 78px minmax(0, 1fr);
+        column-gap: 9px;
+        margin-top: -38px;
+    }
+
+    .profile-avatar {
+        width: 78px;
+        height: 78px;
+    }
+
+    .profile-details {
+        padding-top: 42px;
+    }
+
+    #profileName {
+        font-size: 17px;
+    }
+
+    .profile-tabs {
+        gap: 18px;
+    }
+
+    .profile-tabs .profile-tab {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.profile-page button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-page *,
+    .profile-page *::before,
+    .profile-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   GT ESPORTS INDIA HEADER BRAND
+================================= */
+
+body > header .brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+body > header .profile-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body > header .profile-brand img {
+    display: block;
+
+    width: 45px;
+    height: 45px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+body > header .profile-brand span {
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body > header .profile-brand {
+        gap: 9px;
+    }
+
+    body > header .profile-brand img {
+        width: 42px;
+        height: 42px;
+    }
+
+    body > header .profile-brand span {
+        font-size: 16px;
+        letter-spacing: .5px;
+    }
+}
+
+/* =========================================
+   GT PROFILE INFO - DESKTOP FINAL FIX
+========================================= */
+
+.profile-info {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 22px;
+    margin-top: -58px !important;
+    padding: 0 25px !important;
+}
+
+/* Remove unwanted details box */
+
+.profile-details {
+    flex: 1 !important;
+    min-width: 0;
+    min-height: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    padding: 58px 0 10px !important;
+    margin: 0 !important;
+}
+
+/* Name */
+
+#profileName {
+    margin: 0 0 7px !important;
+    font-size: 27px;
+}
+
+/* Handle */
+
+#profileHandle {
+    margin: 0 !important;
+}
+
+/* Bio */
+
+#profileBio {
+    margin-top: 7px !important;
+}
+
+/* Buttons */
+
+.profile-actions {
+    flex-shrink: 0;
+    padding-bottom: 10px !important;
+}
+
+/* =========================================
+   MOBILE FIX
+========================================= */
+
+@media (max-width: 600px) {
+
+    .profile-info {
+        display: grid !important;
+        grid-template-columns: 88px minmax(0, 1fr);
+        margin-top: -43px !important;
+        padding: 0 10px !important;
+        align-items: start !important;
+    }
+
+    .profile-details {
+        grid-column: 2;
+        grid-row: 1;
+
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+
+        padding: 47px 0 0 !important;
+    }
+
+    .profile-actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: 5px 0 0 !important;
+    }
+}
+
+
+/* =========================================
+   GT ESPORTS INDIA
+   EDIT PROFILE POPUP
+========================================= */
+
+#editProfileDialog {
+    width: min(92%, 520px);
+    max-width: 520px;
+    max-height: 88vh;
+
+    padding: 28px;
+
+    overflow-y: auto;
+
+    color: #f5f5f7;
+    background: #11131b;
+
+    border: 1px solid rgba(167,139,250,.3);
+    border-radius: 18px;
+
+    box-shadow: 0 25px 90px rgba(0,0,0,.75);
+
+    margin: auto;
+}
+
+#editProfileDialog::backdrop {
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(8px);
+}
+
+/* TITLE */
+
+#editProfileDialog h3 {
+    margin: 0 0 25px;
+
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* AVATAR SECTION */
+
+.edit-avatar-section {
+    margin-bottom: 25px;
+}
+
+.edit-avatar-section h4 {
+    margin-bottom: 15px;
+
+    color: #d5d6df;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.edit-avatar-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.edit-avatar-option {
+    width: 100%;
+    aspect-ratio: 1;
+
+    padding: 4px;
+
+    background: #202330;
+
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.edit-avatar-option img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.edit-avatar-option:hover {
+    border-color: #a78bfa;
+    transform: scale(1.06);
+}
+
+.edit-avatar-option.selected {
+    border-color: #a78bfa;
+    box-shadow: 0 0 15px rgba(167,139,250,.5);
+}
+
+/* INPUT FIELDS */
+
+#editProfileDialog label {
+    display: block;
+
+    margin: 17px 0 8px;
+
+    color: #d5d6df;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#editProfileDialog input,
+#editProfileDialog textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 13px 15px;
+
+    color: #ffffff;
+    background: #080a11;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: .25s ease;
+}
+
+#editProfileDialog textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#editProfileDialog input:focus,
+#editProfileDialog textarea:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167,139,250,.12);
+}
+
+/* ACTION BUTTONS */
+
+#editProfileDialog .profile-dialog-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+#editProfileDialog .profile-dialog-actions button {
+    flex: 1;
+    min-height: 46px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#editProfileDialog .profile-dialog-actions button.primary {
+    color: #100d19;
+    background: #a78bfa;
+}
+
+#editProfileDialog .profile-dialog-actions button.primary:hover {
+    background: #bdaaff;
+}
+
+#editProfileDialog .profile-dialog-actions button.sec {
+    color: #ffffff;
+    background: #202330;
+    border-color: rgba(255,255,255,.1);
+}
+
+#editProfileDialog .profile-dialog-actions button:hover {
+    transform: translateY(-2px);
+}
+
+#editProfileDialog button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #editProfileDialog {
+        width: 94%;
+        padding: 21px;
+        border-radius: 15px;
+    }
+
+    #editProfileDialog h3 {
+        font-size: 20px;
+    }
+
+    .edit-avatar-list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    #editProfileDialog .profile-dialog-actions {
+        gap: 8px;
+    }
+
+    #editProfileDialog .profile-dialog-actions button {
+        min-height: 43px;
+        font-size: 12px;
+    }
+
+}
+
+/* =================================
+   EDIT PROFILE - SMALL SIDE SLIDE AVATARS
+================================= */
+
+.edit-avatar-section {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.edit-avatar-section h4 {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* Horizontal scrolling row */
+.edit-avatar-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 2px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Small avatar box */
+.edit-avatar-option {
+  flex: 0 0 65px !important;
+  width: 65px !important;
+  min-width: 65px !important;
+  height: 65px !important;
+  padding: 3px !important;
+  border: 2px solid #292936;
+  border-radius: 50% !important;
+  overflow: hidden;
+  background: #171722;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+/* Avatar image */
+.edit-avatar-option img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+
+/* Selected avatar */
+.edit-avatar-option.selected,
+.edit-avatar-option.active {
+  border: 2px solid #a783ff !important;
+  box-shadow: 0 0 10px rgba(167, 131, 255, 0.5);
+}
+
+/* Hide scrollbar */
+.edit-avatar-list::-webkit-scrollbar {
+  height: 4px;
+}
+
+.edit-avatar-list::-webkit-scrollbar-thumb {
+  background: #a783ff;
+  border-radius: 10px;
+}
+
+/* GT THREE DOT MENU */
+
+.gt-menu-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 9999;
+}
+
+.gt-menu-toggle {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.gt-menu-popup {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 190px;
+  padding: 8px;
+  background: #15151f;
+  border: 1px solid #30303d;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #0009;
+
+  display: none;
+  flex-direction: column;
+}
+
+.gt-menu-popup.show {
+  display: flex;
+}
+
+.gt-menu-popup a,
+.gt-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 10px;
+  color: #eee;
+  font-size: 13px;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gt-menu-popup a:hover {
+  background: #292536;
+  color: #b18aff;
+}
+
+.gt-menu-popup i {
+  width: 17px;
+  text-align: center;
+}
+
+.gt-menu-divider {
+  height: 1px;
+  background: #343440;
+  margin: 6px 2px;
+}
+
+.gt-logout-btn {
+  color: #ff6262;
+}
+
+.gt-logout-btn:hover {
+  background: #351e25;
+}
+
+
+/* =========================================
+   GT ESPORTS - FINAL MENU CSS
+========================================= */
+
+#profileDrawer {
+    position: fixed !important;
+    top: 75px !important;
+    right: 15px !important;
+    left: auto !important;
+
+    width: 210px !important;
+    height: auto !important;
+    max-height: 75vh;
+    overflow-y: auto;
+
+    padding: 10px !important;
+
+    background: #15151f !important;
+    border: 1px solid #383844 !important;
+    border-radius: 12px !important;
+
+    z-index: 999999 !important;
+
+    transform: none !important;
+    box-shadow: 0 10px 30px #0009;
+}
+
+#profileDrawer[hidden] {
+    display: none !important;
+}
+
+#profileDrawer:not([hidden]) {
+    display: block !important;
+}
+
+#profileDrawer .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#profileDrawer a {
+    display: block;
+    padding: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+#profileDrawer a:hover {
+    background: #292536;
+    color: #b18aff;
+}
+
+#profileDrawer .menu-divider {
+    height: 1px;
+    background: #383844;
+    margin: 6px 2px;
+}
+
+#profileDrawer .drawer-logout {
+    width: 100%;
+    padding: 12px;
+    color: #ff6262;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* GT ESPORTS INDIA - COLOR CORRECTION ONLY */
+
+body {
+    background-color: #08050d !important;
+    color: #ffffff !important;
+}
+
+.profile-page {
+    background-color: transparent !important;
+}
+
+.profile-box {
+    background: #110b19 !important;
+    border-color: rgba(168, 85, 247, 0.22) !important;
+}
+
+.profile-empty {
+    background: #0c0812 !important;
+    color: #aaa0b5 !important;
+    border-color: rgba(168, 85, 247, 0.25) !important;
+}
+
+.profile-box-header h2,
+#profileName {
+    color: #ffffff !important;
+}
+
+.profile-handle {
+    color: #b45cff !important;
+}
+
+.profile-bio {
+    color: #a49aaf !important;
+}
+
+.profile-tab {
+    color: #92869f !important;
+}
+
+.profile-tab.active {
+    color: #c084fc !important;
+    border-bottom-color: #a020f0 !important;
+}
+
+.profile-actions .primary,
+.profile-dialog .primary {
+    background: #982cff !important;
+    border-color: #b45cff !important;
+    color: #ffffff !important;
+}
+
+.profile-actions .sec,
+.profile-dialog .sec {
+    background: #171020 !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+    color: #ffffff !important;
+}
+
+.profile-add-btn {
+    background: #982cff !important;
+    color: #ffffff !important;
+}
+
+.profile-dialog {
+    background: #130b1c !important;
+    color: #ffffff !important;
+    border-color: rgba(168, 85, 247, 0.35) !important;
+}
+
+.profile-dialog input,
+.profile-dialog textarea,
+.profile-dialog select {
+    background: #0b0710 !important;
+    color: #ffffff !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+#profileDrawer.drawer {
+    background: #130b1c !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+#profileToast.toast {
+    background: #21132e !important;
+    color: #ffffff !important;
+    border-color: #982cff !important;
+}
+
+/* ==========================================
+   PROFILE SLIDING PAGE ANIMATION
+   Layout and colors unchanged
+========================================== */
+
+.profile-panel.slide-in-right {
+    animation: gtSlideInRight .35s ease both;
+}
+
+.profile-panel.slide-in-left {
+    animation: gtSlideInLeft .35s ease both;
+}
+
+.profile-panel.slide-out-left {
+    animation: gtSlideOutLeft .35s ease both;
+    pointer-events: none;
+}
+
+.profile-panel.slide-out-right {
+    animation: gtSlideOutRight .35s ease both;
+    pointer-events: none;
+}
+
+@keyframes gtSlideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(55px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes gtSlideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-55px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes gtSlideOutLeft {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-55px);
+    }
+}
+
+@keyframes gtSlideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(55px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-panel.slide-in-right,
+    .profile-panel.slide-in-left,
+    .profile-panel.slide-out-left,
+    .profile-panel.slide-out-right {
+        animation-duration: 0.01ms;
+    }
+}
+
+/* ==========================================
+   GT PREMIUM TEAM CARD
+========================================== */
+
+.gt-create-team-dialog {
+    border-color: rgba(168,85,247,.4) !important;
+}
+
+.gt-team-player-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.gt-team-player-heading h4 {
+    color: white;
+    font-size: 14px;
+}
+
+.gt-team-player-heading span {
+    color: #b45cff;
+    font-size: 10px;
+}
+
+.gt-player-field {
+    display: grid;
+    gap: 9px;
+    margin-top: 13px;
+    padding: 13px;
+    background: #100a18;
+    border: 1px solid rgba(168,85,247,.2);
+    border-radius: 10px;
+}
+
+.gt-player-field-title {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gt-player-field-title span {
+    color: #b45cff;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* TEAM CARD */
+
+.gt-team-card {
+    position: relative;
+    padding: 19px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at top right,
+        rgba(147,51,234,.2),
+        transparent 55%),
+        linear-gradient(145deg,#1c102b,#100a19 65%,#160c24);
+    border: 1px solid rgba(168,85,247,.4);
+    border-radius: 13px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.3),
+        0 0 20px rgba(147,51,234,.08);
+    animation: gtTeamCardIn .45s ease both;
+    transition: .3s ease;
+}
+
+.gt-team-card:hover {
+    border-color: #b45cff;
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.4),
+        0 0 22px rgba(147,51,234,.2);
+}
+
+.gt-team-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.gt-team-game {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gt-team-status {
+    padding: 5px 9px;
+    color: #d8b4fe;
+    background: rgba(147,51,234,.17);
+    border: 1px solid rgba(168,85,247,.3);
+    border-radius: 20px;
+    font-size: 9px;
+    letter-spacing: .6px;
+}
+
+.gt-team-name {
+    margin: 18px 0;
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 15px rgba(168,85,247,.3);
+}
+
+.gt-team-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        #982cff,
+        rgba(168,85,247,.05)
+    );
+}
+
+.gt-team-players-title {
+    margin: 18px 0 12px;
+    color: #b45cff;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+}
+
+.gt-team-roster {
+    display: grid;
+    gap: 8px;
+}
+
+.gt-team-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px;
+    background: rgba(8,5,13,.55);
+    border: 1px solid rgba(168,85,247,.13);
+    border-radius: 8px;
+    transition: .2s ease;
+}
+
+.gt-team-player:hover {
+    background: rgba(147,51,234,.13);
+    border-color: rgba(168,85,247,.4);
+    transform: translateX(3px);
+}
+
+.gt-player-number {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    background: linear-gradient(135deg,#7925d5,#a855f7);
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.gt-player-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.gt-player-details strong {
+    color: white;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.gt-player-details small {
+    color: #b45cff;
+    font-size: 10px;
+}
+
+.gt-team-card-footer {
+    margin-top: 17px;
+    padding-top: 12px;
+    color: #a49aaf;
+    border-top: 1px solid rgba(168,85,247,.18);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+@keyframes gtTeamCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================
+   CREATE TEAM - CENTER COMPACT SCROLL POPUP
+========================================== */
+
+#addMemberDialog.gt-create-team-dialog {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 32px);
+    max-width: 390px;
+
+    height: auto;
+    max-height: 78vh;
+    max-height: 78dvh;
+
+    margin: 0;
+    padding: 20px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #130b1c;
+    border: 1px solid rgba(168,85,247,.4);
+    border-radius: 15px;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.75),
+        0 0 25px rgba(152,44,255,.12);
+}
+
+/* Form width */
+#addMemberDialog.gt-create-team-dialog form {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Compact heading */
+#addMemberDialog.gt-create-team-dialog h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+/* Compact player fields */
+#addMemberDialog .gt-player-field {
+    gap: 7px;
+    margin-top: 10px;
+    padding: 10px;
+}
+
+/* Compact inputs */
+#addMemberDialog .gt-player-field input,
+#addMemberDialog .gt-player-field select,
+#addMemberDialog #teamGame,
+#addMemberDialog #teamName {
+    min-height: 38px;
+    padding: 9px 11px;
+    font-size: 12px;
+}
+
+/* Keep action buttons visible */
+#addMemberDialog .profile-dialog-actions {
+    position: sticky;
+    bottom: -20px;
+    margin: 15px -20px -20px;
+    padding: 12px 20px 16px;
+    background: #130b1c;
+    border-top: 1px solid rgba(168,85,247,.15);
+    z-index: 2;
+}
+
+/* Dark overlay */
+#addMemberDialog.gt-create-team-dialog::backdrop {
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(5px);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #addMemberDialog.gt-create-team-dialog {
+        width: calc(100% - 30px);
+        max-width: 390px;
+        max-height: 75dvh;
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    #addMemberDialog .profile-dialog-actions {
+        bottom: -16px;
+        margin: 13px -16px -16px;
+        padding: 11px 16px 13px;
+    }
+}
+
+/* ==========================================
+   GT CREATE TEAM - OPEN / CLOSE ANIMATION
+========================================== */
+
+/* OPEN ANIMATION */
+#addMemberDialog.gt-create-team-dialog[open] {
+    animation: gtTeamPopupOpen .3s cubic-bezier(.2,.8,.2,1) both;
+}
+
+#addMemberDialog.gt-create-team-dialog[open]::backdrop {
+    animation: gtTeamBackdropOpen .3s ease both;
+}
+
+/* CLOSE ANIMATION */
+#addMemberDialog.gt-create-team-dialog.gt-closing {
+    animation: gtTeamPopupClose .22s ease both;
+}
+
+#addMemberDialog.gt-create-team-dialog.gt-closing::backdrop {
+    animation: gtTeamBackdropClose .22s ease both;
+}
+
+@keyframes gtTeamPopupOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes gtTeamPopupClose {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(.94);
+    }
+}
+
+@keyframes gtTeamBackdropOpen {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gtTeamBackdropClose {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ==========================================
+   GT TEAM POPUP - COMPACT SCROLL VERSION
+========================================== */
+
+#addMemberDialog.gt-create-team-dialog {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 36px) !important;
+    max-width: 350px !important;
+
+    height: 500px !important;
+    max-height: 65dvh !important;
+
+    margin: 0 !important;
+    padding: 16px !important;
+
+    overflow: hidden !important;
+    box-sizing: border-box;
+
+    display: none;
+}
+
+#addMemberDialog.gt-create-team-dialog[open] {
+    display: flex !important;
+    flex-direction: column;
+}
+
+/* Form fixed height */
+#addMemberDialog.gt-create-team-dialog form {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Compact title */
+#addMemberDialog.gt-create-team-dialog h3 {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* Game and team name stay fixed */
+#addMemberDialog.gt-create-team-dialog > form > label,
+#addMemberDialog.gt-create-team-dialog #teamGame,
+#addMemberDialog.gt-create-team-dialog #teamName {
+    flex-shrink: 0;
+}
+
+/* Player heading stays fixed */
+#addMemberDialog .gt-team-player-heading {
+    flex-shrink: 0;
+    margin-top: 14px;
+}
+
+/* ONLY PLAYER FIELDS SCROLL */
+#addMemberDialog #teamPlayerFields {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 0 5px 10px 0;
+    margin-top: 5px;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #982cff #1b1025;
+}
+
+#addMemberDialog #teamPlayerFields::-webkit-scrollbar {
+    width: 4px;
+}
+
+#addMemberDialog #teamPlayerFields::-webkit-scrollbar-thumb {
+    background: #982cff;
+    border-radius: 10px;
+}
+
+/* Smaller player cards */
+#addMemberDialog .gt-player-field {
+    gap: 6px;
+    margin-top: 8px;
+    padding: 9px;
+}
+
+#addMemberDialog .gt-player-field input,
+#addMemberDialog .gt-player-field select {
+    min-height: 34px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+/* Bottom buttons always visible */
+#addMemberDialog .profile-dialog-actions {
+    flex-shrink: 0;
+    position: relative;
+    bottom: auto;
+
+    margin: 8px -16px -16px;
+    padding: 11px 16px 13px;
+
+    background: #130b1c;
+    border-top: 1px solid rgba(168,85,247,.2);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #addMemberDialog.gt-create-team-dialog {
+        width: calc(100% - 36px) !important;
+        max-width: 350px !important;
+        height: 480px !important;
+        max-height: 65dvh !important;
+        padding: 14px !important;
+    }
+
+    #addMemberDialog .profile-dialog-actions {
+        margin: 8px -14px -14px;
+        padding: 10px 14px 12px;
+    }
+}
+
+/* ==========================================
+   GT ESPORTS - COMPACT PREMIUM TEAM CARD
+========================================== */
+
+.gt-team-card {
+    padding: 14px;
+    border-radius: 11px;
+    background:
+        radial-gradient(circle at top right,
+        rgba(153,51,255,.16), transparent 48%),
+        linear-gradient(145deg,#190e25,#0d0813);
+    border: 1px solid rgba(168,85,247,.35);
+    box-shadow: 0 7px 22px rgba(0,0,0,.3);
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.gt-team-card:hover {
+    border-color: #a855f7;
+    box-shadow: 0 0 20px rgba(152,44,255,.17);
+}
+
+/* Top section */
+
+.gt-team-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.gt-team-game {
+    padding: 5px 9px;
+    color: #d8b4fe;
+    background: rgba(147,51,234,.12);
+    border: 1px solid rgba(168,85,247,.2);
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.gt-team-status {
+    padding: 4px 8px;
+    color: #c084fc;
+    background: rgba(147,51,234,.12);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 20px;
+    font-size: 8px;
+    letter-spacing: .5px;
+}
+
+/* Team name */
+
+.gt-team-name {
+    margin: 12px 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+/* Divider */
+
+.gt-team-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        #a855f7,
+        rgba(168,85,247,.08)
+    );
+}
+
+/* Roster heading */
+
+.gt-team-players-title {
+    margin: 12px 0 9px;
+    color: #b45cff;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+/* Player list */
+
+.gt-team-roster {
+    display: grid;
+    gap: 6px;
+}
+
+.gt-team-player {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 6px 9px;
+    background: rgba(9,5,15,.8);
+    border: 1px solid rgba(168,85,247,.14);
+    border-radius: 7px;
+    transition: .2s ease;
+}
+
+.gt-team-player:hover {
+    border-color: rgba(168,85,247,.5);
+    background: rgba(65,30,90,.3);
+}
+
+/* Player number */
+
+.gt-player-number {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg,#7925d5,#a855f7);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* Player details */
+
+.gt-player-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.gt-player-details strong {
+    color: #f5edff;
+    font-size: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gt-player-details small {
+    color: #b45cff;
+    font-size: 8px;
+}
+
+/* Footer */
+
+.gt-team-card-footer {
+    margin-top: 11px;
+    padding-top: 9px;
+    color: #a49aaf;
+    border-top: 1px solid rgba(168,85,247,.15);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* Compact mobile */
+
+@media (max-width: 600px) {
+    .gt-team-card {
+        padding: 12px;
+    }
+
+    .gt-team-name {
+        font-size: 15px;
+        margin: 10px 0;
+    }
+
+    .gt-team-player {
+        min-height: 38px;
+        padding: 5px 8px;
+    }
+
+    .gt-player-number {
+        width: 25px;
+        height: 25px;
+    }
+}
