@@ -116,6 +116,15 @@ async function loadNews() {
         renderNews();
         loadBreaking();
 
+        const articleId = new URLSearchParams(location.search).get("id");
+
+        if (articleId) {
+            const article = allNews.find(item => item.id === articleId);
+            if (article) {
+                showNewsArticle(article);
+            }
+        }
+
         loader.style.display = "none";
 
     } catch (error) {
@@ -212,7 +221,7 @@ ${item.description||""}
 
 <a
 class="news-btn"
-href="${item.localStory ? '#storyModal' : 'article.html?id=' + item.id}" data-local-story="${item.localStory ? 'true' : 'false'}">
+href="${item.localStory ? '#storyModal' : 'news.html?id=' + encodeURIComponent(item.id)}" data-local-story="${item.localStory ? 'true' : 'false'}" data-news-id="${item.localStory ? '' : item.id}">
 
 <i class="ri-article-line"></i>
 
@@ -343,12 +352,122 @@ document.body.style.overflow="hidden";
 
 }
 
-document.addEventListener("click", (e) => {
-    const link = e.target.closest('[data-local-story="true"]');
-    if (link) {
-        e.preventDefault();
-        openStory();
+const storyHeader = storyModal.querySelector(".story-header");
+const storyBody = storyModal.querySelector(".story-body");
+const storyHeading = storyModal.querySelector(".story-info h1");
+const storySubtitle = storyModal.querySelector(".story-info p");
+const storyBanner = storyModal.querySelector(".story-banner img");
+
+const originalHeading = storyHeading.textContent;
+const originalSubtitle = storySubtitle.textContent;
+const originalBanner = storyBanner.src;
+
+let dynamicArticle = null;
+
+function showNewsArticle(article) {
+    if (!article) return;
+
+    dynamicArticle = article;
+
+    storyHeading.textContent = article.title || "GT ESPORTS INDIA";
+    storySubtitle.textContent = article.description || "";
+    storyBanner.src = article.image || originalBanner;
+
+    let content = document.getElementById("dynamicNewsContent");
+
+    if (!content) {
+        content = document.createElement("div");
+        content.id = "dynamicNewsContent";
+        content.className = "story-body";
+        storyHeader.insertAdjacentElement("afterend", content);
     }
+
+    content.style.display = "block";
+    storyBody.style.display = "none";
+
+    content.innerHTML = "";
+
+    const category = document.createElement("div");
+    category.className = "story-badge";
+    category.textContent = article.category || "NEWS";
+
+    const heading = document.createElement("h2");
+    heading.textContent = article.title || "";
+
+    const description = document.createElement("p");
+    description.textContent = article.description || "";
+
+    const story = document.createElement("div");
+    story.className = "dynamic-article-text";
+    story.style.whiteSpace = "pre-wrap";
+    story.textContent = article.story || "";
+
+    content.append(category, heading, description, story);
+
+    document.title = (article.seoTitle || article.title) + " | GT ESPORTS INDIA";
+
+    document.querySelector('meta[name="description"]')
+        ?.setAttribute("content", article.metaDescription || article.description || "");
+
+    document.querySelector('meta[property="og:title"]')
+        ?.setAttribute("content", article.seoTitle || article.title || "");
+
+    document.querySelector('meta[property="og:description"]')
+        ?.setAttribute("content", article.metaDescription || article.description || "");
+
+    const articleUrl = window.location.origin + "/news.html?id=" + encodeURIComponent(article.id);
+    const articleImage = article.image || originalBanner;
+    const articleDescription = article.metaDescription || article.description || "";
+    const articleTitle = article.seoTitle || article.title || "GT ESPORTS INDIA";
+
+    document.querySelector('link[rel="canonical"]')
+        ?.setAttribute("href", articleUrl);
+    document.querySelector('meta[property="og:url"]')
+        ?.setAttribute("content", articleUrl);
+    document.querySelector('meta[name="twitter:title"]')
+        ?.setAttribute("content", articleTitle);
+    document.querySelector('meta[name="twitter:description"]')
+        ?.setAttribute("content", articleDescription);
+    document.querySelector('meta[name="twitter:image"]')
+        ?.setAttribute("content", articleImage);
+
+    openStory();
+}
+
+function restoreJourney() {
+    dynamicArticle = null;
+
+    const content = document.getElementById("dynamicNewsContent");
+    if (content) content.style.display = "none";
+
+    storyBody.style.display = "";
+    storyHeading.textContent = originalHeading;
+    storySubtitle.textContent = originalSubtitle;
+    storyBanner.src = originalBanner;
+    document.title = "GT ESPORTS INDIA | Official News";
+}
+
+document.addEventListener("click", e => {
+    const link = e.target.closest(".news-btn");
+    if (!link) return;
+
+    if (link.dataset.localStory === "true") {
+        e.preventDefault();
+        restoreJourney();
+        openStory();
+        return;
+    }
+
+    const id = link.dataset.newsId;
+    if (!id) return;
+
+    e.preventDefault();
+
+    const article = allNews.find(item => item.id === id);
+    if (!article) return;
+
+    history.pushState({}, "", "news.html?id=" + encodeURIComponent(id));
+    showNewsArticle(article);
 });
 
 function closeStoryModal(){
