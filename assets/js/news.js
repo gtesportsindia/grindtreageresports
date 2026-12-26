@@ -1,14 +1,16 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
 import {
 
 getDatabase,
-
 ref,
-
 onValue,
 push,
-runTransaction
+runTransaction,
+get,
+set,
+remove
 
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
@@ -33,6 +35,8 @@ appId:"1:236334920342:web:5ae959f81b41541f5608b7"
 const app=initializeApp(firebaseConfig);
 
 const db=getDatabase(app);
+const database=db;
+const auth=getAuth(app);
 
 const newsContainer=document.getElementById("newsContainer");
 
@@ -49,7 +53,7 @@ const featuredBtn=document.getElementById("featuredBtn");
 const breakingNews=document.getElementById("breakingNews");
 
 
-const loader=document.getElementById("loader");
+const loader=document.querySelector("#newsContainer .empty-news");
 
 const searchInput=document.getElementById("newsSearch");
 
@@ -84,63 +88,46 @@ renderNews();
 // LOAD NEWS
 // ======================================
 
-function loadNews(){
 
-const newsRef=ref(db,"news");
+async function loadNews() {
+    try {
+        const response = await fetch(
+            `${firebaseConfig.databaseURL}/news.json`,
+            { cache: "no-store" }
+        );
 
-onValue(newsRef,(snapshot)=>{
+        if (!response.ok) {
+            throw new Error(`Firebase HTTP ${response.status}`);
+        }
 
-if(!snapshot.exists()){
+        const data = await response.json();
 
-newsContainer.innerHTML=`
-<div class="empty-news">
-No News Available
-</div>
-`;
+        allNews = data
+            ? Object.entries(data).map(([id, item]) => ({
+                id,
+                ...item
+            }))
+            : [];
 
-loader.style.display="none";
+        allNews.sort((a, b) =>
+            (b.publishTime || 0) - (a.publishTime || 0)
+        );
 
-return;
+        renderNews();
+        loadBreaking();
 
+        loader.style.display = "none";
+
+    } catch (error) {
+        console.error("News loading failed:", error);
+
+        newsContainer.innerHTML =
+            `<div class="empty-news">Unable to load news: ${error.message}</div>`;
+
+        breakingNews.textContent = "Breaking News unavailable";
+        loader.style.display = "none";
+    }
 }
-
-allNews=[];
-
-snapshot.forEach(item=>{
-
-allNews.push({
-
-id:item.key,
-
-...item.val()
-
-});
-
-});
-
-allNews.sort((a,b)=>
-
-(b.publishTime||0)-(a.publishTime||0)
-
-);
-
-renderNews();
-
-loadFeatured();
-
-loadBreaking();
-
-loadTrending();
-
-loadVideos();
-
-loader.style.display="none";
-
-});
-
-}
-
-
 // ======================================
 // RENDER NEWS
 // ======================================
@@ -200,7 +187,7 @@ newsContainer.innerHTML+=`
 <div class="news-card">
 
 <img
-src=item.image || "logo.png"
+src="${item.image || 'logo.png'}"
 alt="${item.title}">
 
 <div class="news-body">
@@ -225,7 +212,7 @@ ${item.description||""}
 
 <a
 class="news-btn"
-href="article.html?id=${item.id}">
+href="${item.localStory ? '#storyModal' : 'article.html?id=' + item.id}" data-local-story="${item.localStory ? 'true' : 'false'}">
 
 <i class="ri-article-line"></i>
 
@@ -259,9 +246,7 @@ allNews[0];
 
 if(!featured) return;
 
-featuredImage.src=
-
-featured.image||"images/placeholder.jpg";
+// Keep the original Top Story image from news.html.
 
 featuredCategory.innerHTML=
 
@@ -357,6 +342,14 @@ storyModal.classList.add("active");
 document.body.style.overflow="hidden";
 
 }
+
+document.addEventListener("click", (e) => {
+    const link = e.target.closest('[data-local-story="true"]');
+    if (link) {
+        e.preventDefault();
+        openStory();
+    }
+});
 
 function closeStoryModal(){
 
